@@ -1,3 +1,4 @@
+import HeaderTitle from "@/components/shared/HeaderTitle";
 import TestimonialCart from "./TestimonialCart";
 
 const Testimonial = () => {
@@ -35,6 +36,12 @@ const Testimonial = () => {
 
   return (
     <div>
+      <HeaderTitle
+        title="What our Clients say"
+        titleColor="white"
+        titleSize="md"
+        titleClassName="font-semibold -mb-2"
+      />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-4 place-items-center px-4 2xl:px-0">
         {mockData?.map((item) => (
           <TestimonialCart

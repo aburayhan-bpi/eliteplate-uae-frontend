@@ -23,9 +23,9 @@ const HeaderTitle = ({
 }: HeaderTitleProps) => {
   // Title color variants
   const titleColorClasses = {
-    primary: "text-[#1B22E5]",
+    primary: "text-primary",
     secondary: "text-[#F56B0C]",
-    gray: "text-gray-900",
+    gray: "text-gray",
     white: "text-white",
   };
 
