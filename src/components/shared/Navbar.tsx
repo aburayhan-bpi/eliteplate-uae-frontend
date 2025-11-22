@@ -212,7 +212,7 @@ export default function Navbar() {
                   <span
                     className={`block px-4 py-3 rounded-md font-medium cursor-pointer transition-all duration-300 ${
                       isPageActive(item.href)
-                        ? "bg-gray-800 text-white border-l-4 border-yellow-400"
+                        ? "bg-gray-800 text-white border-l-1 border-primary"
                         : "text-gray-300 hover:text-white hover:bg-gray-800"
                     }`}
                     style={{

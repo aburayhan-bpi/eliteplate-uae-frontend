@@ -15,7 +15,7 @@ const TestimonialCart = ({
       {/* Quote Icon – Top Right */}
       <Icons.IoMdQuote
         size={28}
-        className="absolute top-4 right-4 text-neutral-700 opacity-60"
+        className="absolute top-4 right-4 text-white opacity-70"
       />
 
       {/* Main Content */}
