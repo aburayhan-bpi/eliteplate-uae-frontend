@@ -85,7 +85,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-40 bg-black border-b text-white shadow-lg">
+    <nav className="fixed left-0 right-0 w-full top-0 z-40 bg-black border-b text-white shadow-lg">
       <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}

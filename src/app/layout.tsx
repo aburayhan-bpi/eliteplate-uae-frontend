@@ -73,7 +73,7 @@ export default async function RootLayout({
         <ReduxProvider>
           <Toaster richColors />
           <ConditionalNavbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-screen pt-20">{children}</main>
           <ConditionalFooter />
         </ReduxProvider>
       </body>

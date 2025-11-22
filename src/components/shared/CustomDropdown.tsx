@@ -62,7 +62,7 @@ export const CustomDropdown = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          `flex items-center border border-gray-200 hover:cursor-pointer justify-between w-full px-4! py-3! text-sm font-medium text-gray-700 bg-white rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all duration-200  ${className}`,
+          `flex items-center border border-gray-200 hover:cursor-pointer justify-between w-full px-4! py-3! text-sm font-medium text-gray-700 bg-white rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-200  ${className}`,
           triggerClassName
         )}
       >

@@ -1,165 +1,273 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-// Plate Codes According to Emirates
-const EMIRATE_PLATE_CODES: Record<string, string[]> = {
-  Dubai: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
-  "Abu Dhabi": ["1", "2", "3", "4", "5", "6", "7"],
-  Sharjah: ["A", "B", "C", "D", "E"],
-  Ajman: ["A", "B", "C", "D"],
-  Fujairah: ["A", "B", "C"],
-  "Umm Al Quwain": ["A", "B", "C"],
-  "Ras Al Khaimah": ["A", "B", "C", "D"],
-};
+import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
 
-// Zod Schema
-const formSchema = z.object({
-  emirate: z.string().min(1, "Emirate is required"),
-  code: z.string().min(1, "Code is required"),
-  number: z.string().regex(/^[0-9]{1,6}$/g, "Valid plate number required"),
-  price: z.string().min(1, "Price is required"),
-  phone: z
-    .string()
-    .regex(
-      /^\\+971(50|52|54|55|56|58)[0-9]{7}$/,
-      "Valid UAE phone number required"
-    ),
-});
+const emirates = [
+  { value: "Abu Dhabi", label: "Abu Dhabi" },
+  { value: "Dubai", label: "Dubai" },
+  { value: "Sharjah", label: "Sharjah" },
+  { value: "Ajman", label: "Ajman" },
+  { value: "Fujairah", label: "Fujairah" },
+  { value: "Ras al Khaimah", label: "Ras al Khaimah" },
+  { value: "Umm al Quwain", label: "Umm al Quwain" },
+];
 
-type FormData = z.infer<typeof formSchema>;
-
-export default function SellUrgentlySection() {
-  const [selectedEmirate, setSelectedEmirate] = useState("");
-
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = useForm<FormData>({
-    resolver: zodResolver(formSchema),
+const formSchema = z
+  .object({
+    emirate: z.string().min(1, "Please select an emirate"),
+    plateCode: z.string().min(1, "Code is required"),
+    plateNumber: z
+      .string()
+      .min(1, "Number is required")
+      .max(5, "Max 5 digits")
+      .regex(/^\d+$/, "Must be a number"),
+    price: z
+      .string()
+      .min(1, "Price is required")
+      .regex(/^\d+$/, "Must be a valid amount"),
+    mobile: z
+      .string()
+      .min(1, "Mobile number is required")
+      .regex(
+        /^(?:\+971|0)?5[0-9]{8}$/,
+        "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
+      ),
+  })
+  .superRefine((data, ctx) => {
+    // Real-world validation logic based on Emirate
+    if (data.emirate === "Dubai") {
+      // Dubai codes are usually 1-2 letters (A-Z, AA-ZZ)
+      if (!/^[A-Z]{1,2}$/i.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Dubai codes must be 1-2 letters",
+          path: ["plateCode"],
+        });
+      }
+    } else if (data.emirate === "Abu Dhabi") {
+      // Abu Dhabi codes are numeric categories
+      if (!/^\d+$/.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Abu Dhabi codes must be numeric",
+          path: ["plateCode"],
+        });
+      }
+    } else {
+      // Other emirates typically use single letters or letters/numbers
+      // Keeping it flexible but ensuring it's not too long
+      if (data.plateCode.length > 4) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Code is too long",
+          path: ["plateCode"],
+        });
+      }
+    }
   });
 
-  const emirateWatch = watch("emirate");
+export function SellUrgent() {
+  // message
+  const [message, setMessage] = useState("");
 
-  const onSubmit = (data: FormData) => {
-    console.log("📩 FORM SUBMITTED");
-    console.table(data);
-    alert("Instant Offer Request Submitted!");
-  };
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      emirate: "",
+      plateCode: "",
+      plateNumber: "",
+      price: "",
+      mobile: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log("Form Submitted:", values);
+    // toast.success(
+    //   "Request submitted successfully! We will contact you shortly."
+    // );
+    form.reset();
+    setMessage("Request submitted successfully! We will contact you shortly.");
+
+    setTimeout(() => {
+      setMessage("");
+    }, 4000);
+  }
 
   return (
-    <section className="w-full bg-[#0D0D0D] py-16 px-4 flex justify-center">
-      <div className="w-full max-w-xl bg-[#111] p-8 rounded-xl shadow-lg border border-neutral-800">
-        <h2 className="text-3xl md:text-4xl text-center font-semibold text-white">
+    <div className="w-full max-w-xl p-6 mx-auto">
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl font-semibold text-white mb-2">
           Need to Sell Urgently?
-        </h2>
-        <p className="text-center text-gray-300 mt-2 text-sm md:text-base max-w-md mx-auto">
-          Get a no-obligation Buy Now price from our team — fast, fair, and
+        </h1>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          Get a no-obligation Buy Now price from our team fast, fair, and
           private.
         </p>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
-          {/* Emirate */}
-          <div>
-            <label className="text-sm text-gray-300">Emirate</label>
-            <select
-              {...register("emirate")}
-              className="w-full mt-1 bg-[#1A1A1A] text-gray-200 border border-neutral-700 rounded-lg px-4 py-3"
-            >
-              <option value="">Select Emirate</option>
-              {Object.keys(EMIRATE_PLATE_CODES).map((em) => (
-                <option key={em} value={em}>
-                  {em}
-                </option>
-              ))}
-            </select>
-            {errors.emirate && (
-              <p className="text-red-500 text-xs mt-1">
-                {errors.emirate.message}
-              </p>
-            )}
-          </div>
-
-          {/* Plate Code + Number */}
-          <div>
-            <label className="text-sm text-gray-300">Plate Code + Number</label>
-            <div className="flex gap-3 mt-1">
-              <select
-                {...register("code")}
-                disabled={!emirateWatch}
-                className="w-1/3 bg-[#1A1A1A] border border-neutral-700 text-gray-200 px-3 py-3 rounded-lg disabled:opacity-40"
-              >
-                <option value="">Code</option>
-                {emirateWatch &&
-                  EMIRATE_PLATE_CODES[emirateWatch]?.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-              </select>
-
-              <input
-                {...register("number")}
-                placeholder="Number"
-                className="w-2/3 bg-[#1A1A1A] border border-neutral-700 text-gray-200 px-4 py-3 rounded-lg"
-              />
-            </div>
-            {errors.code && (
-              <p className="text-red-500 text-xs mt-1">{errors.code.message}</p>
-            )}
-            {errors.number && (
-              <p className="text-red-500 text-xs mt-1">
-                {errors.number.message}
-              </p>
-            )}
-          </div>
-
-          {/* Asking Price */}
-          <div>
-            <label className="text-sm text-gray-300">Asking Price (AED)</label>
-            <input
-              {...register("price")}
-              placeholder="Example: 50000"
-              className="w-full mt-1 bg-[#1A1A1A] border border-neutral-700 text-gray-200 px-4 py-3 rounded-lg"
-            />
-            {errors.price && (
-              <p className="text-red-500 text-xs mt-1">
-                {errors.price.message}
-              </p>
-            )}
-          </div>
-
-          {/* Phone */}
-          <div>
-            <label className="text-sm text-gray-300">
-              Mobile Number (WhatsApp)
-            </label>
-            <input
-              {...register("phone")}
-              placeholder="+9715XXXXXXXX"
-              className="w-full mt-1 bg-[#1A1A1A] border border-neutral-700 text-gray-200 px-4 py-3 rounded-lg"
-            />
-            {errors.phone && (
-              <p className="text-red-500 text-xs mt-1">
-                {errors.phone.message}
-              </p>
-            )}
-          </div>
-
-          {/* Submit */}
-          <button
-            type="submit"
-            className="w-full mt-4 bg-[#DBA62B] hover:bg-[#c89522] transition text-black font-semibold py-3 rounded-lg"
-          >
-            Get Instant Offer
-          </button>
-        </form>
       </div>
-    </section>
+
+      <div className="bg-[#121212] rounded-2xl p-6 border border-zinc-800/50 shadow-xl">
+        {/* message */}
+        {/* <div className="flex items-center justify-end h-4">
+          <p
+            className={`text-xs text-green-500 transition-all duration-500 ${
+              message ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
+            }`}
+          >
+            {message || " "}
+          </p>
+        </div> */}
+        <div className="flex items-center justify-end h-4">
+          <AnimatePresence>
+            {message && (
+              <motion.p
+                initial={{ opacity: 0, y: -5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -5 }}
+                transition={{ duration: 0.3 }}
+                className="text-xs text-green-500"
+              >
+                {message}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="space-y-5 pt-0"
+          >
+            <FormField
+              control={form.control}
+              name="emirate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
+                    Emirate
+                  </FormLabel>
+                  <FormControl>
+                    <CustomDropdown
+                      options={emirates}
+                      placeholder="Select Emirate"
+                      value={field.value}
+                      onChange={field.onChange}
+                      className="w-full"
+                      triggerClassName="bg-secondary hover:bg-primary/5 border-zinc-800 text-zinc-300 h-12 rounded-lg transition-colors duration-300"
+                      dropdownClassName="bg-[#1A1A1A] border-zinc-800"
+                      optionClassName="hover:bg-zinc-800 text-zinc-300 border-zinc-800"
+                    />
+                  </FormControl>
+                  <FormMessage className="text-red-500 text-xs" />
+                </FormItem>
+              )}
+            />
+
+            <div className="space-y-2">
+              <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
+                Plate Code+ Number
+              </FormLabel>
+              <div className="flex gap-3">
+                <FormField
+                  control={form.control}
+                  name="plateCode"
+                  render={({ field }) => (
+                    <FormItem className="w-1/3">
+                      <FormControl>
+                        <Input
+                          placeholder="Code"
+                          className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-xs" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="plateNumber"
+                  render={({ field }) => (
+                    <FormItem className="flex-1">
+                      <FormControl>
+                        <Input
+                          placeholder="Number"
+                          className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-xs" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            <FormField
+              control={form.control}
+              name="price"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
+                    Asking Price
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="AED"
+                      className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-red-500 text-xs" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="mobile"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
+                    Mobile Number(Whatsapp)
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="+971 5X xxx xxxx"
+                      className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-red-500 text-xs" />
+                </FormItem>
+              )}
+            />
+
+            <Button
+              type="submit"
+              className="w-full h-12 hover:cursor-pointer bg-[#C5A034] hover:bg-[#D4AF37] text-black font-bold text-base rounded-lg mt-4 transition-colors duration-200"
+            >
+              Get Instant Offer
+            </Button>
+          </form>
+        </Form>
+      </div>
+    </div>
   );
 }

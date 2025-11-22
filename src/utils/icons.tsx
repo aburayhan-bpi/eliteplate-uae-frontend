@@ -51,14 +51,15 @@ import { FiEdit } from "react-icons/fi";
 import { GiStarsStack } from "react-icons/gi";
 import { GrMoney } from "react-icons/gr";
 import { HiOutlineBriefcase } from "react-icons/hi";
+import { HiOutlinePlus } from "react-icons/hi2";
+import { IoMdQuote } from "react-icons/io";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { LuMessageSquareText } from "react-icons/lu";
-import { HiOutlinePlus } from "react-icons/hi2";
 // Icons
 export const Icons = {
   LayoutDashboard,
   LuMessageSquareText,
-  HiOutlinePlus ,
+  HiOutlinePlus,
   Users,
   BarChart3,
   FileText,
@@ -107,4 +108,5 @@ export const Icons = {
   GiStarsStack,
   BsStars,
   CiLocationOn,
+  IoMdQuote,
 };

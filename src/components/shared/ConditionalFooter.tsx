@@ -30,7 +30,7 @@ const ConditionalFooter = () => {
   }
 
   return (
-    <div className="pb-16">
+    <div className="mt-40">
       <Footer />
     </div>
   );

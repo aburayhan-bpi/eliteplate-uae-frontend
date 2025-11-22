@@ -1,8 +1,10 @@
 import { cn } from "@/lib/utils";
+import { Icons } from "@/utils/icons";
 import Link from "next/link";
 
 interface CustomButtonProps {
   btnText: string;
+  btnIcon?: keyof typeof Icons;
   bgColor?: string;
   btnLink?: string;
   className?: string;
@@ -15,6 +17,7 @@ interface CustomButtonProps {
 
 const CustomButton = ({
   btnText,
+  btnIcon,
   bgColor,
   btnLink,
   className,
@@ -73,6 +76,8 @@ const CustomButton = ({
     className
   );
 
+  const IconComponent = btnIcon ? Icons[btnIcon] : null;
+
   // Button content with loading state
   const content = (
     <>
@@ -97,7 +102,12 @@ const CustomButton = ({
           ></path>
         </svg>
       )}
-      {btnText}
+      {/* {btnText} */}
+      {/* {IconComponent && !loading && <IconComponent className="h-4 w-4" />} {btnText} */}
+      <div className="flex items-center gap-2">
+        {!loading && IconComponent && <IconComponent className="h-4 w-4" />}
+        <span>{btnText}</span>
+      </div>
     </>
   );
 

@@ -25,7 +25,7 @@ const Hero = () => {
         </h2>
 
         {/* Subtext */}
-        <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-[#DBDBDB] max-w-2xl">
+        <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-[#DBDBDB] max-w-md">
           Buy and sell number plates from every emirate. Fast, direct and
           commission-free.
         </p>
@@ -35,20 +35,37 @@ const Hero = () => {
           <CustomButton
             btnText="Browse Plates"
             btnLink="/number-plates/buy"
-            bgColor="bg-primary"
+            bgColor=""
+            className="bg-primary  text-secondary font-semibold hover:bg-transparent backdrop-blur-xs hover:text-primary border border-primary"
+            btnIcon="Search"
           />
 
           <CustomButton
             btnText="List Your Plate"
-            btnLink="/number-plates/sell"
-            bgColor="bg-transparent border border-primary text-primary"
+            btnLink="/number-plates/buy"
+            className="bg-transparent border border-primary text-primary hover:bg-primary backdrop-blur-xs hover:text-secondary font-semibold"
+            btnIcon="HiOutlinePlus"
           />
 
           <CustomButton
             btnText="VIP Request"
             btnLink="/vip"
-            bgColor="bg-transparent border border-primary text-primary"
+            className="bg-transparent border border-primary text-primary hover:bg-primary backdrop-blur-xs hover:text-secondary font-semibold"
+            btnIcon="HiOutlinePlus"
           />
+
+          {/* <CustomButton
+            btnText="List Your Plate"
+            btnLink="/number-plates/sell"
+            bgColor="bg-transparent border border-primary text-primary"
+          /> */}
+
+          {/* 
+          <CustomButton
+            btnText="VIP Request"
+            btnLink="/vip"
+            bgColor="bg-transparent border border-primary text-primary"
+          /> */}
         </div>
       </div>
     </section>

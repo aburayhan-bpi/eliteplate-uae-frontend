@@ -1,5 +1,6 @@
 import Hero from "./Hero";
-import SellUrgentlySection from "./SellUrgent";
+import { SellUrgent } from "./SellUrgent";
+import Testimonial from "./Testimonial/Testimonial";
 
 const Homepage = () => {
   {
@@ -10,8 +11,11 @@ const Homepage = () => {
       <div>
         <Hero />
       </div>
-      <div>
-        <SellUrgentlySection />
+      <div className="mt-20">
+        <SellUrgent />
+      </div>
+      <div className="mt-20 customContainer mx-auto">
+        <Testimonial />
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-gray-300 pt-12 pb-6 border-t border-gray-800">
+    <footer className="bg-gray text-gray-300 pt-12 pb-6 ">
       <div className="max-w-7xl mx-auto px-6">
         {/* Top Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
