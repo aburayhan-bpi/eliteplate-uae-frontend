@@ -38,6 +38,7 @@ import { GiNotebook } from "react-icons/gi";
 import { GrDocumentPerformance } from "react-icons/gr";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LuNotebookPen } from "react-icons/lu";
+
 import {
   TbCalendarMonth,
   TbLayoutSidebarLeftCollapseFilled,
@@ -45,6 +46,7 @@ import {
   TbLogout2,
 } from "react-icons/tb";
 
+import { AiOutlineThunderbolt } from "react-icons/ai";
 import { BsSend, BsStars } from "react-icons/bs";
 import { CiLocationOn, CiStar } from "react-icons/ci";
 import { FaRegStar } from "react-icons/fa";
@@ -56,7 +58,7 @@ import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { LuDollarSign, LuMessageSquareText } from "react-icons/lu";
-import { MdOutlineStarOutline } from "react-icons/md";
+import { MdOutlineFileUpload, MdOutlineStarOutline } from "react-icons/md";
 import { RiQuestionLine } from "react-icons/ri";
 
 // Icons
@@ -121,4 +123,6 @@ export const Icons = {
   GiStarFormation,
   MdOutlineStarOutline,
   FiShield,
+  MdOutlineFileUpload,
+  AiOutlineThunderbolt,
 };
