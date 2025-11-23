@@ -68,9 +68,9 @@ export default function Navbar() {
     setIsLanguageDropdownOpen(false);
   };
 
-  const handleLoginClick = () => {
-    setIsMenuOpen(false);
-  };
+  //   const handleLoginClick = () => {
+  //     setIsMenuOpen(false);
+  //   };
 
   const toggleHamburgerMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -182,12 +182,15 @@ export default function Navbar() {
             </div>
 
             {/* Login Button (Desktop Only) */}
-            <button
-              onClick={handleLoginClick}
-              className="hidden md:block px-6 py-2 bg-yellow-400 text-black font-semibold rounded-md transition-all duration-300 text-sm hover:bg-yellow-500 hover:shadow-lg hover:shadow-yellow-400/50 active:scale-95"
-            >
-              Login
-            </button>
+            <Link href="/auth/login">
+              <button
+                // onClick={handleLoginClick}
+                onClick={() => setIsMenuOpen(false)}
+                className="hidden md:block px-6 py-2 bg-primary hover:bg-primary/90 text-secondary font-semibold rounded-md transition-all duration-300 text-sm hover:cursor-pointer"
+              >
+                Login
+              </button>
+            </Link>
 
             {/* Hamburger Button */}
             <button
@@ -233,13 +236,16 @@ export default function Navbar() {
                   }s both`,
                 }}
               >
-                <button
-                  onClick={handleLoginClick}
-                  className="w-full px-4 py-3 bg-yellow-400 text-black font-semibold rounded-md transition-all duration-300 text-sm hover:bg-yellow-500 hover:shadow-lg hover:shadow-yellow-400/50 active:scale-95 flex items-center justify-center gap-2 mt-2"
-                >
-                  <LogOut size={18} />
-                  Login
-                </button>
+                <Link href="/auth/login">
+                  <button
+                    //   onClick={handleLoginClick}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full px-4 py-3 bg-yellow-400 text-black font-semibold rounded-md transition-all duration-300 text-sm hover:bg-yellow-500 hover:shadow-lg hover:shadow-yellow-400/50 active:scale-95 flex items-center justify-center gap-2 mt-2"
+                  >
+                    <LogOut size={18} />
+                    Login
+                  </button>
+                </Link>
               </div>
             </div>
           </div>

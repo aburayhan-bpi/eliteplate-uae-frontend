@@ -31,7 +31,7 @@ const Homepage = () => {
 
             <CustomButton
               btnText="List Your Plate"
-              btnLink="/number-plates/buy"
+              btnLink="/number-plates/sell"
               className="bg-transparent border border-primary text-primary hover:bg-primary hover:text-secondary font-semibold"
               btnIcon="HiOutlinePlus"
             />

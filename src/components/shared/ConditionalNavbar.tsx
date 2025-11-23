@@ -7,7 +7,7 @@ const ConditionalNavbar = () => {
   const pathname = usePathname();
 
   // You can add more routes to hide navbar if needed
-  const hiddenRoutes = ["/dashboard"];
+  const hiddenRoutes = ["/dashboard", "/auth"];
 
   const shouldHideNavbar = hiddenRoutes.some((route) =>
     pathname.startsWith(route)
