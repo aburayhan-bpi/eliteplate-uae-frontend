@@ -45,16 +45,20 @@ import {
   TbLogout2,
 } from "react-icons/tb";
 
-import { BsStars } from "react-icons/bs";
-import { CiLocationOn } from "react-icons/ci";
-import { FiEdit } from "react-icons/fi";
-import { GiStarsStack } from "react-icons/gi";
+import { BsSend, BsStars } from "react-icons/bs";
+import { CiLocationOn, CiStar } from "react-icons/ci";
+import { FaRegStar } from "react-icons/fa";
+import { FiEdit, FiShield } from "react-icons/fi";
+import { GiStarFormation, GiStarsStack } from "react-icons/gi";
 import { GrMoney } from "react-icons/gr";
 import { HiOutlineBriefcase } from "react-icons/hi";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
 import { IoNotificationsSharp } from "react-icons/io5";
-import { LuMessageSquareText } from "react-icons/lu";
+import { LuDollarSign, LuMessageSquareText } from "react-icons/lu";
+import { MdOutlineStarOutline } from "react-icons/md";
+import { RiQuestionLine } from "react-icons/ri";
+
 // Icons
 export const Icons = {
   LayoutDashboard,
@@ -109,4 +113,12 @@ export const Icons = {
   BsStars,
   CiLocationOn,
   IoMdQuote,
+  CiStar,
+  RiQuestionLine,
+  LuDollarSign,
+  FaRegStar,
+  BsSend,
+  GiStarFormation,
+  MdOutlineStarOutline,
+  FiShield,
 };

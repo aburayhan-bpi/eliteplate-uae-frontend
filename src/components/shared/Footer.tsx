@@ -70,12 +70,15 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-white text-sm">
+                <Link
+                  href="/terms-of-service"
+                  className="hover:text-white text-sm"
+                >
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white text-sm">
+                <Link href="/contact-us" className="hover:text-white text-sm">
                   Contact Us
                 </Link>
               </li>

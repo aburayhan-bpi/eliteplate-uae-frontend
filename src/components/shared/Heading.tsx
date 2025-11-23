@@ -1,14 +1,33 @@
-import React from 'react'
+import { cn } from "@/utils";
 
-function Heading() {
+function Heading({
+  title,
+  subtitle,
+  titleClassName,
+  subtitleClassName,
+}: {
+  title?: string;
+  subtitle?: string;
+  titleClassName?: string;
+  subtitleClassName?: string;
+}) {
   return (
-     <div className="text-center mb-12">
-        <h1 className="text-4xl font-semibold text-[#1B22E5] mb-2">How it Works</h1>
-        <p className="text-lg text-gray-600">
-          Connecting Support Workers and Providers Like Never Before.
-        </p>
-      </div>
-  )
+    <div className="text-center mb-12">
+      <h1
+        className={`${cn(
+          "text-4xl font-semibold text-primary mb-2",
+          titleClassName
+        )}`}
+      >
+        {title ?? ""}
+      </h1>
+      <p
+        className={`${cn("text-lg text-muted-foreground", subtitleClassName)}`}
+      >
+        {subtitle ?? ""}
+      </p>
+    </div>
+  );
 }
 
-export default Heading
+export default Heading;

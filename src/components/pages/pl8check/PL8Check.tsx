@@ -1,7 +1,170 @@
+"use client";
+
+import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import Heading from "@/components/shared/Heading";
+import { emirates } from "@/lib/constants";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { z } from "zod";
+
+// ------------------ ZOD SCHEMA ------------------
+const schema = z.object({
+  emirate: z.string().min(1, "Please select an emirate"),
+  plateCode: z.string().min(1, "Plate code is required"),
+  plateNumber: z.string().min(1, "Plate number is required"),
+  mobile: z
+    .string()
+    .min(1, "Mobile number is required")
+    .regex(
+      /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
+      "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
+    ),
+});
+
+type FormType = z.infer<typeof schema>;
+
 const PL8Check = () => {
+  const [loading, setLoading] = useState(false);
+
+  const {
+    control,
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormType>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      emirate: "",
+      plateCode: "",
+      plateNumber: "",
+      mobile: "",
+    },
+  });
+
+  const onSubmit: SubmitHandler<FormType> = (data) => {
+    setLoading(true);
+    console.log("FORM DATA:", data);
+    setTimeout(() => setLoading(false), 800);
+  };
+
   return (
-    <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0">
-      PL8Checker
+    <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 mt-20">
+      <Heading
+        title="Not sure what your plate is worth?"
+        subtitle="Let our expert team give you an estimate."
+        titleClassName="text-foreground text-center"
+        subtitleClassName="text-muted-foreground text-center"
+      />
+
+      <div className="mt-10 bg-card bg-gray rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          {/* Emirate */}
+          <div className="flex flex-col space-y-1">
+            <label className="text-sm text-muted-foreground">Emirate</label>
+
+            <Controller
+              name="emirate"
+              control={control}
+              render={({ field }) => (
+                <CustomDropdown
+                  options={emirates}
+                  placeholder="Select Emirate"
+                  value={field.value}
+                  onChange={(value) => field.onChange(value)}
+                  className="w-full"
+                  triggerClassName="
+                    bg-secondary border-border text-secondary-foreground
+                    rounded-lg h-12 hover:bg-accent transition
+                  "
+                  dropdownClassName="bg-card border-border"
+                  optionClassName="hover:bg-muted border-border text-card-foreground"
+                />
+              )}
+            />
+
+            {errors.emirate && (
+              <p className="text-destructive text-xs mt-1">
+                {errors.emirate.message}
+              </p>
+            )}
+          </div>
+
+          {/* Plate Code + Plate Number */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Plate Code */}
+            <div className="flex flex-col space-y-1">
+              <label className="text-sm text-muted-foreground">
+                Plate Code
+              </label>
+
+              <input
+                {...register("plateCode")}
+                placeholder="e.g. D, 12"
+                className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3
+                  ${errors.plateCode ? "border-destructive" : "border-border"}`}
+              />
+
+              {errors.plateCode && (
+                <p className="text-destructive text-xs mt-1">
+                  {errors.plateCode.message}
+                </p>
+              )}
+            </div>
+
+            {/* Plate Number */}
+            <div className="flex flex-col space-y-1">
+              <label className="text-sm text-muted-foreground">
+                Plate Number
+              </label>
+
+              <input
+                {...register("plateNumber")}
+                placeholder="e.g. 1234"
+                className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
+                  ${
+                    errors.plateNumber ? "border-destructive" : "border-border"
+                  }`}
+              />
+
+              {errors.plateNumber && (
+                <p className="text-destructive text-xs mt-1">
+                  {errors.plateNumber.message}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile */}
+          <div className="flex flex-col space-y-1">
+            <label className="text-sm text-muted-foreground">
+              Mobile Number (Whatsapp)
+            </label>
+
+            <input
+              {...register("mobile")}
+              placeholder="+971 5X xxx xxxx"
+              className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
+                ${errors.mobile ? "border-destructive" : "border-border"}`}
+            />
+
+            {errors.mobile && (
+              <p className="text-destructive text-xs mt-1">
+                {errors.mobile.message}
+              </p>
+            )}
+          </div>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Processing..." : "Get Plate Value"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

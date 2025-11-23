@@ -5,6 +5,7 @@ import Link from "next/link";
 interface CustomButtonProps {
   btnText: string;
   btnIcon?: keyof typeof Icons;
+  iconClassName?: string;
   bgColor?: string;
   btnLink?: string;
   className?: string;
@@ -18,6 +19,7 @@ interface CustomButtonProps {
 const CustomButton = ({
   btnText,
   btnIcon,
+  iconClassName,
   bgColor,
   btnLink,
   className,
@@ -105,7 +107,9 @@ const CustomButton = ({
       {/* {btnText} */}
       {/* {IconComponent && !loading && <IconComponent className="h-4 w-4" />} {btnText} */}
       <div className="flex items-center gap-2">
-        {!loading && IconComponent && <IconComponent className="h-4 w-4" />}
+        {!loading && IconComponent && (
+          <IconComponent className={`${(cn("h-4 w-4"), iconClassName)}`} />
+        )}
         <span>{btnText}</span>
       </div>
     </>

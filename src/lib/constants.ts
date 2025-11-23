@@ -59,3 +59,14 @@ export const SIDEBAR_ITEMS = [
     roles: ["CUSTOMER"],
   },
 ];
+
+export const emirates = [
+  { value: "Any Emirate", label: "Any Emirate" },
+  { value: "Abu Dhabi", label: "Abu Dhabi" },
+  { value: "Dubai", label: "Dubai" },
+  { value: "Sharjah", label: "Sharjah" },
+  { value: "Ajman", label: "Ajman" },
+  { value: "Fujairah", label: "Fujairah" },
+  { value: "Ras al Khaimah", label: "Ras al Khaimah" },
+  { value: "Umm al Quwain", label: "Umm al Quwain" },
+];

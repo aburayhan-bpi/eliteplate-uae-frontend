@@ -174,7 +174,7 @@ body {
 
   /* === MUTED === */
   --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.92 0 0); /* #DBDBDB */
+  --muted-foreground: oklch(89.143% 0.0001 271.152); /* #DBDBDB */
 
   /* === ACCENT === */
   --accent: oklch(0.2 0 0);

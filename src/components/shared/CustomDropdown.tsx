@@ -102,7 +102,7 @@ export const CustomDropdown = ({
               >
                 <span className="text-left">{option.label}</span>
                 {value === option.value && (
-                  <Check className="w-4 h-4 text-blue-600" />
+                  <Check className="w-4 h-4 text-primary" />
                 )}
               </button>
             ))}

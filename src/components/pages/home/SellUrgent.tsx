@@ -16,17 +16,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { emirates } from "@/lib/constants";
 import { useState } from "react";
-
-const emirates = [
-  { value: "Abu Dhabi", label: "Abu Dhabi" },
-  { value: "Dubai", label: "Dubai" },
-  { value: "Sharjah", label: "Sharjah" },
-  { value: "Ajman", label: "Ajman" },
-  { value: "Fujairah", label: "Fujairah" },
-  { value: "Ras al Khaimah", label: "Ras al Khaimah" },
-  { value: "Umm al Quwain", label: "Umm al Quwain" },
-];
 
 const formSchema = z
   .object({
@@ -116,7 +107,7 @@ export function SellUrgent() {
         <h1 className="text-3xl font-semibold text-white mb-2">
           Need to Sell Urgently?
         </h1>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-muted-foreground text-sm leading-relaxed">
           Get a no-obligation Buy Now price from our team fast, fair, and
           private.
         </p>
@@ -254,14 +245,14 @@ export function SellUrgent() {
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage className="text-red-500 text-xs" />
+                  <FormMessage className="text-red text-xs" />
                 </FormItem>
               )}
             />
 
             <Button
               type="submit"
-              className="w-full h-12 hover:cursor-pointer bg-[#C5A034] hover:bg-[#D4AF37] text-black font-bold text-base rounded-lg mt-4 transition-colors duration-200"
+              className="w-full h-12 hover:cursor-pointer bg-primary hover:bg-primary/80 text-black font-bold text-base rounded-lg mt-4 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Get Instant Offer
             </Button>

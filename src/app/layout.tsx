@@ -45,18 +45,18 @@ import ConditionalFooter from "@/components/shared/ConditionalFooter";
 import ConditionalNavbar from "@/components/shared/ConditionalNavbar";
 import ReduxProvider from "@/redux/ReduxProvider";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Able",
-  description: "Personal website of Able",
+  title: "UAEPL8",
+  description: "Personal website of UAEPL8",
 };
 
 export default async function RootLayout({
@@ -67,7 +67,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.className} antialiased`}
+        className={`${dmSans.className} antialiased`}
         suppressHydrationWarning
       >
         <ReduxProvider>

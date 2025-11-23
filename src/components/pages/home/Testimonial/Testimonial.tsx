@@ -8,22 +8,19 @@ const Testimonial = () => {
       name: "Sarah K.",
       message:
         "Found the perfect plate for my car without paying broker commissions.",
-      profileImage:
-        "https://scontent.fdac15-1.fna.fbcdn.net/v/t39.30808-6/518270247_1780187369518001_2666282020567180997_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AWjOFXlWKJgQ7kNvwGamcA6&_nc_oc=AdlD40jKW2zb3z4DPNJTzVaes_Ggr3vHCxZ2oUvaZsg0uFl4Sf_oB3X0fAKy_MHM7io&_nc_zt=23&_nc_ht=scontent.fdac15-1.fna&_nc_gid=UOq0opW6wLkhb501DzBHeg&oh=00_AfgH8EjMBuEhjlxsj2JQwns3Px42ylNBAyDbhSl2NI1aaw&oe=69276EA7",
+      profileImage: "/placeholder/avatar2.jpg",
     },
     {
       id: 2,
       name: "Mohammed A.",
       message: "Fast service and the best prices I could find online.",
-      profileImage:
-        "https://scontent.fdac15-1.fna.fbcdn.net/v/t39.30808-6/518270247_1780187369518001_2666282020567180997_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AWjOFXlWKJgQ7kNvwGamcA6&_nc_oc=AdlD40jKW2zb3z4DPNJTzVaes_Ggr3vHCxZ2oUvaZsg0uFl4Sf_oB3X0fAKy_MHM7io&_nc_zt=23&_nc_ht=scontent.fdac15-1.fna&_nc_gid=UOq0opW6wLkhb501DzBHeg&oh=00_AfgH8EjMBuEhjlxsj2JQwns3Px42ylNBAyDbhSl2NI1aaw&oe=69276EA7",
+      profileImage: "/placeholder/avatar2.jpg",
     },
     {
       id: 3,
       name: "Liam R.",
       message: "Process was smooth, transparent, and super quick!",
-      profileImage:
-        "https://scontent.fdac15-1.fna.fbcdn.net/v/t39.30808-6/518270247_1780187369518001_2666282020567180997_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AWjOFXlWKJgQ7kNvwGamcA6&_nc_oc=AdlD40jKW2zb3z4DPNJTzVaes_Ggr3vHCxZ2oUvaZsg0uFl4Sf_oB3X0fAKy_MHM7io&_nc_zt=23&_nc_ht=scontent.fdac15-1.fna&_nc_gid=UOq0opW6wLkhb501DzBHeg&oh=00_AfgH8EjMBuEhjlxsj2JQwns3Px42ylNBAyDbhSl2NI1aaw&oe=69276EA7",
+      profileImage: "/placeholder/avatar2.jpg",
     },
     // {
     //   id: 4,
