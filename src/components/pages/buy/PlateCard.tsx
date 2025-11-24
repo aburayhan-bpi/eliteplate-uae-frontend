@@ -20,7 +20,7 @@ export default function PlateCard({
   const imgSrc = `/plates/${plate.location}-${plate.plateCode}-${plate.plateNumber}.png`;
 
   return (
-    <div className="bg-background border rounded-2xl p-4 w-full">
+    <div className="bg-gray border rounded-2xl p-4 w-full">
       {/* Plate image box */}
       <div className="border p-2 rounded-2xl">
         <div className="bg-white rounded-xl flex items-center justify-center h-[100px] sm:h-[120px] md:h-[130px]">

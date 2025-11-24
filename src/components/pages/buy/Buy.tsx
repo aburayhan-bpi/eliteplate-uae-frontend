@@ -128,7 +128,7 @@ const Buy = () => {
             placeholder="Enter Plate Code"
             value={plateCode}
             onChange={(e) => setPlateCode(e.target.value)}
-            className="h-12 px-3 bg-gray border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-gold !focus-visible:border-gold "
+            className="h-12 px-3 bg-secondary! border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-primary !focus-visible:border-primary "
           />
         </div>
 
@@ -140,7 +140,7 @@ const Buy = () => {
             placeholder="e.g. 1000"
             value={priceRange}
             onChange={(e) => setPriceRange(e.target.value)}
-            className="h-12 px-3 bg-gray border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-gold !focus-visible:border-gold"
+            className="h-12 px-3 bg-secondary! border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-gold !focus-visible:border-gold"
           />
         </div>
 
