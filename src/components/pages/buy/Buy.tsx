@@ -1,8 +1,10 @@
 "use client";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import Pagination from "@/components/shared/Pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePagination } from "@/hooks/usePagination";
 import { emirates, plateDigitOptions, sortByOptions } from "@/lib/constants";
 import { useGetAllPlatesQuery } from "@/redux/api/plates/platesApi";
 import { SortBy } from "@/types/global";
@@ -59,6 +61,15 @@ const Buy = () => {
       setSort((searchParams.get("sortBy") as SortBy) || "");
   }, [searchParams]);
 
+  const {
+    currentPage,
+    setCurrentPage,
+    itemsPerPage,
+    setItemsPerPage,
+    paginatedData,
+    totalItems,
+  } = usePagination(plates?.data || [], 11);
+
   //   handle chat
   const handleChat = (number: string) => {
     // console.log(number);
@@ -73,9 +84,9 @@ const Buy = () => {
 
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 mt-10">
-      <h2 className="text-green flex items-center justify-end">
+      {/* <h2 className="text-green flex items-center justify-end">
         {plates?.data?.length ?? "-"}
-      </h2>
+      </h2> */}
 
       {/* Filter Section */}
       <div className="grid gap-6 grid-cols-1 md:grid-cols-4 lg:grid-cols-5">
@@ -156,7 +167,7 @@ const Buy = () => {
           disabled={isFetching}
           className="flex items-center justify-center w-full md:w-fit px-6! hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 gap-2"
         >
-          {isFetching ? (
+          {!isPlatesLoading && isFetching ? (
             <div className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full"></div>
           ) : (
             <Icons.Search className="w-5 h-5" />
@@ -186,8 +197,17 @@ const Buy = () => {
               <PlateCardSkeleton key={i} />
             ))}
 
-          {!isPlatesLoading &&
+          {/* {!isPlatesLoading &&
             plates?.data?.map((plate) => (
+              <PlateCard
+                key={plate.id}
+                plate={plate}
+                handleChat={handleChat}
+                handleCall={handleCall}
+              />
+            ))} */}
+          {!isPlatesLoading &&
+            paginatedData.map((plate) => (
               <PlateCard
                 key={plate.id}
                 plate={plate}
@@ -215,6 +235,13 @@ const Buy = () => {
             </div>
           )}
         </div>
+        <Pagination
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          onPageChange={setCurrentPage}
+          onItemsPerPageChange={setItemsPerPage}
+        />
       </div>
     </div>
   );
