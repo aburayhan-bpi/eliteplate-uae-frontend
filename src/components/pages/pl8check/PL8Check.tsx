@@ -42,9 +42,10 @@ const PL8Check = () => {
     },
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const onSubmit: SubmitHandler<FormType> = (data) => {
     setLoading(true);
-    console.log("FORM DATA:", data);
+    // console.log("FORM DATA:", data);
     setTimeout(() => setLoading(false), 800);
   };
 

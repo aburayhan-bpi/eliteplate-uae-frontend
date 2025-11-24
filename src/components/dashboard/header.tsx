@@ -1,6 +1,6 @@
 "use client";
 import { logout } from "@/redux/features/user/authSlice";
-import { useAppDispatch, useAppSelector } from "@/redux/hook";
+import { useAppDispatch } from "@/redux/hook";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,7 +22,16 @@ export function Header({
 }: HeaderProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const user = useAppSelector((state) => state.auth.user);
+  //   const user = useAppSelector((state) => state.auth.user);
+  const user = {
+    id: "3",
+    firstName: "Abu",
+    lastName: "Rayhan",
+    email: "user@example.com",
+    role: "provider",
+    password: "user123",
+    profileImage: "https://api.dicebear.com/7.x/avataaars/svg?seed=user",
+  };
 
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);

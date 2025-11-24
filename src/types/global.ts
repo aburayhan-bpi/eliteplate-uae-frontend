@@ -6,22 +6,12 @@ export interface IBaseResponse<T = void> {
 }
 
 export enum UserRole {
-  STAFF = "STAFF",
-  CUSTOMER = "CUSTOMER",
+  USER = "USER",
+  ADMIN = "ADMIN",
 }
 
 export interface ChildrenProps {
   children: React.ReactNode;
-}
-
-// How It Works Card Props === HOMEPAGE
-
-export interface HowItWorksCardProps {
-  serial: number;
-  title: string;
-  subtitle: string;
-  titleColor?: string;
-  sectionBg?: string;
 }
 
 // Icon section type
@@ -82,100 +72,41 @@ export interface IVerifyOTPPayload {
 
 export type IVerifyOTPResponse = IBaseResponse<{ accessToken: string }>;
 
-// -----------------------------
-// 🔹 Address Type
-// -----------------------------
-export interface IAddress {
+// =================== Plate Types
+
+export type SortBy = "priceLowToHigh" | "priceHighToLow" | "";
+
+export interface IFilter {
+  location: string;
+  digits: string;
+  plateCode?: string;
+  plateNumber: string;
+  minPrice: string;
+  sortBy: SortBy;
+}
+
+export interface IPlate {
   id: string;
-  city: string;
-  country: string;
-  postcode: string;
-  state: string;
-  latitude: number | null;
-  longitude: number | null;
+  userId: string;
+  location: string;
+  plateNumber: string;
+  plateCode: string;
+  price: number;
+  mobileNumber: string;
+  isVIP: boolean;
+  isExpire: boolean;
+  expireAt: string;
+  notifyAdmin: string | null;
   createdAt: string;
   updatedAt: string;
-  userId: string;
-  patientId: string | null;
 }
+export type IPlatePayload = IFilter;
+export type IPlateResponse = IBaseResponse<IPlate[]>;
 
-// -----------------------------
-// 🔹 Stuff (for STAFF role)
-// -----------------------------
-export interface IStuff {
-  id: string;
-  availabilityHours: string;
-  bio: string;
-  createdAt: string;
-  updatedAt: string;
-  dayOfWeek: string[];
-  endTime: string | null;
-  startTime: string | null;
-  experienceYears: number | null;
-  expertise: string[];
-  serviceAvailability: "IMMEDIATE" | "SCHEDULED" | string;
-  serviceCategory: string;
-  stuffStatus: "ACTIVE" | "INACTIVE" | string;
-  shiftType: string[];
-  totalWorkTime: number | null;
-  certifications: string[];
-  languages: string[];
-  travelDistance: string;
-  userId: string;
-}
-
-// -----------------------------
-// 🔹 Customer (for CUSTOMER role)
-// -----------------------------
-export interface ICustomer {
-  id: string;
-  bio: string;
-  createdAt: string;
-  updatedAt: string;
-  haveFunding: boolean;
-  isAdult: boolean;
-  supportFor: "SELF" | "FAMILY_MEMBER" | string;
-  userId: string;
-  portalAccess: boolean;
-  lastLogin: string | null;
-}
-
-// -----------------------------
-// 🔹 Base User (common fields)
-// -----------------------------
-export interface IBaseUser {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  profileImage: string;
-  phoneNumber: string;
-  gender: "MALE" | "FEMALE" | "OTHER" | string;
-  status: "ACTIVE" | "INACTIVE" | "BANNED" | string;
-  address: IAddress[];
-}
-
-// -----------------------------
-// 🔹 Full User Profile (union type)
-// -----------------------------
-export type IUserProfile =
-  | (IBaseUser & {
-      role: "STAFF";
-      stuff: IStuff;
-      customer: null;
-    })
-  | (IBaseUser & {
-      role: "CUSTOMER";
-      stuff: null;
-      customer: ICustomer;
-    })
-  | (IBaseUser & {
-      role: "ADMIN" | string;
-      stuff: null;
-      customer: null;
-    });
-
-// -----------------------------
-// 🔹 Get Profile Response
-// -----------------------------
-export type IGetProfileResponse = IBaseResponse<IUserProfile>;
+// {
+//     "selectedEmirate": "Sharjah",
+//     "digit": "3",
+//     "plateCode": "4",
+//     "priceRange": "8",
+//     "sort": "priceLowToHigh"
+// }

@@ -56,9 +56,13 @@ import { GrMoney } from "react-icons/gr";
 import { HiOutlineBriefcase } from "react-icons/hi";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
-import { IoNotificationsSharp } from "react-icons/io5";
+import { IoCallOutline, IoNotificationsSharp } from "react-icons/io5";
 import { LuDollarSign, LuMessageSquareText } from "react-icons/lu";
-import { MdOutlineFileUpload, MdOutlineStarOutline } from "react-icons/md";
+import {
+  MdOutlineFileUpload,
+  MdOutlineMessage,
+  MdOutlineStarOutline,
+} from "react-icons/md";
 import { RiQuestionLine } from "react-icons/ri";
 
 // Icons
@@ -125,4 +129,6 @@ export const Icons = {
   FiShield,
   MdOutlineFileUpload,
   AiOutlineThunderbolt,
+  MdOutlineMessage,
+  IoCallOutline,
 };
