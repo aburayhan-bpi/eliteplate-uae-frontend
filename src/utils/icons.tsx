@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   Loader,
   Lock,
+  LogIn,
   LogOut,
   Mail,
   MapPin,
@@ -57,7 +58,7 @@ import { HiOutlineBriefcase } from "react-icons/hi";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
 import { IoCallOutline, IoNotificationsSharp } from "react-icons/io5";
-import { LuDollarSign, LuMessageSquareText } from "react-icons/lu";
+import { LuDollarSign, LuMessageSquareText, LuUserRound } from "react-icons/lu";
 import {
   MdOutlineFileUpload,
   MdOutlineMessage,
@@ -81,6 +82,7 @@ export const Icons = {
   Moon,
   Monitor,
   LogOut,
+  LogIn,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -131,4 +133,5 @@ export const Icons = {
   AiOutlineThunderbolt,
   MdOutlineMessage,
   IoCallOutline,
+  LuUserRound,
 };

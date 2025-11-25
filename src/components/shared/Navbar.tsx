@@ -1,10 +1,13 @@
 "use client";
 
-import { ChevronDown, LogOut, Menu, X } from "lucide-react";
+import { UserRole } from "@/types/global";
+import { Icons } from "@/utils/icons";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 export interface NavItem {
   label: string;
@@ -16,7 +19,14 @@ const LANGUAGE_OPTIONS = [
   { code: "en", label: "ENG", flag: "/flags/ENG.png", countryName: "US" },
 ] as const;
 
-const DEFAULT_MENU_ITEMS: NavItem[] = [
+// const DEFAULT_MENU_ITEMS: NavItem[] = [
+//   { label: "Home", href: "/" },
+//   { label: "PL8 Check", href: "/pl8-check" },
+//   { label: "Buy", href: "/number-plates/buy" },
+//   { label: "Sell", href: "/number-plates/sell" },
+//   { label: "VIP", href: "/vip" },
+// ];
+const USER_MENU_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "PL8 Check", href: "/pl8-check" },
   { label: "Buy", href: "/number-plates/buy" },
@@ -24,7 +34,23 @@ const DEFAULT_MENU_ITEMS: NavItem[] = [
   { label: "VIP", href: "/vip" },
 ];
 
+const ADMIN_MENU_ITEMS: NavItem[] = [
+  { label: "Search", href: "/admin/search" },
+  { label: "My Lists", href: "/admin/my-lists" },
+];
+
 export default function Navbar() {
+  const router = useRouter();
+  const user = {
+    id: "3",
+    name: "Abu Rayhan",
+    email: "user@example.com",
+    role: "user",
+    // role: "super_admin",
+    password: "user123",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=user",
+  };
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState<"en" | "ar">("en");
@@ -72,6 +98,12 @@ export default function Navbar() {
   //     setIsMenuOpen(false);
   //   };
 
+  const handleLogout = () => {
+    toast.success("Logout successful!");
+    router.replace("/");
+    setIsMenuOpen(false);
+  };
+
   const toggleHamburgerMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -83,6 +115,8 @@ export default function Navbar() {
     if (href === "/" && pathname === "/") return true;
     return pathname.startsWith(href) && href !== "/";
   };
+  const menuItems =
+    user?.role === UserRole.SUPER_ADMIN ? ADMIN_MENU_ITEMS : USER_MENU_ITEMS;
 
   return (
     <nav className="fixed left-0 right-0 w-full top-0 z-40 bg-black border-b text-white shadow-lg">
@@ -95,7 +129,7 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-1">
-            {DEFAULT_MENU_ITEMS.map((item) => (
+            {menuItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <span
                   className={`px-4 py-2 rounded-md font-medium cursor-pointer transition-all duration-300 ${
@@ -139,6 +173,7 @@ export default function Navbar() {
                 />
               </button>
 
+              {/* Language */}
               {isLanguageDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-2xl shadow-black/50 z-50 overflow-hidden">
                   {LANGUAGE_OPTIONS.map((option, idx) => {
@@ -182,7 +217,7 @@ export default function Navbar() {
             </div>
 
             {/* Login Button (Desktop Only) */}
-            <Link href="/auth/login">
+            {/* <Link href="/auth/login">
               <button
                 // onClick={handleLoginClick}
                 onClick={() => setIsMenuOpen(false)}
@@ -190,33 +225,68 @@ export default function Navbar() {
               >
                 Login
               </button>
-            </Link>
+            </Link> */}
+
+            {/* if a USER logged in show this avatar with Link */}
+            <div>
+              {user && user?.role === UserRole.USER && (
+                <Link
+                  href="/"
+                  className="bg-foreground/15 p-2 rounded-full flex items-center justify-center 
+               hover:bg-foreground/25 transition"
+                >
+                  <Icons.LuUserRound className="w-5 h-5 text-foreground" />
+                </Link>
+              )}
+            </div>
+
+            {user ? (
+              <button
+                //   onClick={handleLoginClick}
+                title="Log Out"
+                onClick={handleLogout}
+                //   onClick={() => setIsMenuOpen(false)}
+                className="hidden md:block px-6 py-2 bg-primary hover:bg-primary/90 text-secondary font-semibold rounded-md transition-all duration-300 text-sm hover:cursor-pointer"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link href="/auth/login">
+                <button
+                  // onClick={handleLoginClick}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hidden md:block px-6 py-2 bg-primary hover:bg-primary/90 text-secondary font-semibold rounded-md transition-all duration-300 text-sm hover:cursor-pointer"
+                >
+                  Login
+                </button>
+              </Link>
+            )}
 
             {/* Hamburger Button */}
             <button
               onClick={toggleHamburgerMenu}
-              className="md:hidden p-2 rounded-md bg-gray-900 text-white border border-gray-700 transition-all duration-300 hover:border-yellow-400 hover:bg-gray-800 active:scale-95"
+              className="md:hidden p-2 rounded-md bg-gray text-foreground border border-gray transition-all duration-300 hover:border-primary active:scale-95 hover:cursor-pointer"
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
-        {isMenuOpen && (
+        {/* {isMenuOpen && (
           <div
             ref={menuRef}
             className="md:hidden fixed left-0 right-0 top-20 bg-black border-b border-gray-700 shadow-lg animate-in slide-in-from-top-3 fade-in duration-300 origin-top"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-1">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-1 ">
               {DEFAULT_MENU_ITEMS.map((item, index) => (
                 <Link key={item.href} href={item.href}>
                   <span
-                    className={`block px-4 py-3 rounded-md font-medium cursor-pointer transition-all duration-300 ${
+                    className={`block px-4 py-3 my-0.5 rounded-md font-medium cursor-pointer transition-all duration-300 ${
                       isPageActive(item.href)
-                        ? "bg-gray-800 text-white border-l-1 border-primary"
-                        : "text-gray-300 hover:text-white hover:bg-gray-800"
+                        ? "bg-primary/20 text-foreground border-l-1 border-primary"
+                        : "text-foreground/70 hover:text-foreground hover:bg-primary/20"
                     }`}
                     style={{
                       animation: `slideDown 0.3s ease-out ${
@@ -236,16 +306,96 @@ export default function Navbar() {
                   }s both`,
                 }}
               >
-                <Link href="/auth/login">
+                {user ? (
                   <button
                     //   onClick={handleLoginClick}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="w-full px-4 py-3 bg-yellow-400 text-black font-semibold rounded-md transition-all duration-300 text-sm hover:bg-yellow-500 hover:shadow-lg hover:shadow-yellow-400/50 active:scale-95 flex items-center justify-center gap-2 mt-2"
+                    title="Log Out"
+                    onClick={handleLogout}
+                    //   onClick={() => setIsMenuOpen(false)}
+                    className="w-full px-4 py-3 bg-primary hover:bg-primary/90 text-black font-semibold rounded-md transition-all duration-200 text-sm  flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
                   >
-                    <LogOut size={18} />
-                    Login
+                    <Icons.LogOut size={18} />
+                    Logout
                   </button>
+                ) : (
+                  <Link href="/auth/login">
+                    <button
+                      title="Log In"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="w-full px-4 py-3 bg-primary hover:bg-primary/90 text-black font-semibold rounded-md transition-all duration-200 text-sm  flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
+                    >
+                      <Icons.LogIn size={18} />
+                      Login
+                    </button>
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        )} */}
+        {isMenuOpen && (
+          <div
+            ref={menuRef}
+            className="
+      md:hidden 
+      fixed left-0 right-0 top-20 
+      bg-black border-b border-gray-700 shadow-lg
+      animate-in slide-in-from-top-3 fade-in duration-300 origin-top
+      max-h-[70vh] overflow-y-auto
+    "
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-1">
+              {menuItems.map((item, index) => (
+                <Link key={item.href} href={item.href}>
+                  <span
+                    className={`block px-4 py-3 my-0.5 rounded-md font-medium cursor-pointer transition-all duration-300 ${
+                      isPageActive(item.href)
+                        ? "bg-primary/20 text-foreground border-l-1 border-primary"
+                        : "text-foreground/70 hover:text-foreground hover:bg-primary/20"
+                    }`}
+                    style={{
+                      animation: `slideDown 0.3s ease-out ${
+                        index * 0.08
+                      }s both`,
+                    }}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
+              ))}
+
+              <div
+                style={{
+                  animation: `slideDown 0.3s ease-out ${
+                    menuItems.length * 0.08
+                  }s both`,
+                }}
+              >
+                {user ? (
+                  <button
+                    title="Log Out"
+                    onClick={handleLogout}
+                    className="w-full px-4 py-3 bg-primary hover:bg-primary/90 
+            text-black font-semibold rounded-md transition-all duration-200 
+            text-sm flex items-center justify-center gap-2 mt-2"
+                  >
+                    <Icons.LogOut size={18} />
+                    Logout
+                  </button>
+                ) : (
+                  <Link href="/auth/login">
+                    <button
+                      title="Log In"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="w-full px-4 py-3 bg-primary hover:bg-primary/90 
+              text-black font-semibold rounded-md transition-all duration-200 
+              text-sm flex items-center justify-center gap-2 mt-2"
+                    >
+                      <Icons.LogIn size={18} />
+                      Login
+                    </button>
+                  </Link>
+                )}
               </div>
             </div>
           </div>

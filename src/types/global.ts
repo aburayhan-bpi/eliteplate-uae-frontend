@@ -6,8 +6,8 @@ export interface IBaseResponse<T = void> {
 }
 
 export enum UserRole {
-  USER = "USER",
-  ADMIN = "ADMIN",
+  USER = "user",
+  SUPER_ADMIN = "super_admin",
 }
 
 export interface ChildrenProps {
