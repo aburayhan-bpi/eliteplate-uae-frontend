@@ -71,6 +71,25 @@ export interface IVerifyOTPPayload {
 }
 
 export type IVerifyOTPResponse = IBaseResponse<{ accessToken: string }>;
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 // =================== Plate Types
 
@@ -134,3 +153,52 @@ export interface IContactUsPayload {
 
 export type IContactUsRequest = IContactUsPayload;
 export type IContactUsResponse = IBaseResponse;
+
+// Sell Urgent Types
+
+export interface ISellUrgentPayload {
+  emirate: string;
+  plateCode: string;
+  plateNumber: string;
+  askingPrice: number;
+  mobileNumber: string;
+}
+
+export type ISellUrgentRequest = ISellUrgentPayload;
+export type ISellUrgentResponse = IBaseResponse;
+
+// VIP Request Types
+
+export interface IVIPRequestFormPayload {
+  fullName: string;
+  plateNumber: string;
+  budget: number;
+  emirate: string;
+  mobileNumber: string;
+  additionalNotes: string;
+}
+
+export type IVIPRequestFormRequest = IVIPRequestFormPayload;
+export type IVIPRequestResponse = IBaseResponse;
+
+// Sell Plate Types
+
+export enum NotifyAdmin {
+  whatsapp = "whatsapp",
+  sms = "sms",
+  both = "both",
+}
+
+export interface ISellYourPlatePayload {
+  location: string;
+  plateNumber: string;
+  plateCode: string;
+  price: number;
+  mobileNumber: string;
+  notifyAdmin: NotifyAdmin;
+}
+
+export type ISellYourPlateRequest = ISellYourPlatePayload;
+export type ISellYourPlateResponse = IBaseResponse<
+  Partial<Omit<IPlate, "notifyAdmin">>
+>;

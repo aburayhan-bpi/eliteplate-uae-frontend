@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -17,6 +16,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { emirates } from "@/lib/constants";
+
+import AnimateMessage from "@/components/shared/AnimateMessage";
+import { useSellUrgentMutation } from "@/redux/api/sellurgent/sellUrgentApi";
+import { ISellUrgentPayload } from "@/types/global";
 import { useState } from "react";
 
 const formSchema = z
@@ -63,7 +66,7 @@ const formSchema = z
     } else {
       // Other emirates typically use single letters or letters/numbers
       // Keeping it flexible but ensuring it's not too long
-      if (data.plateCode.length > 4) {
+      if (data.plateCode.length > 6) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Code is too long",
@@ -74,8 +77,13 @@ const formSchema = z
   });
 
 export function SellUrgent() {
+  const [sellUrgent, { isLoading: isSellUrgentLoading }] =
+    useSellUrgentMutation();
   // message
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -88,16 +96,48 @@ export function SellUrgent() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log("Form Submitted:", values);
-    // toast.success(
-    //   "Request submitted successfully! We will contact you shortly."
-    // );
-    form.reset();
-    setMessage("Request submitted successfully! We will contact you shortly.");
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setMessage(null);
+
+    try {
+      const payload = {
+        emirate: values.emirate,
+        plateCode: values.plateCode,
+        plateNumber: values.plateNumber,
+        askingPrice: Number(values.price),
+        mobileNumber: values.mobile,
+      };
+
+      const result = await sellUrgent(payload as ISellUrgentPayload).unwrap();
+
+      if (result?.success) {
+        setMessage({
+          type: "success",
+          text: result?.message || "Request submitted successfully!",
+        });
+
+        form.reset();
+      } else {
+        setMessage({
+          type: "error",
+          text: result?.message || "Submission failed!",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong! Please try again.";
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    }
 
     setTimeout(() => {
-      setMessage("");
+      setMessage(null);
     }, 4000);
   }
 
@@ -124,21 +164,7 @@ export function SellUrgent() {
             {message || " "}
           </p>
         </div> */}
-        <div className="flex items-center justify-end h-4">
-          <AnimatePresence>
-            {message && (
-              <motion.p
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -5 }}
-                transition={{ duration: 0.3 }}
-                className="text-xs text-green-500"
-              >
-                {message}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
+        <AnimateMessage message={message?.text} type={message?.type} />
 
         <Form {...form}>
           <form
@@ -252,9 +278,10 @@ export function SellUrgent() {
 
             <Button
               type="submit"
+              disabled={isSellUrgentLoading}
               className="w-full h-12 hover:cursor-pointer bg-primary hover:bg-primary/80 text-black font-bold text-base rounded-lg mt-4 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Get Instant Offer
+              {isSellUrgentLoading ? "Sending..." : "Get Instant Offer"}
             </Button>
           </form>
         </Form>

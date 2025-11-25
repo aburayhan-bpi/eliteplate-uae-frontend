@@ -7,7 +7,7 @@ interface Props {
 
 const AnimateMessage = ({ message = "", type = "success" }: Props) => {
   return (
-    <div className="flex items-center justify-end h-4">
+    <div className="flex items-center justify-end h-4 mb-4">
       <AnimatePresence mode="wait">
         {message && (
           <motion.p
@@ -16,7 +16,7 @@ const AnimateMessage = ({ message = "", type = "success" }: Props) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             transition={{ duration: 0.3 }}
-            className={`text-sm font-normal ${
+            className={`text-xs font-normal ${
               type === "success" ? "text-green" : "text-red"
             }`}
           >

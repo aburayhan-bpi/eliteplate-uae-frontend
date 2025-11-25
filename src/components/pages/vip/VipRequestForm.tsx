@@ -1,8 +1,11 @@
 "use client";
 
+import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import Heading from "@/components/shared/Heading";
 import { emirates } from "@/lib/constants";
+import { useVipRequestMutation } from "@/redux/api/vip/vipApi";
+import { IVIPRequestFormPayload } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -30,12 +33,19 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 const VipRequestForm = () => {
-  const [loading, setLoading] = useState(false);
+  const [vipRequest, { isLoading: isVipRequestLoading }] =
+    useVipRequestMutation();
+
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const {
     register,
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormType>({
     resolver: zodResolver(schema),
@@ -43,16 +53,56 @@ const VipRequestForm = () => {
       fullName: "",
       desiredPlate: "",
       budget: "",
-      emirate: "Any Emirate",
+      emirate: "",
       mobile: "",
       notes: "",
     },
   });
 
-  const onSubmit: SubmitHandler<FormType> = (data) => {
-    console.log("VIP Request Submitted:", data);
-    setLoading(true);
-    setTimeout(() => setLoading(false), 900);
+  const onSubmit: SubmitHandler<FormType> = async (data) => {
+    setMessage(null);
+
+    try {
+      // payload data
+      const payload = {
+        fullName: data.fullName,
+        plateNumber: data.desiredPlate,
+        budget: Number(data.budget),
+        emirate: data.emirate,
+        mobileNumber: data.mobile,
+        additionalNotes: data.notes,
+      };
+
+      const result = await vipRequest(
+        payload as IVIPRequestFormPayload
+      ).unwrap();
+
+      if (result?.success) {
+        setMessage({
+          type: "success",
+          text: result.message || "VIP request submitted successfully!",
+        });
+        reset();
+      } else {
+        setMessage({
+          type: "error",
+          text: result.message || "Failed to submit VIP request.",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong. Please try again.";
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    }
+
+    setTimeout(() => setMessage(null), 4000);
   };
 
   return (
@@ -67,6 +117,8 @@ const VipRequestForm = () => {
 
       {/* Form wrapper */}
       <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto shadow-xl mt-10">
+        <AnimateMessage message={message?.text} type={message?.type} />
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Full Name */}
           <div className="flex flex-col space-y-1">
@@ -185,11 +237,11 @@ const VipRequestForm = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={isVipRequestLoading}
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2"
           >
             <Icons.BsSend className="w-5 h-5" />
-            {loading ? "Submitting..." : "Submit VIP Request"}
+            {isVipRequestLoading ? "Submitting..." : "Submit VIP Request"}
           </button>
         </form>
       </div>

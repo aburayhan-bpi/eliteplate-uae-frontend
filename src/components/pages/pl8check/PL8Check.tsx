@@ -12,18 +12,51 @@ import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 
 // ------------------ ZOD SCHEMA ------------------
-const schema = z.object({
-  emirate: z.string().min(1, "Please select an emirate"),
-  plateCode: z.string().min(1, "Plate code is required"),
-  plateNumber: z.string().min(1, "Plate number is required"),
-  mobile: z
-    .string()
-    .min(1, "Mobile number is required")
-    .regex(
-      /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
-      "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
-    ),
-});
+const schema = z
+  .object({
+    emirate: z.string().min(1, "Please select an emirate"),
+    plateCode: z.string().min(1, "Plate code is required"),
+    plateNumber: z.string().min(1, "Plate number is required"),
+    mobile: z
+      .string()
+      .min(1, "Mobile number is required")
+      .regex(
+        /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
+        "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
+      ),
+  })
+  .superRefine((data, ctx) => {
+    // Real-world validation logic based on Emirate
+    if (data.emirate === "Dubai") {
+      // Dubai codes are usually 1-2 letters (A-Z, AA-ZZ)
+      if (!/^[A-Z]{1,2}$/i.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Dubai codes must be 1-2 letters",
+          path: ["plateCode"],
+        });
+      }
+    } else if (data.emirate === "Abu Dhabi") {
+      // Abu Dhabi codes are numeric categories
+      if (!/^\d+$/.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Abu Dhabi codes must be numeric",
+          path: ["plateCode"],
+        });
+      }
+    } else {
+      // Other emirates typically use single letters or letters/numbers
+      // Keeping it flexible but ensuring it's not too long
+      if (data.plateCode.length > 6) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Code is too long",
+          path: ["plateCode"],
+        });
+      }
+    }
+  });
 
 type FormType = z.infer<typeof schema>;
 

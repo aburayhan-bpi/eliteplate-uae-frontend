@@ -1,7 +1,10 @@
 "use client";
 
+import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useSellYourPlateMutation } from "@/redux/api/number-plate/sellApi";
+import { ISellYourPlatePayload } from "@/types/global";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -20,31 +23,70 @@ const emirates = [
 ];
 
 // Validation schema
-const schema = z.object({
-  emirate: z.string().min(1, "Please select an emirate"),
-  plateNumber: z.string().min(1, "Plate number is required"),
-  name: z.string().min(1, "Your name is required"),
-  price: z.string().min(1, "Asking price is required"),
-  mobile: z
-    .string()
-    .min(1, "Mobile number is required")
-    .regex(
-      /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
-      "Enter a valid UAE number (e.g. +971 5X xxx xxxx)"
-    ),
+const schema = z
+  .object({
+    emirate: z.string().min(1, "Please select an emirate"),
+    plateNumber: z.string().min(1, "Plate number is required"),
+    plateCode: z.string().min(1, "Plate code is required"),
+    price: z.string().min(1, "Asking price is required"),
+    mobile: z
+      .string()
+      .min(1, "Mobile number is required")
+      .regex(
+        /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
+        "Enter a valid UAE number (e.g. +971 5X xxx xxxx)"
+      ),
 
-  contactMethod: z
-    .enum(["phone", "whatsapp", "both"])
-    .optional()
-    .refine((val) => val !== undefined, {
-      message: "Select preferred contact method",
-    }),
-});
+    contactMethod: z
+      .enum(["phone", "whatsapp", "both"])
+      .optional()
+      .refine((val) => val !== undefined, {
+        message: "Select preferred contact method",
+      }),
+  })
+  .superRefine((data, ctx) => {
+    // Real-world validation logic based on Emirate
+    if (data.emirate === "Dubai") {
+      // Dubai codes are usually 1-2 letters (A-Z, AA-ZZ)
+      if (!/^[A-Z]{1,2}$/i.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Dubai codes must be 1-2 letters",
+          path: ["plateCode"],
+        });
+      }
+    } else if (data.emirate === "Abu Dhabi") {
+      // Abu Dhabi codes are numeric categories
+      if (!/^\d+$/.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Abu Dhabi codes must be numeric",
+          path: ["plateCode"],
+        });
+      }
+    } else {
+      // Other emirates typically use single letters or letters/numbers
+      // Keeping it flexible but ensuring it's not too long
+      if (data.plateCode.length > 6) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Code is too long",
+          path: ["plateCode"],
+        });
+      }
+    }
+  });
 
 type FormType = z.infer<typeof schema>;
 
 const ListYourPlateForm = () => {
-  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const [sellYourPlate, { isLoading: isSellYourPlateSubmitting }] =
+    useSellYourPlateMutation();
 
   const {
     register,
@@ -61,10 +103,48 @@ const ListYourPlateForm = () => {
     },
   });
 
-  const onSubmit = (data: FormType) => {
-    console.log("LIST PLATE DATA:", data);
-    setLoading(true);
-    setTimeout(() => setLoading(false), 900);
+  const onSubmit = async (data: FormType) => {
+    setMessage(null);
+
+    try {
+      const payload = {
+        location: data.emirate,
+        plateNumber: data.plateNumber,
+        plateCode: data.plateCode,
+        price: Number(data.price),
+        mobileNumber: data.mobile,
+        notifyAdmin: data.contactMethod,
+      };
+
+      const result = await sellYourPlate(
+        payload as ISellYourPlatePayload
+      ).unwrap();
+
+      if (result?.success) {
+        setMessage({
+          type: "success",
+          text: result?.message || "Your plate has been listed successfully!",
+        });
+      } else {
+        setMessage({
+          type: "error",
+          text: result?.message || "Failed to list your plate.",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong. Please try again.";
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    }
+
+    setTimeout(() => setMessage(null), 4000);
   };
 
   // selected contact method
@@ -82,6 +162,8 @@ const ListYourPlateForm = () => {
 
       {/* Form Wrapper */}
       <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xl max-w-3xl mx-auto">
+        <AnimateMessage message={message?.text} type={message?.type} />
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-7">
           {/* Emirate */}
           <div className="flex flex-col gap-1">
@@ -136,14 +218,16 @@ const ListYourPlateForm = () => {
           <div className="flex flex-col gap-1">
             <label className="text-sm text-muted-foreground">Your Name</label>
             <input
-              {...register("name")}
-              placeholder="Your full name"
+              {...register("plateCode")}
+              placeholder="Enter plate code"
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground ${
-                errors.name ? "border-destructive" : "border-border"
+                errors.plateCode ? "border-destructive" : "border-border"
               }`}
             />
-            {errors.name && (
-              <p className="text-destructive text-xs">{errors.name.message}</p>
+            {errors.plateCode && (
+              <p className="text-destructive text-xs">
+                {errors.plateCode.message}
+              </p>
             )}
           </div>
 
@@ -219,10 +303,10 @@ const ListYourPlateForm = () => {
           {/* Submit */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={isSellYourPlateSubmitting}
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition"
           >
-            {loading ? "Listing..." : "List My Plate"}
+            {isSellYourPlateSubmitting ? "Listing..." : "List My Plate"}
           </button>
         </form>
       </div>
