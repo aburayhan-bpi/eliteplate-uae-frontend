@@ -110,3 +110,27 @@ export type IPlateResponse = IBaseResponse<IPlate[]>;
 //     "priceRange": "8",
 //     "sort": "priceLowToHigh"
 // }
+
+// PL8 Check Types
+
+export interface IPL8CheckPayload {
+  emirate: string;
+  plateCode: string;
+  plateNumber: string;
+  mobileNumber: string;
+}
+
+export type IPL8CheckRequest = IPL8CheckPayload;
+export type IPL8CheckResponse = IBaseResponse;
+
+// Contact Us Types
+
+export interface IContactUsPayload {
+  fullName: string;
+  mobileNumber: string;
+  subject: string;
+  message: string;
+}
+
+export type IContactUsRequest = IContactUsPayload;
+export type IContactUsResponse = IBaseResponse;

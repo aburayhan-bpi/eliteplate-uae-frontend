@@ -1,4 +1,7 @@
+import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import { useContactUsMutation } from "@/redux/api/contact-us/contactUsApi";
+import { IContactUsPayload } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -30,7 +33,11 @@ const schema = z.object({
 
 type FormType = z.infer<typeof schema>;
 const Form = () => {
-  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+  const [contactUs, { isLoading: isContactUsLoading }] = useContactUsMutation();
 
   const {
     register,
@@ -47,14 +54,47 @@ const Form = () => {
     },
   });
 
-  const onSubmit: SubmitHandler<FormType> = (data) => {
-    console.log("FORM SUBMITTED:", data);
-    setLoading(true);
+  const onSubmit: SubmitHandler<FormType> = async (data) => {
+    try {
+      // payload data
+      const payload = {
+        fullName: data.fullName,
+        mobileNumber: data.mobile,
+        subject: data.subject,
+        message: data.message,
+      };
+
+      const result = await contactUs(payload as IContactUsPayload).unwrap();
+
+      if (result?.success) {
+        setMessage({
+          type: "success",
+          text: result?.message || "Message sent successfully",
+        });
+      } else {
+        setMessage({
+          type: "error",
+          text: result?.message || "Failed to send message",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong! Please try again.";
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    }
 
     setTimeout(() => {
-      setLoading(false);
-    }, 800);
+      setMessage(null);
+    }, 4000);
   };
+
   return (
     <div>
       <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-14">
@@ -62,9 +102,11 @@ const Form = () => {
           <h2 className="text-3xl font-semibold text-foreground mb-1">
             Send Us a Message
           </h2>
-          <p className="text-gold mb-8">We’ll respond within 24 hours</p>
+          <p className="text-gold mb-8">We&apos;ll respond within 24 hours</p>
 
           <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xl">
+            <AnimateMessage type={message?.type} message={message?.text} />
+
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Full Name */}
               <div className="flex flex-col space-y-1">
@@ -153,11 +195,11 @@ const Form = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={loading}
+                disabled={isContactUsLoading}
                 className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Icons.BsSend className="w-5 h-5" />
-                {loading ? "Sending..." : "Send Message"}
+                {isContactUsLoading ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>

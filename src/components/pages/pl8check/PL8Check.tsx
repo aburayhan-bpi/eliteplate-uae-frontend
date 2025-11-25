@@ -1,8 +1,11 @@
 "use client";
 
+import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import Heading from "@/components/shared/Heading";
 import { emirates } from "@/lib/constants";
+import { usePl8CheckMutation } from "@/redux/api/pl8check/pl8checkApi";
+import { IPL8CheckPayload } from "@/types/global";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
@@ -25,12 +28,18 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 const PL8Check = () => {
-  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const [pl8Check, { isLoading: isPl8Loading }] = usePl8CheckMutation();
 
   const {
     control,
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormType>({
     resolver: zodResolver(schema),
@@ -42,11 +51,53 @@ const PL8Check = () => {
     },
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const onSubmit: SubmitHandler<FormType> = (data) => {
-    setLoading(true);
-    // console.log("FORM DATA:", data);
-    setTimeout(() => setLoading(false), 800);
+  const onSubmit: SubmitHandler<FormType> = async (data) => {
+    try {
+      // payload data
+      const payload = {
+        emirate: data.emirate,
+        plateCode: data.plateCode,
+        plateNumber: data.plateNumber,
+        mobileNumber: data.mobile,
+      };
+
+      const result = await pl8Check(payload as IPL8CheckPayload).unwrap();
+
+      if (result?.success) {
+        // toast.success(result.message || "Message sent successfully");
+
+        setMessage({
+          type: "success",
+          text: result?.message || "Message sent successfully",
+        });
+
+        reset();
+      } else {
+        // toast.error(result?.message || "Failed to send message");
+
+        setMessage({
+          type: "error",
+          text: result?.message || "Failed to send message",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong! Please try again.";
+
+      //   toast.error(errMessage);
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    } finally {
+      setTimeout(() => {
+        setMessage(null);
+      }, 4000);
+    }
   };
 
   return (
@@ -59,6 +110,8 @@ const PL8Check = () => {
       />
 
       <div className="mt-10 bg-card bg-gray rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
+        <AnimateMessage type={message?.type} message={message?.text} />
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Emirate */}
           <div className="flex flex-col space-y-1">
@@ -159,10 +212,10 @@ const PL8Check = () => {
           {/* Submit */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={isPl8Loading}
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "Processing..." : "Get Plate Value"}
+            {isPl8Loading ? "Processing..." : "Get Plate Value"}
           </button>
         </form>
       </div>
