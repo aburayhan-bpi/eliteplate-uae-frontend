@@ -16,7 +16,12 @@ const schema = z
   .object({
     emirate: z.string().min(1, "Please select an emirate"),
     plateCode: z.string().min(1, "Plate code is required"),
-    plateNumber: z.string().min(1, "Plate number is required"),
+    // plateNumber: z.string().min(1, "Plate number is required"),
+    plateNumber: z
+      .string()
+      .min(1, "Number is required")
+      .max(5, "Max 5 digits")
+      .regex(/^\d+$/, "Must be a number"),
     mobile: z
       .string()
       .min(1, "Mobile number is required")

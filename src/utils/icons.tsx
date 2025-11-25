@@ -51,10 +51,10 @@ import { AiOutlineThunderbolt } from "react-icons/ai";
 import { BsSend, BsStars } from "react-icons/bs";
 import { CiLocationOn, CiStar } from "react-icons/ci";
 import { FaRegStar } from "react-icons/fa";
-import { FiEdit, FiShield } from "react-icons/fi";
+import { FiEdit, FiShield, FiTrash2 } from "react-icons/fi";
 import { GiStarFormation, GiStarsStack } from "react-icons/gi";
 import { GrMoney } from "react-icons/gr";
-import { HiOutlineBriefcase } from "react-icons/hi";
+import { HiOutlineBriefcase, HiOutlineLightningBolt } from "react-icons/hi";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
 import { IoCallOutline, IoNotificationsSharp } from "react-icons/io5";
@@ -134,4 +134,6 @@ export const Icons = {
   MdOutlineMessage,
   IoCallOutline,
   LuUserRound,
+  FiTrash2,
+  HiOutlineLightningBolt,
 };

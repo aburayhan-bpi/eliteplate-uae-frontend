@@ -227,11 +227,11 @@ export default function Navbar() {
               </button>
             </Link> */}
 
-            {/* if a USER logged in show this avatar with Link */}
+            {/* if a USER logged in show this AVATAR with Link */}
             <div>
               {user && user?.role === UserRole.USER && (
                 <Link
-                  href="/"
+                  href="/my-lists"
                   className="bg-foreground/15 p-2 rounded-full flex items-center justify-center 
                hover:bg-foreground/25 transition"
                 >
@@ -377,7 +377,7 @@ export default function Navbar() {
                     onClick={handleLogout}
                     className="w-full px-4 py-3 bg-primary hover:bg-primary/90 
             text-black font-semibold rounded-md transition-all duration-200 
-            text-sm flex items-center justify-center gap-2 mt-2"
+            text-sm flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
                   >
                     <Icons.LogOut size={18} />
                     Logout
@@ -389,7 +389,7 @@ export default function Navbar() {
                       onClick={() => setIsMenuOpen(false)}
                       className="w-full px-4 py-3 bg-primary hover:bg-primary/90 
               text-black font-semibold rounded-md transition-all duration-200 
-              text-sm flex items-center justify-center gap-2 mt-2"
+              text-sm flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
                     >
                       <Icons.LogIn size={18} />
                       Login

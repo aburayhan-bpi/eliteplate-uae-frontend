@@ -78,7 +78,7 @@ const baseQueryWithReauth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["User", "Reviews"],
+  tagTypes: ["User", "Plates", "ActivePlates", "ExpirePlates"],
   keepUnusedDataFor: 120,
   refetchOnMountOrArgChange: 120,
   refetchOnReconnect: true,

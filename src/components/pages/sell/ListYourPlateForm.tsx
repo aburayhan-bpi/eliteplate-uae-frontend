@@ -3,6 +3,7 @@
 import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import { Checkbox } from "@/components/ui/checkbox";
+import { emirates } from "@/lib/constants";
 import { useSellYourPlateMutation } from "@/redux/api/number-plate/sellApi";
 import { ISellYourPlatePayload } from "@/types/global";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,22 +12,17 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
 // Emirate list
-const emirates = [
-  { value: "Any Emirate", label: "Any Emirate" },
-  { value: "Abu Dhabi", label: "Abu Dhabi" },
-  { value: "Dubai", label: "Dubai" },
-  { value: "Sharjah", label: "Sharjah" },
-  { value: "Ajman", label: "Ajman" },
-  { value: "Fujairah", label: "Fujairah" },
-  { value: "Ras al Khaimah", label: "Ras al Khaimah" },
-  { value: "Umm al Quwain", label: "Umm al Quwain" },
-];
 
 // Validation schema
 const schema = z
   .object({
     emirate: z.string().min(1, "Please select an emirate"),
-    plateNumber: z.string().min(1, "Plate number is required"),
+    // plateNumber: z.string().min(1, "Plate number is required"),
+    plateNumber: z
+      .string()
+      .min(1, "Number is required")
+      .max(5, "Max 5 digits")
+      .regex(/^\d+$/, "Must be a number"),
     plateCode: z.string().min(1, "Plate code is required"),
     price: z.string().min(1, "Asking price is required"),
     mobile: z
@@ -94,11 +90,12 @@ const ListYourPlateForm = () => {
     control,
     watch,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<FormType>({
     resolver: zodResolver(schema),
     defaultValues: {
-      emirate: "Any Emirate",
+      emirate: "",
       contactMethod: undefined,
     },
   });
@@ -123,8 +120,10 @@ const ListYourPlateForm = () => {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result?.message || "Your plate has been listed successfully!",
+          text:
+            result?.message + "!" || "Your plate has been listed successfully!",
         });
+        reset();
       } else {
         setMessage({
           type: "error",
@@ -216,7 +215,7 @@ const ListYourPlateForm = () => {
 
           {/* Name */}
           <div className="flex flex-col gap-1">
-            <label className="text-sm text-muted-foreground">Your Name</label>
+            <label className="text-sm text-muted-foreground">Plate Code</label>
             <input
               {...register("plateCode")}
               placeholder="Enter plate code"
@@ -304,7 +303,7 @@ const ListYourPlateForm = () => {
           <button
             type="submit"
             disabled={isSellYourPlateSubmitting}
-            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition"
+            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer"
           >
             {isSellYourPlateSubmitting ? "Listing..." : "List My Plate"}
           </button>

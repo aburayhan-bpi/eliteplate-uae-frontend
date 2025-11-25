@@ -11,13 +11,29 @@ const platesApi = baseApi.injectEndpoints({
         );
 
         return {
-          url: "/palate", // correct as per your backend
+          url: "/palate",
           method: "GET",
           params: clean,
         };
       },
+      providesTags: ["Plates"],
+    }),
+
+    // get active plates by user id
+    getActivePlatesByUserId: builder.query<IPlateResponse, string>({
+      query: (userId: string) => `/palate/active/${userId}`,
+      providesTags: ["ActivePlates"],
+    }),
+    // get expire plates by user id
+    getExpirePlatesByUserId: builder.query({
+      query: (userId: string) => `/palate/expire/${userId}`,
+      providesTags: ["ExpirePlates"],
     }),
   }),
 });
 
-export const { useGetAllPlatesQuery } = platesApi;
+export const {
+  useGetAllPlatesQuery,
+  useGetActivePlatesByUserIdQuery,
+  useGetExpirePlatesByUserIdQuery,
+} = platesApi;

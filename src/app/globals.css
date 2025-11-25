@@ -84,7 +84,7 @@ body {
  */
 :root {
   /* === BORDER RADIUS === */
-  --radius: 0.625rem; /* Global border radius (10px) */
+  --radius: 1rem; /* Global border radius (10px) */
 
   /* === BASE COLORS === */
 
@@ -185,6 +185,7 @@ body {
 
   /* === STATUS COLORS === */
   --destructive: oklch(0.72 0.31 28); /* #FF4B4B */
+  --destructive-soft: #ff6467;
 
   /* === INTERFACE ELEMENTS === */
   --border: oklch(0.27 0 0); /* border subtle gray */
@@ -269,8 +270,14 @@ body {
   .text-red {
     color: var(--destructive);
   }
+  .text-red-soft {
+    color: var(--destructive-soft);
+  }
   .bg-red {
     background-color: var(--destructive);
+  }
+  .rounded-main {
+    border-radius: var(--radius);
   }
 }
 
