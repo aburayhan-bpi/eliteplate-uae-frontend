@@ -5,11 +5,16 @@ import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import { Checkbox } from "@/components/ui/checkbox";
 import { emirates } from "@/lib/constants";
 import { useSellYourPlateMutation } from "@/redux/api/number-plate/sellApi";
-import { ISellYourPlatePayload } from "@/types/global";
+import {
+  useGetSinglePlateByPlateIdQuery,
+  useUpdateSinglePlateByPlateIdMutation,
+} from "@/redux/api/plates/platesApi";
+import { IPlate, ISellYourPlatePayload, NotifyAdmin } from "@/types/global";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
+import EditStateFormSkeleton from "./EditStateFormSkeleton";
 
 // Emirate list
 
@@ -34,7 +39,7 @@ const schema = z
       ),
 
     contactMethod: z
-      .enum(["phone", "whatsapp", "both"])
+      .enum(["sms", "whatsapp", "both"])
       .optional()
       .refine((val) => val !== undefined, {
         message: "Select preferred contact method",
@@ -75,14 +80,32 @@ const schema = z
 
 type FormType = z.infer<typeof schema>;
 
-const ListYourPlateForm = () => {
+const ListYourPlateForm = ({
+  mode = "create",
+  plateId,
+}: {
+  mode?: "create" | "edit";
+  plateId?: string;
+}) => {
+  // get single plate by plateID
+  const { data: singlePlate, isLoading: isSinglePlateLoading } =
+    useGetSinglePlateByPlateIdQuery(plateId || "", {
+      skip: mode !== "edit" || !plateId,
+    });
+
   const [message, setMessage] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
 
+  //   create plate
   const [sellYourPlate, { isLoading: isSellYourPlateSubmitting }] =
     useSellYourPlateMutation();
+
+  const [
+    updateSinglePlateByPlateId,
+    { isLoading: isUpdateSinglePlateSubmitting },
+  ] = useUpdateSinglePlateByPlateIdMutation();
 
   const {
     register,
@@ -110,8 +133,30 @@ const ListYourPlateForm = () => {
         plateCode: data.plateCode,
         price: Number(data.price),
         mobileNumber: data.mobile,
-        notifyAdmin: data.contactMethod,
+        notifyAdmin: data.contactMethod as NotifyAdmin,
       };
+
+      if (mode === "edit" && plateId) {
+        const result = await updateSinglePlateByPlateId({
+          payload: payload,
+          plateId,
+        }).unwrap();
+        // console.log(result);
+
+        if (result?.success) {
+          setMessage({
+            type: "success",
+            text: result?.message + "!" || "Plate updated successfully!",
+          });
+        } else {
+          setMessage({
+            type: "error",
+            text: result?.message || "Failed to update plate.",
+          });
+        }
+
+        return;
+      }
 
       const result = await sellYourPlate(
         payload as ISellYourPlatePayload
@@ -148,6 +193,43 @@ const ListYourPlateForm = () => {
 
   // selected contact method
   const selected = watch("contactMethod");
+
+  //   set value to fields for edit mode
+  useEffect(() => {
+    if (mode === "edit" && singlePlate?.data) {
+      const p = singlePlate?.data as IPlate;
+
+      //   set value to fields if exist
+      setValue("emirate", p.location || "");
+      setValue("plateNumber", p.plateNumber || "");
+      setValue("plateCode", p.plateCode || "");
+      setValue("price", p.price.toString() || "");
+      setValue("mobile", p.mobileNumber || "");
+      //   setValue("contactMethod", p.notifyAdmin ? "both" : "phone");
+      let method: "sms" | "whatsapp" | "both" | undefined;
+
+      switch (p.notifyAdmin) {
+        case "whatsapp":
+          method = "whatsapp";
+          break;
+        case "sms":
+          method = "sms";
+          break;
+        case "both":
+          method = "both";
+          break;
+        default:
+          method = undefined;
+      }
+
+      setValue("contactMethod", method);
+    }
+  }, [mode, singlePlate, setValue]);
+
+  //   show skeleton while edit form loading
+  if (mode === "edit" && isSinglePlateLoading) {
+    return <EditStateFormSkeleton />;
+  }
 
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-14">
@@ -272,8 +354,8 @@ const ListYourPlateForm = () => {
               Preferred Contact Method
             </label>
 
-            <div className="flex items-center gap-8 mt-1">
-              {(["phone", "whatsapp", "both"] as const).map((method) => (
+            <div className="flex flex-wrap items-center gap-4 mt-1">
+              {/* {(["phone", "whatsapp", "both"] as const).map((method) => (
                 <label
                   key={method}
                   className="flex items-center gap-2 cursor-pointer text-foreground"
@@ -285,11 +367,32 @@ const ListYourPlateForm = () => {
                         shouldValidate: true,
                       })
                     }
-                    className="border border-border rounded-sm data-[state=checked]:border-primary"
+                    className="border border-border rounded data-[state=checked]:border-primary"
                   />
                   <span className="capitalize">{method}</span>
                 </label>
-              ))}
+              ))} */}
+              {(["phone", "whatsapp", "both"] as const).map((method) => {
+                const valueToSet = method === "phone" ? "sms" : method;
+
+                return (
+                  <label
+                    key={method}
+                    className="flex items-center gap-2 cursor-pointer text-foreground"
+                  >
+                    <Checkbox
+                      checked={selected === valueToSet}
+                      onCheckedChange={() =>
+                        setValue("contactMethod", valueToSet, {
+                          shouldValidate: true,
+                        })
+                      }
+                      className="border border-border rounded data-[state=checked]:border-primary"
+                    />
+                    <span className="capitalize">{method}</span>
+                  </label>
+                );
+              })}
             </div>
 
             {errors.contactMethod && (
@@ -302,10 +405,18 @@ const ListYourPlateForm = () => {
           {/* Submit */}
           <button
             type="submit"
-            disabled={isSellYourPlateSubmitting}
-            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer"
+            disabled={
+              isSellYourPlateSubmitting || isUpdateSinglePlateSubmitting
+            }
+            className="w-full text-lg bg-primary text-primary-foreground py-2 rounded-sm font-semibold hover:bg-primary/90 transition hover:cursor-pointer"
           >
-            {isSellYourPlateSubmitting ? "Listing..." : "List My Plate"}
+            {isUpdateSinglePlateSubmitting
+              ? "Updating..."
+              : isSellYourPlateSubmitting
+              ? "Listing..."
+              : mode === "edit"
+              ? "Update Plate"
+              : "List My Plate"}
           </button>
         </form>
       </div>

@@ -1,9 +1,10 @@
 "use client";
 import {
+  useDeletePlateByIdMutation,
   useGetActivePlatesByUserIdQuery,
   useGetExpirePlatesByUserIdQuery,
 } from "@/redux/api/plates/platesApi";
-import { IPlate } from "@/types/global";
+import { IPlate, IPlateDeletePayload } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
 import ExpiredListingsEmptyState from "./ExpiredListingsEmptyState";
@@ -12,21 +13,32 @@ import ListCardSkeleton from "./ListCardSkeleton";
 
 const MyLists = () => {
   const userId = "692431dc0b99cafc0bb48ca0";
+  // useGetActivePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
+
   // get active plates
-
   const { data: activePlates, isLoading: isActivePlatesLoading } =
-    // useGetActivePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
     useGetActivePlatesByUserIdQuery(userId as string);
-  // get expire plates
 
+  // get expire plates
   const { data: expirePlates, isLoading: isExpirePlatesLoading } =
-    // useGetExpirePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
     useGetExpirePlatesByUserIdQuery(userId as string);
-  console.log(activePlates);
+
+  // delete plate by id
+  const [deletePlateById, { isLoading: isPlateDeleting }] =
+    useDeletePlateByIdMutation();
 
   //   handle delete plate
-  const handleDeletePlate = (plateId: string) => {
+  const handleDeletePlate = async (plateId: string) => {
     console.log("delete", plateId);
+
+    try {
+      const result = await deletePlateById({
+        plateId,
+      } as IPlateDeletePayload).unwrap();
+      console.log(result);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   //   handle edit plate
@@ -67,6 +79,7 @@ const MyLists = () => {
                   key={plate.id}
                   handleEditPlate={handleEditPlate}
                   handleDeletePlate={handleDeletePlate}
+                  isPlateDeleting={isPlateDeleting}
                 />
               ))}
             </>
@@ -102,6 +115,7 @@ const MyLists = () => {
                     handleReactivatePlate={handleReactivatePlate}
                     handleEditPlate={handleEditPlate}
                     handleDeletePlate={handleDeletePlate}
+                    isPlateDeleting={isPlateDeleting}
                   />
                 ))}
               </>

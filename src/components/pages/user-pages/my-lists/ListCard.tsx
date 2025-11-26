@@ -3,16 +3,37 @@ import { IPlate } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import { timeAgo } from "@/utils/timeAgo";
 
+// delete imports starts
+import InlineLoader from "@/components/shared/InlineLoader";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import Link from "next/link";
+// delete imports ends
+
+// edit modal import stats
+// edit modal import ends
+
 const ListCard = ({
   plate,
   handleDeletePlate,
   handleEditPlate,
   handleReactivatePlate,
+  isPlateDeleting,
 }: {
   plate: IPlate;
   handleDeletePlate: (plateId: string) => void;
   handleEditPlate: (plateId: string) => void;
   handleReactivatePlate?: (plateId: string) => void;
+  isPlateDeleting?: boolean;
 }) => {
   const { id, plateCode, plateNumber, createdAt, isExpire, location } =
     plate || {};
@@ -65,16 +86,19 @@ const ListCard = ({
                 Reactivate
               </Button>
 
-              <Button
-                onClick={() => handleEditPlate(id || "")}
-                className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
-              >
-                <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
-                Edit
-              </Button>
+              <Link href={`/number-plates/sell/${id}`}>
+                <Button
+                  onClick={() => handleEditPlate(id || "")}
+                  className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                >
+                  <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
+                  Edit
+                </Button>
+              </Link>
 
               <Button
                 onClick={() => handleDeletePlate(id || "")}
+                disabled={isPlateDeleting}
                 className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
               >
                 <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -83,21 +107,80 @@ const ListCard = ({
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">
-              <Button
-                onClick={() => handleEditPlate(id || "")}
-                className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
-              >
-                <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
-                Edit
-              </Button>
+              <Link href={`/number-plates/sell/${id}`}>
+                <Button
+                  onClick={() => handleEditPlate(id || "")}
+                  className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                >
+                  <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
+                  Edit
+                </Button>
+              </Link>
+              {/* <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline">Edit</Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Edit Your Plate</DialogTitle>
+                    <DialogDescription>
+                      Edit plate details and save changes
+                    </DialogDescription>
+                  </DialogHeader>
+                  <ListYourPlateForm />
+                  <DialogFooter className="sm:justify-start">
+                    <DialogClose asChild>
+                      <Button type="button" variant="secondary">
+                        Close
+                      </Button>
+                    </DialogClose>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog> */}
 
-              <Button
-                onClick={() => handleDeletePlate(id || "")}
-                className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
-              >
-                <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                Delete
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger
+                  disabled={isPlateDeleting}
+                  className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                >
+                  {isPlateDeleting ? (
+                    <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
+                  ) : (
+                    <>
+                      <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                      Delete
+                    </>
+                  )}
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-gold">
+                      Are you absolutely sure?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This action cannot be undone. This will permanently delete
+                      your plate.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel className="rounded border border-muted-foreground/15! hover:bg-muted/40 text-muted-foreground bg-muted/60 hover:cursor-pointer">
+                      Cancel
+                    </AlertDialogCancel>
+
+                    <AlertDialogAction
+                      onClick={() => handleDeletePlate(id || "")}
+                      disabled={isPlateDeleting}
+                      className="rounded bg-destructive/90! text-destructive-foreground hover:bg-destructive/70! hover:cursor-pointer transition-colors duration-300 ease-in-out disabled:cursor-not-allowed! disabled:opacity-50!"
+                    >
+                      {isPlateDeleting ? (
+                        <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
+                      ) : (
+                        "Continue"
+                      )}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           )}
         </div>

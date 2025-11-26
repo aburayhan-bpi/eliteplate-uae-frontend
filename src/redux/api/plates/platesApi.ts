@@ -1,4 +1,12 @@
-import { IPlatePayload, IPlateResponse } from "@/types/global";
+import {
+  IPlateDeleteRequest,
+  IPlateDeleteResponse,
+  IPlatePayload,
+  IPlateResponse,
+  ISellYourPlatePayload,
+  ISellYourPlateResponse,
+  ISinglePlateResponse,
+} from "@/types/global";
 import baseApi from "../baseApi";
 
 const platesApi = baseApi.injectEndpoints({
@@ -25,9 +33,43 @@ const platesApi = baseApi.injectEndpoints({
       providesTags: ["ActivePlates"],
     }),
     // get expire plates by user id
-    getExpirePlatesByUserId: builder.query({
+    getExpirePlatesByUserId: builder.query<IPlateResponse, string>({
       query: (userId: string) => `/palate/expire/${userId}`,
       providesTags: ["ExpirePlates"],
+    }),
+
+    // get single plate by plateID
+    getSinglePlateByPlateId: builder.query<ISinglePlateResponse, string>({
+      query: (plateId: string) => `/palate/${plateId}`,
+      providesTags: ["Plates"],
+    }),
+
+    // update single plate by plate id
+    updateSinglePlateByPlateId: builder.mutation<
+      ISellYourPlateResponse,
+      { payload: ISellYourPlatePayload; plateId: string }
+    >({
+      query: ({ payload, plateId }) => ({
+        url: `/palate/${plateId}`,
+        method: "PUT",
+        body: payload,
+      }),
+      invalidatesTags: ["Plates", "ActivePlates", "ExpirePlates"],
+    }),
+
+    // delete plate by id
+    deletePlateById: builder.mutation<
+      IPlateDeleteResponse,
+      IPlateDeleteRequest
+    >({
+      query: (plateId) => {
+        console.log("plate if from endpoint", plateId);
+        return {
+          url: `/palate/${plateId.plateId}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: ["Plates", "ActivePlates", "ExpirePlates"],
     }),
   }),
 });
@@ -36,4 +78,7 @@ export const {
   useGetAllPlatesQuery,
   useGetActivePlatesByUserIdQuery,
   useGetExpirePlatesByUserIdQuery,
+  useGetSinglePlateByPlateIdQuery,
+  useUpdateSinglePlateByPlateIdMutation,
+  useDeletePlateByIdMutation,
 } = platesApi;

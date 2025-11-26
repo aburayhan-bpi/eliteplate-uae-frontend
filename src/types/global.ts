@@ -1,6 +1,6 @@
 export interface IBaseResponse<T = void> {
   success: boolean;
-  statusCode: number;
+  statusCode?: number;
   message: string;
   data?: T;
 }
@@ -115,12 +115,13 @@ export interface IPlate {
   isVIP: boolean;
   isExpire: boolean;
   expireAt: string;
-  notifyAdmin: string | null;
+  notifyAdmin: NotifyAdmin;
   createdAt: string;
   updatedAt: string;
 }
 export type IPlatePayload = IFilter;
 export type IPlateResponse = IBaseResponse<IPlate[]>;
+export type ISinglePlateResponse = IBaseResponse<IPlate>;
 
 // {
 //     "selectedEmirate": "Sharjah",
@@ -202,3 +203,12 @@ export type ISellYourPlateRequest = ISellYourPlatePayload;
 export type ISellYourPlateResponse = IBaseResponse<
   Partial<Omit<IPlate, "notifyAdmin">>
 >;
+
+// Plate Delete Types
+
+export interface IPlateDeletePayload {
+  plateId: string;
+}
+
+export type IPlateDeleteRequest = IPlateDeletePayload;
+export type IPlateDeleteResponse = IBaseResponse;
