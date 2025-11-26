@@ -17,8 +17,8 @@ const ActiveListingsEmptyState = () => {
 
       {/* Subtext */}
       <p className="text-muted-foreground text-sm sm:text-base max-w-md mt-2 leading-relaxed">
-        You don’t have any active listings at the moment. Once you publish a
-        plate, it will appear here.
+        You currently have no active listings. Once the plates are published, it
+        will appear here.
       </p>
     </div>
   );
