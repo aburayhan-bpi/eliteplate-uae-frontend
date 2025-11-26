@@ -1,5 +1,6 @@
 "use client";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import InlineLoader from "@/components/shared/InlineLoader";
 import Pagination from "@/components/shared/Pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -165,10 +166,11 @@ const Buy = () => {
         <Button
           onClick={submitFilter}
           disabled={isFetching}
-          className="flex items-center justify-center w-full md:w-fit px-6! hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 gap-2"
+          className="flex items-center justify-center w-full py-6 md:w-fit px-6! hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 gap-2"
         >
           {!isPlatesLoading && isFetching ? (
-            <div className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full"></div>
+            // <div className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full"></div>
+            <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
           ) : (
             <Icons.Search className="w-5 h-5" />
           )}

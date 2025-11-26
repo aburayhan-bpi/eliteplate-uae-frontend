@@ -5,17 +5,23 @@ import {
 } from "@/redux/api/plates/platesApi";
 import { IPlate } from "@/types/global";
 import { Icons } from "@/utils/icons";
+import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
+import ExpiredListingsEmptyState from "./ExpiredListingsEmptyState";
 import ListCard from "./ListCard";
+import ListCardSkeleton from "./ListCardSkeleton";
 
 const MyLists = () => {
+  const userId = "692431dc0b99cafc0bb48ca0";
   // get active plates
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   const { data: activePlates, isLoading: isActivePlatesLoading } =
-    useGetActivePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
+    // useGetActivePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
+    useGetActivePlatesByUserIdQuery(userId as string);
   // get expire plates
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   const { data: expirePlates, isLoading: isExpirePlatesLoading } =
-    useGetExpirePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
+    // useGetExpirePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
+    useGetExpirePlatesByUserIdQuery(userId as string);
   console.log(activePlates);
 
   //   handle delete plate
@@ -43,14 +49,28 @@ const MyLists = () => {
         </div>
 
         <div className="grid gap-4 grid-cols-1">
-          {activePlates?.data?.map((plate: IPlate) => (
-            <ListCard
-              plate={plate}
-              key={plate.id}
-              handleEditPlate={handleEditPlate}
-              handleDeletePlate={handleDeletePlate}
-            />
-          ))}
+          {isActivePlatesLoading && (
+            <>
+              <ListCardSkeleton />
+              <ListCardSkeleton />
+              <ListCardSkeleton />
+            </>
+          )}
+          {!isActivePlatesLoading && !activePlates?.data?.length && (
+            <ActiveListingsEmptyState />
+          )}
+          {!isActivePlatesLoading && activePlates?.data?.length && (
+            <>
+              {activePlates?.data?.map((plate: IPlate) => (
+                <ListCard
+                  plate={plate}
+                  key={plate.id}
+                  handleEditPlate={handleEditPlate}
+                  handleDeletePlate={handleDeletePlate}
+                />
+              ))}
+            </>
+          )}
         </div>
 
         {/* Expire Listings */}
@@ -59,16 +79,33 @@ const MyLists = () => {
             <Icons.Clock className="w-6 h-6 " />
             Expired Listings
           </div>
+
           <div className="grid gap-4 grid-cols-1">
-            {expirePlates?.data?.map((plate: IPlate) => (
-              <ListCard
-                plate={plate}
-                key={plate.id}
-                handleReactivatePlate={handleReactivatePlate}
-                handleEditPlate={handleEditPlate}
-                handleDeletePlate={handleDeletePlate}
-              />
-            ))}
+            {isExpirePlatesLoading && (
+              <>
+                <ListCardSkeleton />
+                <ListCardSkeleton />
+                <ListCardSkeleton />
+              </>
+            )}
+            {!isExpirePlatesLoading &&
+              (!expirePlates?.data || expirePlates.data.length === 0) && (
+                <ExpiredListingsEmptyState />
+              )}
+
+            {!isExpirePlatesLoading && expirePlates?.data?.length && (
+              <>
+                {expirePlates?.data?.map((plate: IPlate) => (
+                  <ListCard
+                    plate={plate}
+                    key={plate.id}
+                    handleReactivatePlate={handleReactivatePlate}
+                    handleEditPlate={handleEditPlate}
+                    handleDeletePlate={handleDeletePlate}
+                  />
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>
