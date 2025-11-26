@@ -22,7 +22,7 @@ const Buy = () => {
 
   const [selectedEmirate, setSelectedEmirate] = useState("");
   const [digit, setDigit] = useState("");
-  const [plateCode, setPlateCode] = useState("");
+  const [plateNumber, setPlateNumber] = useState("");
   const [priceRange, setPriceRange] = useState("");
   const [sort, setSort] = useState<SortBy>("");
 
@@ -43,7 +43,7 @@ const Buy = () => {
 
     if (selectedEmirate) param.set("location", selectedEmirate);
     if (digit) param.set("digits", digit);
-    if (plateCode) param.set("plateNumber", plateCode);
+    if (plateNumber) param.set("plateNumber", plateNumber);
     if (priceRange) param.set("minPrice", priceRange);
     if (sort) param.set("sortBy", sort);
 
@@ -55,7 +55,7 @@ const Buy = () => {
       setSelectedEmirate(searchParams.get("location") || "");
     if (searchParams.get("digits")) setDigit(searchParams.get("digits") || "");
     if (searchParams.get("plateNumber"))
-      setPlateCode(searchParams.get("plateNumber") || "");
+      setPlateNumber(searchParams.get("plateNumber") || "");
     if (searchParams.get("minPrice"))
       setPriceRange(searchParams.get("minPrice") || "");
     if (searchParams.get("sortBy"))
@@ -121,14 +121,14 @@ const Buy = () => {
           />
         </div>
 
-        {/* Plate code */}
+        {/* Plate Number */}
         <div>
-          <Label className="text-muted-foreground mb-2">Plate Code</Label>
+          <Label className="text-muted-foreground mb-2">Plate Number</Label>
           <Input
             type="text"
-            placeholder="Enter Plate Code"
-            value={plateCode}
-            onChange={(e) => setPlateCode(e.target.value)}
+            placeholder="Enter Plate Number"
+            value={plateNumber}
+            onChange={(e) => setPlateNumber(e.target.value)}
             className="h-12 px-3 bg-secondary! border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-primary !focus-visible:border-primary "
           />
         </div>

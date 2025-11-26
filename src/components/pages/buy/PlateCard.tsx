@@ -56,12 +56,12 @@ export default function PlateCard({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-foreground text-lg font-semibold">
+            <span className="text-foreground text-right text-lg font-semibold">
               {plate.location}
             </span>
 
             {/* Price */}
-            <p className="text-gold text-md font-semibold mt-1">
+            <p className="text-gold text-right text-md font-semibold mt-1">
               AED {plate.price.toLocaleString()}
             </p>
           </div>
