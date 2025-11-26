@@ -80,7 +80,7 @@ const VipRequestForm = () => {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result.message || "VIP request submitted successfully!",
+          text: result.message + "!" || "VIP request submitted successfully!",
         });
         reset();
       } else {
@@ -238,7 +238,7 @@ const VipRequestForm = () => {
           <button
             type="submit"
             disabled={isVipRequestLoading}
-            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2"
+            className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Icons.BsSend className="w-5 h-5" />
             {isVipRequestLoading ? "Submitting..." : "Submit VIP Request"}

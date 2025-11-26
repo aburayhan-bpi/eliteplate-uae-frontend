@@ -10,9 +10,7 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
@@ -35,8 +33,16 @@ const ListCard = ({
   handleReactivatePlate?: (plateId: string) => void;
   isPlateDeleting?: boolean;
 }) => {
-  const { id, plateCode, plateNumber, createdAt, isExpire, location } =
-    plate || {};
+  const {
+    id,
+    plateCode,
+    plateNumber,
+    createdAt,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    updatedAt,
+    isExpire,
+    location,
+  } = plate || {};
 
   return (
     <div className="w-full">
@@ -50,6 +56,9 @@ const ListCard = ({
             <p className="text-xs sm:text-sm text-muted-foreground">
               Listed: {timeAgo(createdAt || "")}
             </p>
+            {/* <p className="text-xs sm:text-sm text-muted-foreground">
+              Last updated: {timeAgo(updatedAt || "")}
+            </p> */}
           </div>
 
           <p
@@ -141,41 +150,54 @@ const ListCard = ({
               <AlertDialog>
                 <AlertDialogTrigger
                   disabled={isPlateDeleting}
-                  className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                  className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:cursor-pointer
+               hover:bg-foreground/15 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isPlateDeleting ? (
+                  {/* {isPlateDeleting ? (
                     <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
                   ) : (
                     <>
                       <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
                       Delete
                     </>
-                  )}
+                  )} */}
+
+                  <>
+                    <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                    Delete
+                  </>
                 </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle className="text-gold">
-                      Are you absolutely sure?
+
+                <AlertDialogContent className="max-w-[90%] sm:max-w-md bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-2xl">
+                  <div className="flex flex-col items-center text-center gap-4 sm:gap-5">
+                    {/* Icon */}
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-destructive/10 flex items-center justify-center">
+                      <Icons.AlertCircle className="w-10 h-10 sm:w-12 sm:h-12 text-red-soft" />
+                    </div>
+
+                    {/* Title */}
+                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-foreground leading-snug">
+                      Are You Sure You Want to Delete This Advert?
                     </AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This action cannot be undone. This will permanently delete
-                      your plate.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel className="rounded border border-muted-foreground/15! hover:bg-muted/40 text-muted-foreground bg-muted/60 hover:cursor-pointer">
-                      Cancel
+                  </div>
+
+                  {/* Buttons */}
+                  <AlertDialogFooter className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    {/* Cancel */}
+                    <AlertDialogCancel className="w-full sm:w-auto rounded-sm px-5 py-3 hover:cursor-pointer bg-muted/40 text-muted-foreground border border-muted-foreground/10! hover:bg-muted transition">
+                      No, Keep It
                     </AlertDialogCancel>
 
+                    {/* Confirm */}
                     <AlertDialogAction
                       onClick={() => handleDeletePlate(id || "")}
                       disabled={isPlateDeleting}
-                      className="rounded bg-destructive/90! text-destructive-foreground hover:bg-destructive/70! hover:cursor-pointer transition-colors duration-300 ease-in-out disabled:cursor-not-allowed! disabled:opacity-50!"
+                      className="w-full bg-destructive/30 hover:bg-destructive/30 text-muted-foreground hover:text-foreground sm:w-auto rounded-lg px-5 py-3 hover:cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isPlateDeleting ? (
                         <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
                       ) : (
-                        "Continue"
+                        "Yes, Delete"
                       )}
                     </AlertDialogAction>
                   </AlertDialogFooter>

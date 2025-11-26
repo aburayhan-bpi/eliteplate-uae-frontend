@@ -69,7 +69,7 @@ const Form = () => {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result?.message || "Message sent successfully",
+          text: result?.message + "!" || "Message sent successfully",
         });
       } else {
         setMessage({

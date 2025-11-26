@@ -113,7 +113,7 @@ export function SellUrgent() {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result?.message || "Request submitted successfully!",
+          text: result?.message + "!" || "Request submitted successfully!",
         });
 
         form.reset();
