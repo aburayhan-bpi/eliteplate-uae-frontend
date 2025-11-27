@@ -10,7 +10,6 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogTitle,
   AlertDialogTrigger,
@@ -118,15 +117,15 @@ const ListCard = ({
                     </div>
 
                     {/* Title */}
-                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-foreground leading-snug">
+                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-gold leading-snug">
                       Reactivate This Plate?
                     </AlertDialogTitle>
 
                     {/* Subtitle (optional) */}
-                    <AlertDialogDescription className="text-sm sm:text-base text-muted-foreground max-w-xs leading-relaxed">
+                    {/* <AlertDialogDescription className="text-sm sm:text-base text-muted-foreground max-w-xs leading-relaxed">
                       Once reactivated, your plate becomes visible to buyers
                       again.
-                    </AlertDialogDescription>
+                    </AlertDialogDescription> */}
                   </div>
 
                   {/* Buttons */}
@@ -201,8 +200,8 @@ const ListCard = ({
                     </div>
 
                     {/* Title */}
-                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-foreground leading-snug">
-                      Are You Sure You Want to Delete This Advert?
+                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-gold leading-snug">
+                      Are You Sure You Want to Delete This Plate?
                     </AlertDialogTitle>
                   </div>
 
@@ -291,8 +290,8 @@ const ListCard = ({
                     </div>
 
                     {/* Title */}
-                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-foreground leading-snug">
-                      Are You Sure You Want to Delete This Advert?
+                    <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-gold leading-snug">
+                      Are You Sure You Want to Delete This Plate?
                     </AlertDialogTitle>
                   </div>
 
