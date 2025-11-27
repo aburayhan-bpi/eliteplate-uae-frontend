@@ -2,7 +2,7 @@ import AddUpdatePlate from "@/components/pages/admin-pages/my-lists/addupdate-pl
 
 const page = async ({ params }: { params: { id: string } }) => {
   const { id } = await params;
-  console.log(id);
+//   console.log(id);
   return (
     <div>
       <AddUpdatePlate mode="edit" plateId={id} />

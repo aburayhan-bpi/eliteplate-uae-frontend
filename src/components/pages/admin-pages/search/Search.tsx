@@ -6,14 +6,28 @@ import {
   useDeletePlateByIdMutation,
   useGetAllPlatesQuery,
 } from "@/redux/api/plates/platesApi";
-import { IPlate, IPlateDeletePayload, IPlatePayload } from "@/types/global";
+import { useAppSelector } from "@/redux/hook";
+import {
+  IPlate,
+  IPlateDeletePayload,
+  IPlatePayload,
+  UserRole,
+} from "@/types/global";
+import { decodeJWT } from "@/utils/decodeJWT";
 import { Icons } from "@/utils/icons";
 import { useState } from "react";
+import { toast } from "sonner";
 import ActiveListingsEmptyState from "../../user-pages/my-lists/ActiveListingsEmptyState";
 import ListCard from "./ListCard";
 import ListCardSkeleton from "./ListCardSkeleton";
 
 const Search = () => {
+  const token = useAppSelector((state) => state.auth.accessToken);
+
+  const user = decodeJWT(token as string);
+  const userId = user?.id;
+  const role = user?.role;
+  //   console.log(user, userId);
   const [search, setSearch] = useState("");
 
   const [query, setQuery] = useState<Partial<IPlatePayload> | undefined>();
@@ -23,7 +37,9 @@ const Search = () => {
     data: plates,
     isLoading: isPlatesLoading,
     isFetching: isPlatesFetching,
-  } = useGetAllPlatesQuery(query);
+  } = useGetAllPlatesQuery(query, {
+    skip: !token || !userId || role !== UserRole.ADMIN,
+  });
 
   // delete plate by id
   const [deletePlateById, { isLoading: isPlateDeleting }] =
@@ -40,24 +56,38 @@ const Search = () => {
 
   //   handle delete plate
   const handleDeletePlate = async (plateId: string) => {
-    console.log("delete", plateId);
+    // console.log("delete", plateId);
+
+    if (!token || !userId || role !== UserRole.ADMIN) {
+      toast.error("Please login to access this feature!");
+      return;
+    }
 
     try {
       const result = await deletePlateById({
         plateId,
       } as IPlateDeletePayload).unwrap();
-      console.log(result);
-    } catch (error) {
-      console.log(error);
+
+      if (result?.success) {
+        toast.success(result?.message + "!" || "Plate deleted successfully!");
+      }
+
+      //   console.log(result);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      //   console.log(error);
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong. Please try again.";
+      toast.error(errMessage || "Failed to delete plate!");
     }
   };
 
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 mt-10">
       {/* Search */}
-      <h2 className="text-green text-xl font-semibold mb-4">
-        {plates?.data?.length}
-      </h2>
+
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
         {/* Input + Icon */}
         <div className="relative flex-1">
@@ -85,10 +115,12 @@ const Search = () => {
         {/* Search Button */}
         <Button
           onClick={handleSearch}
-          disabled={isPlateDeleting}
+          disabled={
+            isPlateDeleting || !token || !userId || role !== UserRole.ADMIN
+          }
           className="
             h-12 px-8 hover:cursor-pointer rounded-full text-secondary font-semibold
-            bg-primary hover:bg-primary/90 transition
+            bg-primary hover:bg-primary/90 transition disabled:cursor-not-allowed disabled:opacity-50
           "
         >
           {!isPlatesLoading && isPlatesFetching ? (
@@ -120,6 +152,8 @@ const Search = () => {
                 key={plate.id}
                 handleDeletePlate={handleDeletePlate}
                 isPlateDeleting={isPlateDeleting}
+                role={role as UserRole.ADMIN}
+                token={token as string}
               />
             ))}
           </>

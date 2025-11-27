@@ -7,8 +7,17 @@ import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  useResendOtpMutation,
+  useVerifyOtpMutation,
+} from "@/redux/api/auth/authApi";
+import { setTokens } from "@/redux/features/user/authSlice";
+import { setPhone } from "@/redux/features/verifyAuth/verifyAuth";
+import { useAppDispatch, useAppSelector } from "@/redux/hook";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 // schema
 const otpSchema = z.object({
@@ -21,11 +30,22 @@ const otpSchema = z.object({
 type OtpType = z.infer<typeof otpSchema>;
 
 export default function OtpVerify() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+
+  const expireAt = useAppSelector((state) => state.verifyAuth.expireAt);
+  const phone = useAppSelector((state) => state.verifyAuth.phoneVerifyOtp);
+
+  //   RTQ endpoints
+  const [verifyOtp, { isLoading: isVerifying }] = useVerifyOtpMutation();
+  const [resendOtp, { isLoading: isResending }] = useResendOtpMutation();
+
   // form
   const {
     handleSubmit,
     setValue,
     watch,
+    reset,
     formState: { errors },
   } = useForm<OtpType>({
     resolver: zodResolver(otpSchema),
@@ -37,9 +57,8 @@ export default function OtpVerify() {
 
   const otpValue = watch("otp");
 
-  // resend timer
-  const [countdown, setCountdown] = useState(90);
-  const [resending, setResending] = useState(false);
+  //  timer
+  const [remaining, setRemaining] = useState(0);
 
   // input refs (6 boxes)
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -83,29 +102,78 @@ export default function OtpVerify() {
   };
 
   // submit handler
-  const onSubmit = (data: OtpType) => {
-    console.log("OTP SUBMIT:", data);
+  const onSubmit = async (data: OtpType) => {
+    // console.log("OTP SUBMIT:", data);
+
+    try {
+      const payload = {
+        phone: phone ?? "",
+        otp: Number(data.otp),
+      };
+      //   console.log(payload);
+      const result = await verifyOtp(payload).unwrap();
+      //   console.log(result);
+      if (result?.success && result?.data) {
+        toast.success("Login successful!");
+        dispatch(setPhone({ phone: "", countdown: 0 }));
+        dispatch(setTokens({ accessToken: result?.data }));
+        router.replace("/");
+      }
+
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Failed to send OTP. Please try again.";
+      toast.error(errMessage || "Failed to send OTP!");
+    }
   };
 
-  // resend handler
-  const handleResend = () => {
-    if (countdown > 0) return;
+  // resend handler - DONE
+  const handleResend = async () => {
+    if (remaining > 0) return;
 
-    setResending(true);
-    setTimeout(() => {
-      setResending(false);
-      setCountdown(90);
-      console.log("OTP resent");
-    }, 800);
+    try {
+      const result = await resendOtp({ phone: phone ?? "" }).unwrap();
+      //   console.log(result);
+
+      if (result?.success) {
+        toast.success(result?.message + "!" || "OTP sent successfully!");
+        dispatch(setPhone({ phone: phone ?? "", countdown: 300 }));
+
+        // reset otp form
+        reset({
+          otp: "",
+          agree: false,
+        });
+
+        // router.replace("/auth/verify-phone");
+        dispatch(setPhone({ phone: phone ?? "", countdown: 300 })); // 5 minutes
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Failed to send OTP. Please try again.";
+      toast.error(errMessage || "Failed to send OTP!");
+    }
   };
 
-  // countdown effect
   useEffect(() => {
-    if (countdown <= 0) return;
+    if (!expireAt) return;
 
-    const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [countdown]);
+    const update = () => {
+      const diff = Math.floor((expireAt - Date.now()) / 1000);
+      setRemaining(diff > 0 ? diff : 0);
+    };
+
+    update(); // run immediately
+    const interval = setInterval(update, 1000);
+
+    return () => clearInterval(interval);
+  }, [expireAt]);
 
   // auto-focus first field
   useEffect(() => {
@@ -117,7 +185,7 @@ export default function OtpVerify() {
       <div className="bg-card border border-border shadow-xl rounded-2xl max-w-lg w-full p-8">
         {/* Logo */}
         <div className="flex justify-center mb-6">
-          <Link href="/" className="flex justify-center mb-6">
+          <Link href="/" title="Homepage" className="flex justify-center mb-6">
             <Image
               src="/main_logo.png"
               alt="UAEPL8 Logo"
@@ -139,8 +207,8 @@ export default function OtpVerify() {
 
         {/* Timer */}
         <p className="text-center text-gold font-semibold mt-2">
-          {String(Math.floor(countdown / 60)).padStart(2, "0")}:
-          {String(countdown % 60).padStart(2, "0")}
+          {String(Math.floor(remaining / 60)).padStart(2, "0")}:
+          {String(remaining % 60).padStart(2, "0")}
         </p>
 
         {/* OTP INPUTS */}
@@ -185,7 +253,7 @@ export default function OtpVerify() {
           <Checkbox
             checked={watch("agree")}
             onCheckedChange={(v) => setValue("agree", Boolean(v))}
-            className="border border-border rounded-sm data-[state=checked]:border-primary hover:cursor-pointer"
+            className="border border-border rounded data-[state=checked]:border-primary hover:cursor-pointer"
           />
           <p className="text-sm text-muted-foreground">
             I agree to the{" "}
@@ -214,7 +282,7 @@ export default function OtpVerify() {
           disabled={otpValue.length !== 6 || !watch("agree")}
           className="w-full bg-gold hover:bg-gold/90 text-black font-semibold mt-6 hover:cursor-pointer"
         >
-          Submit
+          {isVerifying ? "Verifying..." : "Submit"}
         </Button>
 
         {/* Resend */}
@@ -222,18 +290,14 @@ export default function OtpVerify() {
           Didn&apos;t receive the code?
           <button
             onClick={handleResend}
-            disabled={countdown > 0 || resending}
-            className={`font-semibold ${
-              countdown > 0
-                ? "text-muted-foreground cursor-not-allowed"
+            disabled={remaining > 0 || isResending || !phone || isVerifying}
+            className={`font-semibold ml-1 ${
+              remaining > 0
+                ? "text-muted-foreground cursor-not-allowed opacity-60"
                 : "text-gold hover:underline hover:cursor-pointer"
             }`}
           >
-            {resending
-              ? "Sending..."
-              : countdown > 0
-              ? `Resend (${countdown}s)`
-              : "Resend"}
+            {remaining > 0 || isResending ? `Resend (${remaining}s)` : "Resend"}
           </button>
         </div>
       </div>

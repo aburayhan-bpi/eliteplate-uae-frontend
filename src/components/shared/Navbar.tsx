@@ -1,6 +1,9 @@
 "use client";
 
+import { logout } from "@/redux/features/user/authSlice";
+import { useAppDispatch, useAppSelector } from "@/redux/hook";
 import { UserRole } from "@/types/global";
+import { decodeJWT } from "@/utils/decodeJWT";
 import { Icons } from "@/utils/icons";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
@@ -41,15 +44,23 @@ const ADMIN_MENU_ITEMS: NavItem[] = [
 
 export default function Navbar() {
   const router = useRouter();
-  const user = {
-    id: "3",
-    name: "Abu Rayhan",
-    email: "user@example.com",
-    role: "user",
-    // role: "super_admin",
-    password: "user123",
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=user",
-  };
+  const dispatch = useAppDispatch();
+
+  const token = useAppSelector((state) => state.auth.accessToken);
+  //   console.log();
+
+  const user = decodeJWT(token as string);
+
+  //   const user = {
+  //     id: "3",
+  //     name: "Abu Rayhan",
+  //     email: "user@example.com",
+  //     role: "user",
+  //     // role: "admin",
+  //     password: "user123",
+  //     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=user",
+  //   };
+  //   const user = null;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
@@ -99,6 +110,7 @@ export default function Navbar() {
   //   };
 
   const handleLogout = () => {
+    dispatch(logout());
     toast.success("Logout successful!");
     router.replace("/");
     setIsMenuOpen(false);
@@ -116,7 +128,7 @@ export default function Navbar() {
     return pathname.startsWith(href) && href !== "/";
   };
   const menuItems =
-    user?.role === UserRole.SUPER_ADMIN ? ADMIN_MENU_ITEMS : USER_MENU_ITEMS;
+    user?.role === UserRole.ADMIN ? ADMIN_MENU_ITEMS : USER_MENU_ITEMS;
 
   return (
     <nav className="fixed left-0 right-0 w-full top-0 z-40 bg-black border-b text-white shadow-lg">

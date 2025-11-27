@@ -83,7 +83,7 @@ const platesApi = baseApi.injectEndpoints({
       IPlateDeleteRequest
     >({
       query: (plateId) => {
-        console.log("plate if from endpoint", plateId);
+        // console.log("plate if from endpoint", plateId);
         return {
           url: `/palate/${plateId.plateId}`,
           method: "DELETE",

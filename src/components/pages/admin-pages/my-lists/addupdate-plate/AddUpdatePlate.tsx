@@ -9,10 +9,13 @@ import {
   useGetSinglePlateByPlateIdQuery,
   useUpdateSinglePlateByPlateIdMutation,
 } from "@/redux/api/plates/platesApi";
+import { useAppSelector } from "@/redux/hook";
 import { IPlate, ISellYourPlatePayload, NotifyAdmin } from "@/types/global";
+import { decodeJWT } from "@/utils/decodeJWT";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 import EditStateFormSkeleton from "./EditStateFormSkeleton";
 
@@ -87,10 +90,15 @@ const AddUpdatePlate = ({
   mode?: "create" | "edit";
   plateId?: string;
 }) => {
+  const token = useAppSelector((state) => state.auth.accessToken);
+
+  const user = decodeJWT(token as string);
+  const userId = user?.id;
+
   // get single plate by plateID
   const { data: singlePlate, isLoading: isSinglePlateLoading } =
     useGetSinglePlateByPlateIdQuery(plateId || "", {
-      skip: mode !== "edit" || !plateId,
+      skip: !token || !userId || mode !== "edit" || !plateId,
     });
 
   const [message, setMessage] = useState<{
@@ -137,6 +145,11 @@ const AddUpdatePlate = ({
       };
 
       if (mode === "edit" && plateId) {
+        if (!token || !userId) {
+          toast.error("Please login to access this feature!");
+          return;
+        }
+
         const result = await updateSinglePlateByPlateId({
           payload: payload,
           plateId,
@@ -245,7 +258,11 @@ const AddUpdatePlate = ({
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-14">
       {/* Title */}
       <h2 className="text-3xl font-semibold text-center text-foreground">
-        List Your Plate
+        {mode === "create"
+          ? "List Your Plate"
+          : mode === "edit"
+          ? "Update Your Plate"
+          : ""}
       </h2>
       <p className="text-gold text-center mt-1 mb-10">
         {mode === "create"

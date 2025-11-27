@@ -5,9 +5,17 @@ export interface IBaseResponse<T = void> {
   data?: T;
 }
 
+export interface IJwtPayload {
+  id: string;
+  phone: string;
+  role: string;
+  iat: number;
+  exp: number;
+}
+
 export enum UserRole {
   USER = "user",
-  SUPER_ADMIN = "super_admin",
+  ADMIN = "admin",
 }
 
 export interface ChildrenProps {
@@ -23,54 +31,20 @@ export interface iconArrType {
 
 // auth flow types
 
-// Login Types
-export interface ILoginPayload {
-  email: string;
-  password: string;
+export interface ISendOTPPayload {
+  phone: string;
 }
 
-export type ILoginResponse = IBaseResponse<{ accessToken: string }>;
-
-// ===================
-// Password Change Types
-
-// Forgot types
-export interface IForgotPasswordPayload {
-  email: string;
-}
-export type IForgotPasswordResponse = IBaseResponse;
-
-// Resend OTP
-export interface IResendOTPReqBody {
-  email: string;
-}
-// export interface IResendOTPBaseResponse {
-//   success: boolean;
-//   statusCode: number;
-//   message: string;
-// }
-export type IResendOTPBaseResponse = IBaseResponse;
-
-// Reset Password
-// export interface IResetPasswordPayload {
-//   newPassword: string;
-//   confirmPassword: string;
-// }
-export interface IResetPasswordPayload {
-  newPassword: string;
-  confirmPassword: string;
-  token: string;
-}
-
-export type IResetPasswordResponse = IBaseResponse;
+export type ISendOTPResponse = IBaseResponse;
 
 // Verify OTP type
 export interface IVerifyOTPPayload {
-  email: string;
-  otp: string;
+  phone: string;
+  otp: number;
 }
 
-export type IVerifyOTPResponse = IBaseResponse<{ accessToken: string }>;
+export type IVerifyOTPResponse = IBaseResponse;
+
 //
 //
 //
@@ -211,4 +185,4 @@ export interface IPlateDeletePayload {
 }
 
 export type IPlateDeleteRequest = IPlateDeletePayload;
-export type IPlateDeleteResponse = IBaseResponse;
+export type IPlateDeleteResponse = IBaseResponse<string>;

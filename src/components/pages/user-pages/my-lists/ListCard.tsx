@@ -28,6 +28,8 @@ const ListCard = ({
   handleReactivatePlate,
   isPlateReactivating,
   isPlateDeleting,
+  userId,
+  token,
 }: {
   plate: IPlate;
   handleDeletePlate: (plateId: string) => void;
@@ -35,6 +37,8 @@ const ListCard = ({
   handleReactivatePlate?: (plateId: string) => void;
   isPlateReactivating?: boolean;
   isPlateDeleting?: boolean;
+  userId: string;
+  token: string;
 }) => {
   const {
     id,
@@ -46,7 +50,7 @@ const ListCard = ({
     isExpire,
     location,
   } = plate || {};
-
+  //   console.log({ userId, token });
   return (
     <div className="w-full">
       <div className="bg-gray p-4 sm:p-6 rounded-main">
@@ -153,15 +157,25 @@ const ListCard = ({
               </AlertDialog>
 
               {/* edit */}
-              <Link href={`/number-plates/sell/${id}`}>
+              {userId && token ? (
+                <Link href={`/number-plates/sell/${id}`}>
+                  <Button
+                    onClick={() => handleEditPlate(id || "")}
+                    className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15"
+                  >
+                    <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
+                    Edit
+                  </Button>
+                </Link>
+              ) : (
                 <Button
-                  onClick={() => handleEditPlate(id || "")}
-                  className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                  disabled
+                  className="bg-gray-300 text-gray-600 cursor-not-allowed flex items-center gap-2 px-4 py-2 text-sm rounded"
                 >
                   <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
                   Edit
                 </Button>
-              </Link>
+              )}
 
               {/* <Button
                 onClick={() => handleDeletePlate(id || "")}
@@ -230,7 +244,7 @@ const ListCard = ({
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">
-              <Link href={`/number-plates/sell/${id}`}>
+              {/* <Link href={`/number-plates/sell/${id}`}>
                 <Button
                   onClick={() => handleEditPlate(id || "")}
                   className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
@@ -238,7 +252,27 @@ const ListCard = ({
                   <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
                   Edit
                 </Button>
-              </Link>
+              </Link> */}
+              {userId && token ? (
+                <Link href={`/number-plates/sell/${id}`}>
+                  <Button
+                    onClick={() => handleEditPlate(id || "")}
+                    className="bg-foreground/20 text-foreground flex items-center gap-2 px-4 py-2 text-sm rounded hover:bg-foreground/15 hover:cursor-pointer"
+                  >
+                    <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
+                    Edit
+                  </Button>
+                </Link>
+              ) : (
+                <Button
+                  disabled
+                  className="bg-gray-300 text-gray-600 cursor-not-allowed flex items-center gap-2 px-4 py-2 text-sm rounded"
+                >
+                  <Icons.LuNotebookPen className="w-4 h-4 sm:w-5 sm:h-5" />
+                  Edit
+                </Button>
+              )}
+
               {/* <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="outline">Edit</Button>
@@ -263,7 +297,7 @@ const ListCard = ({
 
               <AlertDialog>
                 <AlertDialogTrigger
-                  disabled={isPlateDeleting}
+                  disabled={isPlateDeleting || !userId || !token}
                   className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:cursor-pointer
                hover:bg-foreground/15 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
@@ -305,7 +339,7 @@ const ListCard = ({
                     {/* Confirm */}
                     <AlertDialogAction
                       onClick={() => handleDeletePlate(id || "")}
-                      disabled={isPlateDeleting}
+                      disabled={isPlateDeleting || !userId || !token}
                       className="w-full bg-destructive/30 hover:bg-destructive/30 text-muted-foreground hover:text-foreground sm:w-auto rounded-lg px-5 py-3 hover:cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isPlateDeleting ? (

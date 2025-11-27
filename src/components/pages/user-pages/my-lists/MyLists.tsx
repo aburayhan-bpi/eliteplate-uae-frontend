@@ -5,7 +5,9 @@ import {
   useGetExpirePlatesByUserIdQuery,
   useReactivatePlateMutation,
 } from "@/redux/api/plates/platesApi";
+import { useAppSelector } from "@/redux/hook";
 import { IPlate, IPlateDeletePayload } from "@/types/global";
+import { decodeJWT } from "@/utils/decodeJWT";
 import { Icons } from "@/utils/icons";
 import { toast } from "sonner";
 import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
@@ -14,16 +16,25 @@ import ListCard from "./ListCard";
 import ListCardSkeleton from "./ListCardSkeleton";
 
 const MyLists = () => {
-  const userId = "692431dc0b99cafc0bb48ca0";
+  //   const userId = "692431dc0b99cafc0bb48ca0";
+  const token = useAppSelector((state) => state.auth.accessToken);
+
+  const user = decodeJWT(token as string);
+  const userId = user?.id;
+  //   console.log(user?.id);
   // useGetActivePlatesByUserIdQuery("6915a8e6898d3c544d0fef13");
 
   // get active plates
   const { data: activePlates, isLoading: isActivePlatesLoading } =
-    useGetActivePlatesByUserIdQuery(userId as string);
+    useGetActivePlatesByUserIdQuery(userId as string, {
+      skip: !token || !userId,
+    });
 
   // get expire plates
   const { data: expirePlates, isLoading: isExpirePlatesLoading } =
-    useGetExpirePlatesByUserIdQuery(userId as string);
+    useGetExpirePlatesByUserIdQuery(userId as string, {
+      skip: !token || !userId,
+    });
 
   // delete plate by id
   const [deletePlateById, { isLoading: isPlateDeleting }] =
@@ -37,6 +48,11 @@ const MyLists = () => {
   const handleDeletePlate = async (plateId: string) => {
     // console.log("delete", plateId);
 
+    if (!token || !userId) {
+      toast.error("Please login to access this feature!");
+      return;
+    }
+
     try {
       const result = await deletePlateById({
         plateId,
@@ -47,10 +63,10 @@ const MyLists = () => {
         toast.success(result?.message + "!" || "Plate deleted successfully!");
       }
 
-      console.log(result);
+      //   console.log(result);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      console.log(error);
+      //   console.log(error);
       const errMessage =
         error?.data?.message ||
         error?.error ||
@@ -60,18 +76,24 @@ const MyLists = () => {
   };
 
   //   handle edit plate
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleEditPlate = (plateId: string) => {
-    console.log("edit", plateId);
+    // console.log("edit", plateId);
   };
 
   //   handle reactivate plate
   const handleReactivatePlate = async (plateId: string) => {
-    console.log("reactivate", plateId);
+    // console.log("reactivate", plateId);
+
+    if (!token || !userId) {
+      toast.error("Please login to access this feature!");
+      return;
+    }
 
     // reactivate plate
     try {
       const result = await reactivatePlate(plateId).unwrap();
-      console.log(result);
+      //   console.log(result);
 
       //   response handling toast message
       if (result?.success) {
@@ -81,7 +103,7 @@ const MyLists = () => {
       }
       //   eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      console.log(error);
+      //   console.log(error);
       const errMessage =
         error?.data?.message ||
         error?.error ||
@@ -120,6 +142,8 @@ const MyLists = () => {
                   handleEditPlate={handleEditPlate}
                   handleDeletePlate={handleDeletePlate}
                   isPlateDeleting={isPlateDeleting}
+                  userId={userId}
+                  token={token as string}
                 />
               ))}
             </>
@@ -158,6 +182,8 @@ const MyLists = () => {
                       handleEditPlate={handleEditPlate}
                       handleDeletePlate={handleDeletePlate}
                       isPlateDeleting={isPlateDeleting}
+                      userId={userId}
+                      token={token as string}
                     />
                   ))}
                 </>

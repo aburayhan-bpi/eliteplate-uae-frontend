@@ -9,7 +9,11 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useSendOtpMutation } from "@/redux/api/auth/authApi";
+import { setPhone } from "@/redux/features/verifyAuth/verifyAuth";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { toast } from "sonner";
 
 const loginSchema = z.object({
   mobile: z
@@ -24,7 +28,11 @@ const loginSchema = z.object({
 type LoginFormType = z.infer<typeof loginSchema>;
 
 const Login = () => {
+  const dispatch = useDispatch();
   const router = useRouter();
+
+  const [sendOtp, { isLoading: isOtpSending }] = useSendOtpMutation();
+
   const {
     register,
     handleSubmit,
@@ -37,16 +45,33 @@ const Login = () => {
   });
 
   const onSubmit = async (data: LoginFormType) => {
-    console.log("LOGIN FORM DATA:", data);
+    // console.log("LOGIN FORM DATA:", data);
 
-    router.replace("/auth/verify-phone");
+    try {
+      const result = await sendOtp({ phone: data?.mobile }).unwrap();
+    //   console.log(result);
+
+      if (result?.success) {
+        toast.success(result?.message + "!" || "OTP sent successfully!");
+        dispatch(setPhone({ phone: data.mobile, countdown: 300 }));
+
+        router.replace("/auth/verify-phone");
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Failed to send OTP. Please try again.";
+      toast.error(errMessage || "Failed to send OTP!");
+    }
   };
 
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-16">
       <div className="max-w-md mx-auto bg-card border border-border rounded-xl p-8 shadow-xl">
         {/* Logo */}
-        <Link href="/" className="flex justify-center mb-6">
+        <Link href="/" title="Homepage" className="flex justify-center mb-6">
           <Image
             src="/main_logo.png"
             alt="UAEPL8 Logo"
@@ -93,10 +118,10 @@ const Login = () => {
           {/* Submit Button */}
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isOtpSending || isSubmitting}
             className="w-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting ? "Sending..." : "Send OTP"}
+            {isSubmitting || isOtpSending ? "Sending..." : "Send OTP"}
           </Button>
         </form>
 

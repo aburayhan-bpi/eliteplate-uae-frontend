@@ -12,7 +12,7 @@ const sellApi = baseApi.injectEndpoints({
         method: "POST",
         body: payload,
       }),
-      invalidatesTags: ["Plates"],
+      invalidatesTags: ["Plates", "ActivePlates", "ExpirePlates"],
     }),
   }),
 });

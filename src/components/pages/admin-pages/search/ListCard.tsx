@@ -8,7 +8,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { IPlate } from "@/types/global";
+import { IPlate, UserRole } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import { timeAgo } from "@/utils/timeAgo";
 
@@ -23,10 +23,14 @@ const ListCard = ({
   handleDeletePlate,
 
   isPlateDeleting,
+  role,
+  token,
 }: {
   plate: IPlate;
   handleDeletePlate: (plateId: string) => void;
   isPlateDeleting?: boolean;
+  role: UserRole.ADMIN;
+  token: string;
 }) => {
   const {
     id,
@@ -83,7 +87,7 @@ const ListCard = ({
           <div className="flex flex-wrap gap-3">
             <AlertDialog>
               <AlertDialogTrigger
-                disabled={isPlateDeleting}
+                disabled={isPlateDeleting || !token || role !== UserRole.ADMIN}
                 className="bg-foreground/20 text-red-soft flex items-center gap-2 px-4 py-2 text-sm rounded hover:cursor-pointer
                hover:bg-foreground/15 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
@@ -125,7 +129,9 @@ const ListCard = ({
                   {/* Confirm */}
                   <AlertDialogAction
                     onClick={() => handleDeletePlate(id || "")}
-                    disabled={isPlateDeleting}
+                    disabled={
+                      isPlateDeleting || !token || role !== UserRole.ADMIN
+                    }
                     className="w-full bg-destructive/30 hover:bg-destructive/30 text-muted-foreground hover:text-foreground sm:w-auto rounded-lg px-5 py-3 hover:cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPlateDeleting ? (
