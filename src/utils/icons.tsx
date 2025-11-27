@@ -47,6 +47,7 @@ import {
   TbLogout2,
 } from "react-icons/tb";
 
+import { RefreshCcw } from "lucide-react";
 import { AiOutlineThunderbolt } from "react-icons/ai";
 import { BsSend, BsStars } from "react-icons/bs";
 import { CiLocationOn, CiStar } from "react-icons/ci";
@@ -136,4 +137,5 @@ export const Icons = {
   LuUserRound,
   FiTrash2,
   HiOutlineLightningBolt,
+  RefreshCcw,
 };

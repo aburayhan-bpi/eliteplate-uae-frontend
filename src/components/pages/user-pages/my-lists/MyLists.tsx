@@ -3,9 +3,11 @@ import {
   useDeletePlateByIdMutation,
   useGetActivePlatesByUserIdQuery,
   useGetExpirePlatesByUserIdQuery,
+  useReactivatePlateMutation,
 } from "@/redux/api/plates/platesApi";
 import { IPlate, IPlateDeletePayload } from "@/types/global";
 import { Icons } from "@/utils/icons";
+import { toast } from "sonner";
 import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
 import ExpiredListingsEmptyState from "./ExpiredListingsEmptyState";
 import ListCard from "./ListCard";
@@ -27,17 +29,33 @@ const MyLists = () => {
   const [deletePlateById, { isLoading: isPlateDeleting }] =
     useDeletePlateByIdMutation();
 
+  // reactivate plate by plate it
+  const [reactivatePlate, { isLoading: isPlateReactivating }] =
+    useReactivatePlateMutation();
+
   //   handle delete plate
   const handleDeletePlate = async (plateId: string) => {
-    console.log("delete", plateId);
+    // console.log("delete", plateId);
 
     try {
       const result = await deletePlateById({
         plateId,
       } as IPlateDeletePayload).unwrap();
+
+      //   response handling toast message
+      if (result?.success) {
+        toast.success(result?.message + "!" || "Plate deleted successfully!");
+      }
+
       console.log(result);
-    } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
       console.log(error);
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong. Please try again.";
+      toast.error(errMessage || "Failed to delete plate!");
     }
   };
 
@@ -47,8 +65,29 @@ const MyLists = () => {
   };
 
   //   handle reactivate plate
-  const handleReactivatePlate = (plateId: string) => {
+  const handleReactivatePlate = async (plateId: string) => {
     console.log("reactivate", plateId);
+
+    // reactivate plate
+    try {
+      const result = await reactivatePlate(plateId).unwrap();
+      console.log(result);
+
+      //   response handling toast message
+      if (result?.success) {
+        toast.success(
+          result?.message + "!" || "Plate reactivated successfully!"
+        );
+      }
+      //   eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      console.log(error);
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong. Please try again.";
+      toast.error(errMessage || "Failed to reactivate plate!");
+    }
   };
 
   return (
@@ -60,6 +99,7 @@ const MyLists = () => {
           Active Listings ({activePlates?.data?.length || 0}/5 slots used)
         </div>
 
+        {/* Active Listings */}
         <div className="grid gap-4 grid-cols-1">
           {isActivePlatesLoading && (
             <>
@@ -71,7 +111,7 @@ const MyLists = () => {
           {!isActivePlatesLoading && !activePlates?.data?.length && (
             <ActiveListingsEmptyState />
           )}
-          {!isActivePlatesLoading && activePlates?.data?.length && (
+          {!isActivePlatesLoading && (activePlates?.data?.length ?? 0) > 0 && (
             <>
               {activePlates?.data?.map((plate: IPlate) => (
                 <ListCard
@@ -106,20 +146,22 @@ const MyLists = () => {
                 <ExpiredListingsEmptyState />
               )}
 
-            {!isExpirePlatesLoading && expirePlates?.data?.length && (
-              <>
-                {expirePlates?.data?.map((plate: IPlate) => (
-                  <ListCard
-                    plate={plate}
-                    key={plate.id}
-                    handleReactivatePlate={handleReactivatePlate}
-                    handleEditPlate={handleEditPlate}
-                    handleDeletePlate={handleDeletePlate}
-                    isPlateDeleting={isPlateDeleting}
-                  />
-                ))}
-              </>
-            )}
+            {!isExpirePlatesLoading &&
+              (expirePlates?.data?.length ?? 0) > 0 && (
+                <>
+                  {expirePlates?.data?.map((plate: IPlate) => (
+                    <ListCard
+                      plate={plate}
+                      key={plate.id}
+                      handleReactivatePlate={handleReactivatePlate}
+                      isPlateReactivating={isPlateReactivating}
+                      handleEditPlate={handleEditPlate}
+                      handleDeletePlate={handleDeletePlate}
+                      isPlateDeleting={isPlateDeleting}
+                    />
+                  ))}
+                </>
+              )}
           </div>
         </div>
       </div>

@@ -47,13 +47,14 @@ const platesApi = baseApi.injectEndpoints({
       providesTags: ["Plates"],
     }),
 
+    // get active plates by user id
     getActivePlatesByUserId: builder.query<IPlateResponse, string>({
       query: (userId: string) => `/palate/active/${userId}`,
       providesTags: ["ActivePlates"],
     }),
     // get expire plates by user id
     getExpirePlatesByUserId: builder.query<IPlateResponse, string>({
-      query: (userId: string) => `/palate/expire/${userId}`,
+      query: (userId: string) => `/palate/expired/${userId}`,
       providesTags: ["ExpirePlates"],
     }),
 
@@ -90,6 +91,17 @@ const platesApi = baseApi.injectEndpoints({
       },
       invalidatesTags: ["Plates", "ActivePlates", "ExpirePlates"],
     }),
+
+    // reactive plate by plateId
+    reactivatePlate: builder.mutation<ISinglePlateResponse, string>({
+      query: (plateId) => {
+        return {
+          url: `/palate/restore/${plateId}`,
+          method: "PATCH",
+        };
+      },
+      invalidatesTags: ["Plates", "ActivePlates", "ExpirePlates"],
+    }),
   }),
 });
 
@@ -100,4 +112,5 @@ export const {
   useGetSinglePlateByPlateIdQuery,
   useUpdateSinglePlateByPlateIdMutation,
   useDeletePlateByIdMutation,
+  useReactivatePlateMutation,
 } = platesApi;

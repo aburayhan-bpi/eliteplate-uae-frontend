@@ -55,7 +55,9 @@ const Search = () => {
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 mt-10">
       {/* Search */}
-
+      <h2 className="text-green text-xl font-semibold mb-4">
+        {plates?.data?.length}
+      </h2>
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
         {/* Input + Icon */}
         <div className="relative flex-1">
