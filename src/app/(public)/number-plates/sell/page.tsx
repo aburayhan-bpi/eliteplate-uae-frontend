@@ -3,7 +3,7 @@ import Sell from "@/components/pages/sell/Sell";
 const page = () => {
   return (
     <div>
-      <Sell />
+      <Sell mode="create" />
     </div>
   );
 };

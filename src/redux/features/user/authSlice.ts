@@ -1,10 +1,11 @@
-import { IUserProfile } from "@/types/global";
+// import { IUserProfile } from "@/types/global";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import Cookies from "js-cookie";
 
 // Auth state interface
 export interface AuthState {
-  user: IUserProfile | null;
+  //   user: IUserProfile | null;
+  user: null;
   accessToken: string | null;
   refreshToken: string | null;
   resetPassToken: string | null;
@@ -21,7 +22,9 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setUser: (state, action: PayloadAction<IUserProfile | null>) => {
+    // setUser: (state, action: PayloadAction<IUserProfile | null>) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    setUser: (state, action: PayloadAction<any | null>) => {
       state.user = action.payload;
     },
 

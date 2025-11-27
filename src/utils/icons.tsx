@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   Loader,
   Lock,
+  LogIn,
   LogOut,
   Mail,
   MapPin,
@@ -38,6 +39,7 @@ import { GiNotebook } from "react-icons/gi";
 import { GrDocumentPerformance } from "react-icons/gr";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LuNotebookPen } from "react-icons/lu";
+
 import {
   TbCalendarMonth,
   TbLayoutSidebarLeftCollapseFilled,
@@ -45,18 +47,24 @@ import {
   TbLogout2,
 } from "react-icons/tb";
 
+import { RefreshCcw } from "lucide-react";
+import { AiOutlineThunderbolt } from "react-icons/ai";
 import { BsSend, BsStars } from "react-icons/bs";
 import { CiLocationOn, CiStar } from "react-icons/ci";
 import { FaRegStar } from "react-icons/fa";
-import { FiEdit, FiShield } from "react-icons/fi";
+import { FiEdit, FiShield, FiTrash2 } from "react-icons/fi";
 import { GiStarFormation, GiStarsStack } from "react-icons/gi";
 import { GrMoney } from "react-icons/gr";
-import { HiOutlineBriefcase } from "react-icons/hi";
+import { HiOutlineBriefcase, HiOutlineLightningBolt } from "react-icons/hi";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { IoMdQuote } from "react-icons/io";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { LuDollarSign, LuMessageSquareText } from "react-icons/lu";
-import { MdOutlineStarOutline } from "react-icons/md";
+import { IoCallOutline, IoNotificationsSharp } from "react-icons/io5";
+import { LuDollarSign, LuMessageSquareText, LuUserRound } from "react-icons/lu";
+import {
+  MdOutlineFileUpload,
+  MdOutlineMessage,
+  MdOutlineStarOutline,
+} from "react-icons/md";
 import { RiQuestionLine } from "react-icons/ri";
 
 // Icons
@@ -75,6 +83,7 @@ export const Icons = {
   Moon,
   Monitor,
   LogOut,
+  LogIn,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -121,4 +130,12 @@ export const Icons = {
   GiStarFormation,
   MdOutlineStarOutline,
   FiShield,
+  MdOutlineFileUpload,
+  AiOutlineThunderbolt,
+  MdOutlineMessage,
+  IoCallOutline,
+  LuUserRound,
+  FiTrash2,
+  HiOutlineLightningBolt,
+  RefreshCcw,
 };

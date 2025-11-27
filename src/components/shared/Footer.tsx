@@ -89,8 +89,8 @@ const Footer = () => {
           <div>
             <h3 className="text-gold font-semibold mb-3">Support</h3>
             <ul className="space-y-2 text-sm">
-              <li className="hover:text-white">+971123 456 789</li>
-              <li className="hover:text-white break-all">support@pl8lux.com</li>
+              <li className="hover:text-white">+971523 456 789</li>
+              <li className="hover:text-white break-all">support@uaepl8.com</li>
               <li className="hover:text-white cursor-pointer">WhatsApp</li>
             </ul>
           </div>

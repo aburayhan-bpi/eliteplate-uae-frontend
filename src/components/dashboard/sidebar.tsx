@@ -3,7 +3,6 @@
 import type React from "react";
 
 import { SIDEBAR_ITEMS } from "@/lib/constants";
-import { useAppSelector } from "@/redux/hook";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icons } from "../../utils/icons";
@@ -18,7 +17,16 @@ interface SidebarProps {
 export function Sidebar({ isOpen, isCollapsed, onClose }: SidebarProps) {
   const pathname = usePathname();
 
-  const user = useAppSelector((state) => state.auth.user);
+  //   const user = useAppSelector((state) => state.auth.user);
+  const user = {
+    id: "3",
+    firstName: "Abu",
+    lastName: "Rayhan",
+    email: "user@example.com",
+    role: "provider",
+    password: "user123",
+    profileImage: "https://api.dicebear.com/7.x/avataaars/svg?seed=user",
+  };
 
   const visibleItems = SIDEBAR_ITEMS.filter((item) =>
     item.roles.includes(user?.role || "user")

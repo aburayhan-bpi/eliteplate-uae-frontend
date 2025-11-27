@@ -1,9 +1,8 @@
-import { IGetProfileResponse } from "@/types/global";
 import baseApi from "../baseApi";
 
 const getMeApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getMe: builder.query<IGetProfileResponse, void>({
+    getMe: builder.query({
       query: () => "/users/my-profile",
       providesTags: ["User"],
     }),

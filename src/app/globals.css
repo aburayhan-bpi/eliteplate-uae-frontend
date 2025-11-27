@@ -84,7 +84,7 @@ body {
  */
 :root {
   /* === BORDER RADIUS === */
-  --radius: 0.625rem; /* Global border radius (10px) */
+  --radius: 1rem; /* Global border radius (10px) */
 
   /* === BASE COLORS === */
 
@@ -180,8 +180,12 @@ body {
   --accent: oklch(0.2 0 0);
   --accent-foreground: oklch(1 0 0);
 
+  /* green */
+  --green-foreground: oklch(74.583% 0.21045 146.86);
+
   /* === STATUS COLORS === */
   --destructive: oklch(0.72 0.31 28); /* #FF4B4B */
+  --destructive-soft: #ff6467;
 
   /* === INTERFACE ELEMENTS === */
   --border: oklch(0.27 0 0); /* border subtle gray */
@@ -190,7 +194,7 @@ body {
 
   /* === CHART COLORS (brand-ish variants) === */
   --chart-1: oklch(0.75 0.07 82); /* gold */
-  --chart-2: oklch(0.76 0.17 145); /* green */
+  --chart-2: oklch(74.583% 0.21045 146.86); /* green */
   --chart-3: oklch(0.72 0.31 28); /* red */
   --chart-4: oklch(1 0 0); /* white */
   --chart-5: oklch(0.5 0 0); /* medium gray */
@@ -257,17 +261,23 @@ body {
   }
 
   .text-green {
-    color: var(--chart-2);
+    color: var(--green-foreground);
   }
   .bg-green {
-    background-color: var(--chart-2);
+    background-color: var(--green-foreground);
   }
 
   .text-red {
     color: var(--destructive);
   }
+  .text-red-soft {
+    color: var(--destructive-soft);
+  }
   .bg-red {
     background-color: var(--destructive);
+  }
+  .rounded-main {
+    border-radius: var(--radius);
   }
 }
 

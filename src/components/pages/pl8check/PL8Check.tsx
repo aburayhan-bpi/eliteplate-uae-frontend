@@ -1,36 +1,83 @@
 "use client";
 
+import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import Heading from "@/components/shared/Heading";
 import { emirates } from "@/lib/constants";
+import { usePl8CheckMutation } from "@/redux/api/pl8check/pl8checkApi";
+import { IPL8CheckPayload } from "@/types/global";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 
 // ------------------ ZOD SCHEMA ------------------
-const schema = z.object({
-  emirate: z.string().min(1, "Please select an emirate"),
-  plateCode: z.string().min(1, "Plate code is required"),
-  plateNumber: z.string().min(1, "Plate number is required"),
-  mobile: z
-    .string()
-    .min(1, "Mobile number is required")
-    .regex(
-      /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
-      "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
-    ),
-});
+const schema = z
+  .object({
+    emirate: z.string().min(1, "Please select an emirate"),
+    plateCode: z.string().min(1, "Plate code is required"),
+    // plateNumber: z.string().min(1, "Plate number is required"),
+    plateNumber: z
+      .string()
+      .min(1, "Number is required")
+      .max(5, "Max 5 digits")
+      .regex(/^\d+$/, "Must be a number"),
+    mobile: z
+      .string()
+      .min(1, "Mobile number is required")
+      .regex(
+        /^(?:\+971\s?|0)?5\d{1}\s?\d{3}\s?\d{4}$/,
+        "Invalid UAE mobile number (e.g. +971 5X xxx xxxx)"
+      ),
+  })
+  .superRefine((data, ctx) => {
+    // Real-world validation logic based on Emirate
+    if (data.emirate === "Dubai") {
+      // Dubai codes are usually 1-2 letters (A-Z, AA-ZZ)
+      if (!/^[A-Z]{1,2}$/i.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Dubai codes must be 1-2 letters",
+          path: ["plateCode"],
+        });
+      }
+    } else if (data.emirate === "Abu Dhabi") {
+      // Abu Dhabi codes are numeric categories
+      if (!/^\d+$/.test(data.plateCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Abu Dhabi codes must be numeric",
+          path: ["plateCode"],
+        });
+      }
+    } else {
+      // Other emirates typically use single letters or letters/numbers
+      // Keeping it flexible but ensuring it's not too long
+      if (data.plateCode.length > 6) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Code is too long",
+          path: ["plateCode"],
+        });
+      }
+    }
+  });
 
 type FormType = z.infer<typeof schema>;
 
 const PL8Check = () => {
-  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const [pl8Check, { isLoading: isPl8Loading }] = usePl8CheckMutation();
 
   const {
     control,
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormType>({
     resolver: zodResolver(schema),
@@ -42,10 +89,53 @@ const PL8Check = () => {
     },
   });
 
-  const onSubmit: SubmitHandler<FormType> = (data) => {
-    setLoading(true);
-    console.log("FORM DATA:", data);
-    setTimeout(() => setLoading(false), 800);
+  const onSubmit: SubmitHandler<FormType> = async (data) => {
+    try {
+      // payload data
+      const payload = {
+        emirate: data.emirate,
+        plateCode: data.plateCode,
+        plateNumber: data.plateNumber,
+        mobileNumber: data.mobile,
+      };
+
+      const result = await pl8Check(payload as IPL8CheckPayload).unwrap();
+
+      if (result?.success) {
+        // toast.success(result.message || "Message sent successfully");
+
+        setMessage({
+          type: "success",
+          text: result?.message || "Message sent successfully",
+        });
+
+        reset();
+      } else {
+        // toast.error(result?.message || "Failed to send message");
+
+        setMessage({
+          type: "error",
+          text: result?.message || "Failed to send message",
+        });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      const errMessage =
+        error?.data?.message ||
+        error?.error ||
+        "Something went wrong! Please try again.";
+
+      //   toast.error(errMessage);
+
+      setMessage({
+        type: "error",
+        text: errMessage,
+      });
+    } finally {
+      setTimeout(() => {
+        setMessage(null);
+      }, 4000);
+    }
   };
 
   return (
@@ -58,6 +148,8 @@ const PL8Check = () => {
       />
 
       <div className="mt-10 bg-card bg-gray rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
+        <AnimateMessage type={message?.type} message={message?.text} />
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Emirate */}
           <div className="flex flex-col space-y-1">
@@ -158,10 +250,10 @@ const PL8Check = () => {
           {/* Submit */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={isPl8Loading}
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "Processing..." : "Get Plate Value"}
+            {isPl8Loading ? "Processing..." : "Get Plate Value"}
           </button>
         </form>
       </div>

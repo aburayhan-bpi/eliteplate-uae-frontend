@@ -17,6 +17,7 @@ const ConditionalFooter = () => {
     "/services-details/select-a-service",
     "/services-details/summary",
     "/services-details/user-profile",
+    "/auth",
   ];
 
   const shouldHideFooter = hiddenRoutes.some((route) =>
