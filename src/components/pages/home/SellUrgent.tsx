@@ -21,6 +21,7 @@ import AnimateMessage from "@/components/shared/AnimateMessage";
 import { useSellUrgentMutation } from "@/redux/api/sellurgent/sellUrgentApi";
 import { ISellUrgentPayload } from "@/types/global";
 import { useState } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const formSchema = z
   .object({
@@ -77,6 +78,7 @@ const formSchema = z
   });
 
 export function SellUrgent() {
+  const { t } = useTranslation();
   const [sellUrgent, { isLoading: isSellUrgentLoading }] =
     useSellUrgentMutation();
   // message
@@ -113,14 +115,16 @@ export function SellUrgent() {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result?.message + "!" || "Request submitted successfully!",
+          text:
+            (result?.message && `${result.message}!`) ||
+            t("system", "action_success"),
         });
 
         form.reset();
       } else {
         setMessage({
           type: "error",
-          text: result?.message || "Submission failed!",
+          text: result?.message || t("system", "action_failed"),
         });
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -128,7 +132,7 @@ export function SellUrgent() {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong! Please try again.";
+        t("system", "action_failed");
 
       setMessage({
         type: "error",
@@ -145,11 +149,10 @@ export function SellUrgent() {
     <div className="w-full max-w-xl p-6 mx-auto">
       <div className="mb-8 text-center">
         <h1 className="text-3xl font-semibold text-white mb-2">
-          Need to Sell Urgently?
+          {t("home", "sell_urgent_title")}
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Get a no-obligation Buy Now price from our team fast, fair, and
-          private.
+          {t("home", "sell_urgent_subtitle")}
         </p>
       </div>
 
@@ -176,13 +179,13 @@ export function SellUrgent() {
               name="emirate"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
-                    Emirate
+                  <FormLabel className="text-zinc-400 text-xs font-normal">
+                    {t("home", "sell_urgent_emirate_label")}
                   </FormLabel>
                   <FormControl>
                     <CustomDropdown
                       options={emirates}
-                      placeholder="Select Emirate"
+                      placeholder={t("home", "sell_urgent_emirate_placeholder")}
                       value={field.value}
                       onChange={field.onChange}
                       className="w-full"
@@ -197,8 +200,8 @@ export function SellUrgent() {
             />
 
             <div className="space-y-2">
-              <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
-                Plate Code+ Number
+              <FormLabel className="text-zinc-400 text-xs font-normal">
+                {t("home", "sell_urgent_plate_code_number_label")}
               </FormLabel>
               <div className="flex gap-3">
                 <FormField
@@ -208,7 +211,7 @@ export function SellUrgent() {
                     <FormItem className="w-1/3">
                       <FormControl>
                         <Input
-                          placeholder="Code"
+                          placeholder={t("home", "sell_urgent_plate_code_placeholder")}
                           className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
                           {...field}
                         />
@@ -224,7 +227,7 @@ export function SellUrgent() {
                     <FormItem className="flex-1">
                       <FormControl>
                         <Input
-                          placeholder="Number"
+                          placeholder={t("home", "sell_urgent_plate_number_placeholder")}
                           className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
                           {...field}
                         />
@@ -241,12 +244,12 @@ export function SellUrgent() {
               name="price"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
-                    Asking Price
+                  <FormLabel className="text-zinc-400 text-xs font-normal">
+                    {t("home", "sell_urgent_price_label")}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="AED"
+                      placeholder={t("home", "sell_urgent_price_placeholder")}
                       className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
                       {...field}
                     />
@@ -261,12 +264,12 @@ export function SellUrgent() {
               name="mobile"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-zinc-400 text-xs font-normal ml-1">
-                    Mobile Number(Whatsapp)
+                  <FormLabel className="text-zinc-400 text-xs font-normal">
+                    {t("home", "sell_urgent_mobile_label")}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="+971 5X xxx xxxx"
+                      placeholder={t("home", "sell_urgent_mobile_placeholder")}
                       className="bg-[#1A1A1A] border-zinc-800 text-zinc-300 h-12 rounded-lg placeholder:text-zinc-600 focus-visible:ring-zinc-700 focus-visible:border-zinc-600"
                       {...field}
                     />
@@ -281,7 +284,9 @@ export function SellUrgent() {
               disabled={isSellUrgentLoading}
               className="w-full h-12 hover:cursor-pointer bg-primary hover:bg-primary/80 text-black font-bold text-base rounded-lg mt-4 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSellUrgentLoading ? "Sending..." : "Get Instant Offer"}
+              {isSellUrgentLoading
+                ? t("home", "sell_urgent_submit_loading")
+                : t("home", "sell_urgent_submit_idle")}
             </Button>
           </form>
         </Form>

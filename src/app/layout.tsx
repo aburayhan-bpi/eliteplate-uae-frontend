@@ -43,9 +43,17 @@
 
 import ConditionalFooter from "@/components/shared/ConditionalFooter";
 import ConditionalNavbar from "@/components/shared/ConditionalNavbar";
+import {
+  DEFAULT_LOCALE,
+  isRTL,
+  toHtmlLang,
+  type Locale,
+} from "@/lib/i18n/config";
+import { LanguageProvider } from "@/providers/LanguageProvider";
 import ReduxProvider from "@/redux/ReduxProvider";
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
+import { cookies } from "next/headers";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -59,22 +67,40 @@ export const metadata: Metadata = {
   description: "Personal website of UAEPL8",
 };
 
+async function getInitialLocaleFromCookies(): Promise<Locale> {
+  const store = await cookies();
+  const value = store.get("locale")?.value as Locale | undefined;
+  if (!value) return DEFAULT_LOCALE;
+  return value;
+}
+
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialLocale = await getInitialLocaleFromCookies();
+  const dir = isRTL(initialLocale) ? "rtl" : "ltr";
+
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang={toHtmlLang(initialLocale)}
+      dir={dir}
+      className="dark"
+      suppressHydrationWarning
+    >
       <body
         className={`${dmSans.className} antialiased`}
         suppressHydrationWarning
       >
         <ReduxProvider>
-          <Toaster richColors />
-          <ConditionalNavbar />
-          <main className="min-h-screen pt-20">{children}</main>
-          <ConditionalFooter />
+          <LanguageProvider initialLocale={initialLocale}>
+            <Toaster richColors />
+
+            <ConditionalNavbar />
+            <main className="min-h-screen pt-20">{children}</main>
+            <ConditionalFooter />
+          </LanguageProvider>
         </ReduxProvider>
       </body>
     </html>

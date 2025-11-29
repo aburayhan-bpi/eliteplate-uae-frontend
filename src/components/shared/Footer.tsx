@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-gray text-gray-300 pt-12 pb-6 ">
       <div className="max-w-7xl mx-auto px-6">
@@ -20,22 +23,24 @@ const Footer = () => {
             </div>
 
             <p className="text-sm leading-relaxed max-w-xs">
-              Every Emirate. Every Plate. Always Premium.
+              {t("home", "hero_title")}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-gold font-semibold mb-3">Quick Links</h3>
+            <h3 className="text-gold font-semibold mb-3">
+              {t("footer", "quick_links")}
+            </h3>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="hover:text-white text-sm">
-                  Home
+                  {t("footer", "home")}
                 </Link>
               </li>
               <li>
                 <Link href="/pl8-check" className="hover:text-white text-sm">
-                  PL8 Check
+                  {t("footer", "pl8_check")}
                 </Link>
               </li>
               <li>
@@ -43,7 +48,7 @@ const Footer = () => {
                   href="/number-plates/buy"
                   className="hover:text-white text-sm"
                 >
-                  Buy Plates
+                  {t("footer", "buy_plates")}
                 </Link>
               </li>
               <li>
@@ -51,7 +56,7 @@ const Footer = () => {
                   href="/number-plates/sell"
                   className="hover:text-white text-sm"
                 >
-                  Sell Plates
+                  {t("footer", "sell_plates")}
                 </Link>
               </li>
             </ul>
@@ -59,14 +64,16 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h3 className="text-gold font-semibold mb-3">Company</h3>
+            <h3 className="text-gold font-semibold mb-3">
+              {t("footer", "company")}
+            </h3>
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/privacy-policy"
                   className="hover:text-white text-sm"
                 >
-                  Privacy Policy
+                  {t("footer", "privacy_policy")}
                 </Link>
               </li>
               <li>
@@ -74,12 +81,12 @@ const Footer = () => {
                   href="/terms-of-service"
                   className="hover:text-white text-sm"
                 >
-                  Terms of Service
+                  {t("footer", "terms_of_service")}
                 </Link>
               </li>
               <li>
                 <Link href="/contact-us" className="hover:text-white text-sm">
-                  Contact Us
+                  {t("footer", "contact_us")}
                 </Link>
               </li>
             </ul>
@@ -87,11 +94,15 @@ const Footer = () => {
 
           {/* Support */}
           <div>
-            <h3 className="text-gold font-semibold mb-3">Support</h3>
+            <h3 className="text-gold font-semibold mb-3">
+              {t("footer", "support")}
+            </h3>
             <ul className="space-y-2 text-sm">
               <li className="hover:text-white">+971523 456 789</li>
               <li className="hover:text-white break-all">support@uaepl8.com</li>
-              <li className="hover:text-white cursor-pointer">WhatsApp</li>
+              <li className="hover:text-white cursor-pointer">
+                {t("footer", "whatsapp")}
+              </li>
             </ul>
           </div>
         </div>
@@ -101,7 +112,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="text-center text-gray-400 text-sm">
-          © {new Date().getFullYear()} UAEPL8.com. All rights reserved.
+          © {new Date().getFullYear()} UAEPL8.com. {t("footer", "all_rights_reserved")}
         </div>
       </div>
     </footer>

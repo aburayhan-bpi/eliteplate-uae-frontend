@@ -11,7 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
-
+import { useTranslation } from "@/hooks/useTranslation";
 // emirates
 
 // validation schema
@@ -33,6 +33,7 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 const VipRequestForm = () => {
+  const { t } = useTranslation();
   const [vipRequest, { isLoading: isVipRequestLoading }] =
     useVipRequestMutation();
 
@@ -80,13 +81,15 @@ const VipRequestForm = () => {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result.message + "!" || "VIP request submitted successfully!",
+          text:
+            (result?.message && `${result.message}!`) ||
+            t("system", "action_success"),
         });
         reset();
       } else {
         setMessage({
           type: "error",
-          text: result.message || "Failed to submit VIP request.",
+          text: result.message || t("system", "action_failed"),
         });
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -94,7 +97,7 @@ const VipRequestForm = () => {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong. Please try again.";
+        t("system", "action_failed");
 
       setMessage({
         type: "error",
@@ -109,8 +112,8 @@ const VipRequestForm = () => {
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-16">
       {/* Title */}
       <Heading
-        title="VIP Request Form"
-        subtitle="Complete this form and our VIP team will contact you within 24 hours."
+        title={t("vip", "form_title")}
+        subtitle={t("vip", "form_subtitle")}
         titleClassName="text-foreground text-center"
         subtitleClassName="text-gold text-center"
       />
@@ -122,10 +125,12 @@ const VipRequestForm = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Full Name */}
           <div className="flex flex-col space-y-1">
-            <label className="text-sm text-muted-foreground">Full Name</label>
+            <label className="text-sm text-muted-foreground">
+              {t("vip", "form_full_name_label")}
+            </label>
             <input
               {...register("fullName")}
-              placeholder="Your full name"
+              placeholder={t("vip", "form_full_name_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground 
               ${errors.fullName ? "border-destructive" : "border-border"}`}
             />
@@ -139,11 +144,11 @@ const VipRequestForm = () => {
           {/* Desired Plate Number */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Desired Plate Number
+              {t("vip", "form_desired_label")}
             </label>
             <input
               {...register("desiredPlate")}
-              placeholder="e.g. D 1, AA999, 13 555"
+              placeholder={t("vip", "form_desired_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground 
               ${errors.desiredPlate ? "border-destructive" : "border-border"}`}
             />
@@ -157,11 +162,11 @@ const VipRequestForm = () => {
           {/* Budget */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Your Budget (AED)
+              {t("vip", "form_budget_label")}
             </label>
             <input
               {...register("budget")}
-              placeholder="e.g. 500000"
+              placeholder={t("vip", "form_budget_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground 
               ${errors.budget ? "border-destructive" : "border-border"}`}
             />
@@ -175,7 +180,7 @@ const VipRequestForm = () => {
           {/* Emirate */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Preferred Emirate
+              {t("vip", "form_emirate_label")}
             </label>
             <Controller
               name="emirate"
@@ -183,7 +188,7 @@ const VipRequestForm = () => {
               render={({ field }) => (
                 <CustomDropdown
                   options={emirates}
-                  placeholder="Any Emirate"
+                  placeholder={t("vip", "form_emirate_placeholder")}
                   value={field.value}
                   onChange={(value) => field.onChange(value)}
                   className="w-full"
@@ -206,11 +211,11 @@ const VipRequestForm = () => {
           {/* Mobile Number */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Mobile Number (Whatsapp)
+              {t("vip", "form_mobile_label")}
             </label>
             <input
               {...register("mobile")}
-              placeholder="+971 5X xxx xxxx"
+              placeholder={t("vip", "form_mobile_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground 
               ${errors.mobile ? "border-destructive" : "border-border"}`}
             />
@@ -224,12 +229,12 @@ const VipRequestForm = () => {
           {/* Additional Notes */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Additional Notes
+              {t("vip", "form_notes_label")}
             </label>
             <textarea
               {...register("notes")}
               rows={4}
-              placeholder="Any specific requirements?"
+              placeholder={t("vip", "form_notes_placeholder")}
               className="w-full bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground resize-none"
             />
           </div>
@@ -241,7 +246,9 @@ const VipRequestForm = () => {
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Icons.BsSend className="w-5 h-5" />
-            {isVipRequestLoading ? "Submitting..." : "Submit VIP Request"}
+            {isVipRequestLoading
+              ? t("vip", "form_submit_loading")
+              : t("vip", "form_submit_idle")}
           </button>
         </form>
       </div>

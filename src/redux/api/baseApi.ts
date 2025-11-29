@@ -64,11 +64,11 @@ const baseQueryWithReauth: BaseQueryFn<
         result = await rawBaseQuery(args, api, extraOptions);
       } else {
         api.dispatch(logout());
-        if (typeof window !== "undefined") window.location.href = "/login";
+        if (typeof window !== "undefined") window.location.href = "/auth/login";
       }
     } else {
       api.dispatch(logout());
-      if (typeof window !== "undefined") window.location.href = "/login";
+      if (typeof window !== "undefined") window.location.href = "/auth/login";
     }
   }
 

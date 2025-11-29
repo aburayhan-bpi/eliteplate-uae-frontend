@@ -4,33 +4,34 @@ import CustomCard from "@/components/shared/CustomCard";
 import CustomHeroSection from "@/components/shared/CustomHeroSection";
 import { Icons } from "@/utils/icons";
 import ListYourPlateForm from "./ListYourPlateForm";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const sellCardInfo: {
   id: number;
   icon: keyof typeof Icons;
-  title: string;
-  subtitle: string;
+  titleKey: "card_list_title" | "card_offers_title" | "card_complete_title";
+  subtitleKey:
+    | "card_list_subtitle"
+    | "card_offers_subtitle"
+    | "card_complete_subtitle";
 }[] = [
   {
     id: 1,
     icon: "LuNotebookPen",
-    title: "List Your Plate",
-    subtitle:
-      "Create a free listing and we will connect you to thousands of potential buyers.",
+    titleKey: "card_list_title",
+    subtitleKey: "card_list_subtitle",
   },
   {
     id: 2,
     icon: "LuDollarSign",
-    title: "Get Offers",
-    subtitle:
-      "Receive competitive offers from our network of premium plate buyers,",
+    titleKey: "card_offers_title",
+    subtitleKey: "card_offers_subtitle",
   },
   {
     id: 3,
     icon: "FaRegStar",
-    title: "Complete Sale",
-    subtitle:
-      "Transfer ownership through the traffic department directly with the buyer",
+    titleKey: "card_complete_title",
+    subtitleKey: "card_complete_subtitle",
   },
 ];
 const Sell = ({
@@ -40,6 +41,8 @@ const Sell = ({
   mode?: "create" | "edit";
   id?: string;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div>
       <CustomHeroSection
@@ -47,30 +50,27 @@ const Sell = ({
         minHeight="min-h-[20vh] md:min-h-[calc(100vh-55vh)]"
       >
         <h2 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight">
-          {/* Sell Your Plate Fast */}
-          {mode === "edit" ? "Edit Your Plate" : "Sell Your Plate Fast"}
+          {mode === "edit"
+            ? t("sell", "hero_title_edit")
+            : t("sell", "hero_title_create")}
         </h2>
 
-        {/* <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-md">
-          List your plate directly to thousands of buyers. No commissions. No
-          hassles.
-        </p> */}
         <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-md">
           {mode === "edit"
-            ? "Update your plate details below."
-            : "List your plate directly to thousands of buyers. No commissions."}
+            ? t("sell", "hero_subtitle_edit")
+            : t("sell", "hero_subtitle_create")}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
           <CustomButton
-            btnText="List Now For Free"
+            btnText={t("sell", "hero_cta_list_now")}
             btnLink="/number-plates/buy"
             className="bg-transparent border border-primary text-primary hover:bg-primary hover:text-secondary font-semibold"
             btnIcon="MdOutlineFileUpload"
           />
 
           <CustomButton
-            btnText="Get Instant Offer"
+            btnText={t("sell", "hero_cta_instant_offer")}
             btnLink="/number-plates/buy"
             className="bg-primary text-secondary font-semibold hover:bg-transparent hover:text-primary border border-primary"
             btnIcon="AiOutlineThunderbolt"
@@ -94,8 +94,8 @@ const Sell = ({
             <CustomCard
               key={item.id}
               Icon={item?.icon as keyof typeof Icons}
-              title={item?.title}
-              subtitle={item?.subtitle}
+              title={t("sell", item.titleKey)}
+              subtitle={t("sell", item.subtitleKey)}
               iconParentClassName="bg-primary"
               iconClassName="text-black"
             />

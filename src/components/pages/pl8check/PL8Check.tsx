@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
+import { useTranslation } from "@/hooks/useTranslation";
 
 // ------------------ ZOD SCHEMA ------------------
 const schema = z
@@ -66,6 +67,7 @@ const schema = z
 type FormType = z.infer<typeof schema>;
 
 const PL8Check = () => {
+  const { t } = useTranslation();
   const [message, setMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -102,20 +104,18 @@ const PL8Check = () => {
       const result = await pl8Check(payload as IPL8CheckPayload).unwrap();
 
       if (result?.success) {
-        // toast.success(result.message || "Message sent successfully");
-
         setMessage({
           type: "success",
-          text: result?.message || "Message sent successfully",
+          text:
+            (result?.message && `${result.message}`) ||
+            t("system", "action_success"),
         });
 
         reset();
       } else {
-        // toast.error(result?.message || "Failed to send message");
-
         setMessage({
           type: "error",
-          text: result?.message || "Failed to send message",
+          text: result?.message || t("system", "action_failed"),
         });
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -123,7 +123,7 @@ const PL8Check = () => {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong! Please try again.";
+        t("system", "action_failed");
 
       //   toast.error(errMessage);
 
@@ -141,8 +141,8 @@ const PL8Check = () => {
   return (
     <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 mt-20">
       <Heading
-        title="Not sure what your plate is worth?"
-        subtitle="Let our expert team give you an estimate."
+        title={t("pl8check", "hero_title")}
+        subtitle={t("pl8check", "hero_subtitle")}
         titleClassName="text-foreground text-center"
         subtitleClassName="text-muted-foreground text-center"
       />
@@ -153,7 +153,9 @@ const PL8Check = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Emirate */}
           <div className="flex flex-col space-y-1">
-            <label className="text-sm text-muted-foreground">Emirate</label>
+            <label className="text-sm text-muted-foreground">
+              {t("pl8check", "emirate_label")}
+            </label>
 
             <Controller
               name="emirate"
@@ -161,7 +163,7 @@ const PL8Check = () => {
               render={({ field }) => (
                 <CustomDropdown
                   options={emirates}
-                  placeholder="Select Emirate"
+                  placeholder={t("pl8check", "emirate_placeholder")}
                   value={field.value}
                   onChange={(value) => field.onChange(value)}
                   className="w-full"
@@ -187,12 +189,12 @@ const PL8Check = () => {
             {/* Plate Code */}
             <div className="flex flex-col space-y-1">
               <label className="text-sm text-muted-foreground">
-                Plate Code
+                {t("pl8check", "plate_code_label")}
               </label>
 
               <input
                 {...register("plateCode")}
-                placeholder="e.g. D, 12"
+                placeholder={t("pl8check", "plate_code_placeholder")}
                 className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3
                   ${errors.plateCode ? "border-destructive" : "border-border"}`}
               />
@@ -207,12 +209,12 @@ const PL8Check = () => {
             {/* Plate Number */}
             <div className="flex flex-col space-y-1">
               <label className="text-sm text-muted-foreground">
-                Plate Number
+                {t("pl8check", "plate_number_label")}
               </label>
 
               <input
                 {...register("plateNumber")}
-                placeholder="e.g. 1234"
+                placeholder={t("pl8check", "plate_number_placeholder")}
                 className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
                   ${
                     errors.plateNumber ? "border-destructive" : "border-border"
@@ -230,12 +232,12 @@ const PL8Check = () => {
           {/* Mobile */}
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-muted-foreground">
-              Mobile Number (Whatsapp)
+              {t("pl8check", "mobile_label")}
             </label>
 
             <input
               {...register("mobile")}
-              placeholder="+971 5X xxx xxxx"
+              placeholder={t("pl8check", "mobile_placeholder")}
               className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
                 ${errors.mobile ? "border-destructive" : "border-border"}`}
             />
@@ -253,7 +255,9 @@ const PL8Check = () => {
             disabled={isPl8Loading}
             className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isPl8Loading ? "Processing..." : "Get Plate Value"}
+            {isPl8Loading
+              ? t("pl8check", "submit_loading")
+              : t("pl8check", "submit_idle")}
           </button>
         </form>
       </div>

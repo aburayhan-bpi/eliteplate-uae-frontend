@@ -5,6 +5,7 @@ import { IPlate } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import Image from "next/image";
 import { useState } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function PlateCard({
   plate,
@@ -15,6 +16,7 @@ export default function PlateCard({
   handleCall: (number: string) => void;
   handleChat: (number: string) => void;
 }) {
+  const { t } = useTranslation();
   const [imgError, setImgError] = useState(false);
 
   const imgSrc = `/plates/${plate.location}-${plate.plateCode}-${plate.plateNumber}.png`;
@@ -50,7 +52,7 @@ export default function PlateCard({
           <div className="flex items-center justify-between">
             {plate.isVIP && (
               <span className="bg-gold text-secondary px-3 py-1 rounded-md text-sm font-medium">
-                VIP
+                {t("buy", "card_vip_badge")}
               </span>
             )}
           </div>
@@ -74,7 +76,7 @@ export default function PlateCard({
             className="flex-1 bg-[#00C853] text-white rounded-md h-12 flex items-center justify-center gap-2 shadow-sm hover:bg-[#00b749] w-full hover:cursor-pointer"
           >
             <Icons.MdOutlineMessage className="w-5 h-5" />
-            <span className="text-sm font-medium">Chat</span>
+            <span className="text-sm font-medium">{t("buy", "card_chat")}</span>
           </Button>
 
           {/* Call Button */}
@@ -83,7 +85,7 @@ export default function PlateCard({
             className="flex-1 bg-black text-white rounded-md h-12 flex items-center justify-center gap-2 border border-[#333] hover:bg-[#111] w-full hover:cursor-pointer"
           >
             <Icons.IoCallOutline className="w-5 h-5" />
-            <span className="text-sm font-medium">Call</span>
+            <span className="text-sm font-medium">{t("buy", "card_call")}</span>
           </Button>
         </div>
       </div>

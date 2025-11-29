@@ -2,6 +2,7 @@
 import InlineLoader from "@/components/shared/InlineLoader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "@/hooks/useTranslation";
 import {
   useDeletePlateByIdMutation,
   useGetAllPlatesQuery,
@@ -22,6 +23,7 @@ import ListCard from "./ListCard";
 import ListCardSkeleton from "./ListCardSkeleton";
 
 const Search = () => {
+  const { t } = useTranslation();
   const token = useAppSelector((state) => state.auth.accessToken);
 
   const user = decodeJWT(token as string);
@@ -59,7 +61,7 @@ const Search = () => {
     // console.log("delete", plateId);
 
     if (!token || !userId || role !== UserRole.ADMIN) {
-      toast.error("Please login to access this feature!");
+      toast.error(t("system", "login_required"));
       return;
     }
 
@@ -69,7 +71,10 @@ const Search = () => {
       } as IPlateDeletePayload).unwrap();
 
       if (result?.success) {
-        toast.success(result?.message + "!" || "Plate deleted successfully!");
+        toast.success(
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
+        );
       }
 
       //   console.log(result);
@@ -77,10 +82,8 @@ const Search = () => {
     } catch (error: any) {
       //   console.log(error);
       const errMessage =
-        error?.data?.message ||
-        error?.error ||
-        "Something went wrong. Please try again.";
-      toast.error(errMessage || "Failed to delete plate!");
+        error?.data?.message || error?.error || t("system", "action_failed");
+      toast.error(errMessage || t("system", "action_failed"));
     }
   };
 
@@ -93,7 +96,7 @@ const Search = () => {
         <div className="relative flex-1">
           <Input
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Plate by number"
+            placeholder={t("dashboard", "admin_search_placeholder")}
             className="
               h-12 w-full rounded-full bg-secondary border border-border
               text-secondary-foreground pl-5 pr-14
@@ -128,7 +131,7 @@ const Search = () => {
           ) : (
             <Icons.Search className="w-5 h-5" />
           )}
-          Search
+          <span className="ml-2">{t("dashboard", "admin_search_button")}</span>
         </Button>
       </div>
 

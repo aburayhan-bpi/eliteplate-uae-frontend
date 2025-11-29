@@ -8,6 +8,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useTranslation } from "@/hooks/useTranslation";
 import { IPlate, UserRole } from "@/types/global";
 import { Icons } from "@/utils/icons";
 import { timeAgo } from "@/utils/timeAgo";
@@ -32,6 +33,7 @@ const ListCard = ({
   role: UserRole.ADMIN;
   token: string;
 }) => {
+  const { t } = useTranslation();
   const {
     id,
     plateCode,
@@ -53,8 +55,10 @@ const ListCard = ({
               <span>{plateCode || ""}</span> {plateNumber || ""}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Listed: {timeAgo(createdAt || "")}
+              {t("dashboard", "admin_listed_label")}{" "}
+              <span dir="ltr">{timeAgo(createdAt || "")}</span>
             </p>
+
             {/* <p className="text-xs sm:text-sm text-muted-foreground">
               Last updated: {timeAgo(updatedAt || "")}
             </p> */}
@@ -67,7 +71,9 @@ const ListCard = ({
                 : "bg-primary/20 text-primary"
             } rounded-full text-[10px] sm:text-xs px-3 py-1 sm:px-4 sm:py-1 w-fit`}
           >
-            {isExpire ? "Expired" : "Active"}
+            {isExpire
+              ? t("dashboard", "admin_status_expired")
+              : t("dashboard", "admin_status_active")}
           </p>
         </div>
 
@@ -102,7 +108,7 @@ const ListCard = ({
 
                 <>
                   <Icons.FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                  Delete
+                  {t("dashboard", "admin_action_delete")}
                 </>
               </AlertDialogTrigger>
 
@@ -115,7 +121,7 @@ const ListCard = ({
 
                   {/* Title */}
                   <AlertDialogTitle className="text-xl sm:text-2xl font-semibold text-foreground leading-snug">
-                    Are You Sure You Want to Delete This Advert?
+                    {t("dashboard", "admin_confirm_delete_title")}
                   </AlertDialogTitle>
                 </div>
 
@@ -123,7 +129,7 @@ const ListCard = ({
                 <AlertDialogFooter className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
                   {/* Cancel */}
                   <AlertDialogCancel className="w-full sm:w-auto rounded-sm px-5 py-3 hover:cursor-pointer bg-muted/40 text-muted-foreground border border-muted-foreground/10! hover:bg-muted transition">
-                    No, Keep It
+                    {t("dashboard", "admin_confirm_delete_keep")}
                   </AlertDialogCancel>
 
                   {/* Confirm */}
@@ -137,7 +143,7 @@ const ListCard = ({
                     {isPlateDeleting ? (
                       <InlineLoader className="animate-spin h-4 w-4 border-2 border-secondary border-t-primary rounded-full" />
                     ) : (
-                      "Yes, Delete"
+                      t("dashboard", "admin_confirm_delete_ok")
                     )}
                   </AlertDialogAction>
                 </AlertDialogFooter>

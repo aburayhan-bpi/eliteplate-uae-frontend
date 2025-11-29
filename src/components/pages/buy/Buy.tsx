@@ -13,12 +13,14 @@ import { Icons } from "@/utils/icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
+import { useTranslation } from "@/hooks/useTranslation";
 import PlateCard from "./PlateCard";
 import PlateCardSkeleton from "./PlateCardSkeleton";
 
 const Buy = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
 
   const [selectedEmirate, setSelectedEmirate] = useState("");
   const [digit, setDigit] = useState("");
@@ -93,10 +95,12 @@ const Buy = () => {
       <div className="grid gap-6 grid-cols-1 md:grid-cols-4 lg:grid-cols-5">
         {/* Emirate */}
         <div>
-          <Label className="text-muted-foreground mb-2">Emirate</Label>
+          <Label className="text-muted-foreground mb-2">
+            {t("buy", "emirate_label")}
+          </Label>
           <CustomDropdown
             options={emirates}
-            placeholder="Select Emirate"
+            placeholder={t("buy", "emirate_placeholder")}
             value={selectedEmirate}
             onChange={(value) => setSelectedEmirate(value)}
             className="w-full"
@@ -108,10 +112,12 @@ const Buy = () => {
 
         {/* Plate digit */}
         <div>
-          <Label className="text-muted-foreground mb-2">Digits</Label>
+          <Label className="text-muted-foreground mb-2">
+            {t("buy", "digits_label")}
+          </Label>
           <CustomDropdown
             options={plateDigitOptions}
-            placeholder="Select Digit"
+            placeholder={t("buy", "digits_placeholder")}
             value={digit}
             onChange={(value) => setDigit(value)}
             className="w-full"
@@ -123,10 +129,12 @@ const Buy = () => {
 
         {/* Plate Number */}
         <div>
-          <Label className="text-muted-foreground mb-2">Plate Number</Label>
+          <Label className="text-muted-foreground mb-2">
+            {t("buy", "plate_number_label")}
+          </Label>
           <Input
             type="text"
-            placeholder="Enter Plate Number"
+            placeholder={t("buy", "plate_number_placeholder")}
             value={plateNumber}
             onChange={(e) => setPlateNumber(e.target.value)}
             className="h-12 px-3 bg-secondary! border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-primary !focus-visible:border-primary "
@@ -135,10 +143,12 @@ const Buy = () => {
 
         {/* Price Range */}
         <div>
-          <Label className="text-muted-foreground mb-2">Price Range</Label>
+          <Label className="text-muted-foreground mb-2">
+            {t("buy", "price_range_label")}
+          </Label>
           <Input
             type="text"
-            placeholder="e.g. 1000"
+            placeholder={t("buy", "price_range_placeholder")}
             value={priceRange}
             onChange={(e) => setPriceRange(e.target.value)}
             className="h-12 px-3 bg-secondary! border border-border text-secondary-foreground rounded-lg transition focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 !focus:border-gold !focus-visible:border-gold"
@@ -147,10 +157,12 @@ const Buy = () => {
 
         {/* Sort */}
         <div>
-          <Label className="text-muted-foreground mb-2">Sort by</Label>
+          <Label className="text-muted-foreground mb-2">
+            {t("buy", "sort_by_label")}
+          </Label>
           <CustomDropdown
             options={sortByOptions}
-            placeholder="Sort By"
+            placeholder={t("buy", "sort_by_placeholder")}
             value={sort}
             onChange={(value) => setSort(value as SortBy)}
             className="w-full"
@@ -174,7 +186,7 @@ const Buy = () => {
           ) : (
             <Icons.Search className="w-5 h-5" />
           )}
-          Apply Filter
+          {t("buy", "apply_filter")}
         </Button>
       </div>
 
@@ -191,7 +203,8 @@ const Buy = () => {
       </div> */}
       <div className="">
         <h2 className="text-lg sm:text-xl md:text-3xl font-semibold text-white mb-1 tracking-wide">
-          Featured <span className="text-gold">Plates</span>
+          {t("buy", "featured_plates_title")} {" "}
+          <span className="text-gold">{t("buy", "featured_plates_highlight")}</span>
         </h2>
         <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 mt-10">
           {isPlatesLoading &&
@@ -225,14 +238,11 @@ const Buy = () => {
               </div>
 
               <h2 className="text-lg sm:text-xl font-semibold text-white mb-1 tracking-wide">
-                No Plates Found
+                {t("buy", "no_plates_title")}
               </h2>
 
-              <p className="text-muted-foreground text-sm sm:text-base max-w-lg text-center leading-relaxed">
-                No plates match your selected filters.
-                <br />
-                Try adjusting the options above or try again later if the issue
-                persists.
+              <p className="text-muted-foreground text-sm sm:text-base max-w-lg text-center leading-relaxed whitespace-pre-line">
+                {t("buy", "no_plates_body")}
               </p>
             </div>
           )}

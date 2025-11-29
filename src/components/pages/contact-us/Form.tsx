@@ -1,5 +1,6 @@
 import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
+import { useTranslation } from "@/hooks/useTranslation";
 import { useContactUsMutation } from "@/redux/api/contact-us/contactUsApi";
 import { IContactUsPayload } from "@/types/global";
 import { Icons } from "@/utils/icons";
@@ -10,11 +11,11 @@ import { z } from "zod";
 
 // Subjects list
 const subjects = [
-  { value: "Buying a Plate", label: "Buying a Plate" },
-  { value: "Selling a Plate", label: "Selling a Plate" },
-  { value: "VIP Service", label: "VIP Service" },
-  { value: "Account Help", label: "Account Help" },
-  { value: "Other Inquiry", label: "Other Inquiry" },
+  { value: "Buying a Plate", labelKey: "form_subject_buy" as const },
+  { value: "Selling a Plate", labelKey: "form_subject_sell" as const },
+  { value: "VIP Service", labelKey: "form_subject_vip" as const },
+  { value: "Account Help", labelKey: "form_subject_account" as const },
+  { value: "Other Inquiry", labelKey: "form_subject_other" as const },
 ];
 
 // Validation schema
@@ -33,6 +34,7 @@ const schema = z.object({
 
 type FormType = z.infer<typeof schema>;
 const Form = () => {
+  const { t } = useTranslation();
   const [message, setMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -43,6 +45,7 @@ const Form = () => {
     register,
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormType>({
     resolver: zodResolver(schema),
@@ -69,20 +72,21 @@ const Form = () => {
       if (result?.success) {
         setMessage({
           type: "success",
-          text: result?.message + "!" || "Message sent successfully",
+          text:
+            (result?.message && `${result.message}!`) ||
+            t("system", "action_success"),
         });
+        reset();
       } else {
         setMessage({
           type: "error",
-          text: result?.message || "Failed to send message",
+          text: result?.message || t("system", "action_failed"),
         });
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       const errMessage =
-        error?.data?.message ||
-        error?.error ||
-        "Something went wrong! Please try again.";
+        error?.data?.message || error?.error || t("system", "action_failed");
 
       setMessage({
         type: "error",
@@ -100,9 +104,9 @@ const Form = () => {
       <div className="customContainer mx-auto px-4 sm:px-6 lg:px-8 2xl:px-0 py-14">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-semibold text-foreground mb-1">
-            Send Us a Message
+            {t("contact", "form_title")}
           </h2>
-          <p className="text-gold mb-8">We&apos;ll respond within 24 hours</p>
+          <p className="text-gold mb-8">{t("contact", "form_subtitle")}</p>
 
           <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xl">
             <AnimateMessage type={message?.type} message={message?.text} />
@@ -111,11 +115,11 @@ const Form = () => {
               {/* Full Name */}
               <div className="flex flex-col space-y-1">
                 <label className="text-sm text-muted-foreground">
-                  Full Name
+                  {t("contact", "form_full_name_label")}
                 </label>
                 <input
                   {...register("fullName")}
-                  placeholder="Your full name"
+                  placeholder={t("contact", "form_full_name_placeholder")}
                   className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
                     ${
                       errors.fullName ? "border-destructive" : "border-border"
@@ -131,12 +135,12 @@ const Form = () => {
               {/* Mobile Number */}
               <div className="flex flex-col space-y-1">
                 <label className="text-sm text-muted-foreground">
-                  Mobile Number (Whatsapp)
+                  {t("contact", "form_mobile_label")}
                 </label>
 
                 <input
                   {...register("mobile")}
-                  placeholder="+971 5X xxx xxxx"
+                  placeholder={t("contact", "form_mobile_placeholder")}
                   className={`w-full bg-input text-foreground placeholder:text-muted-foreground border rounded-lg px-4 py-3 
                     ${errors.mobile ? "border-destructive" : "border-border"}`}
                 />
@@ -150,15 +154,20 @@ const Form = () => {
 
               {/* Subject Dropdown */}
               <div className="flex flex-col space-y-1">
-                <label className="text-sm text-muted-foreground">Subject</label>
+                <label className="text-sm text-muted-foreground">
+                  {t("contact", "form_subject_label")}
+                </label>
 
                 <Controller
                   name="subject"
                   control={control}
                   render={({ field }) => (
                     <CustomDropdown
-                      options={subjects}
-                      placeholder="Select a subject"
+                      options={subjects.map((s) => ({
+                        value: s.value,
+                        label: t("contact", s.labelKey),
+                      }))}
+                      placeholder={t("contact", "form_subject_placeholder")}
                       value={field.value}
                       onChange={(val) => field.onChange(val)}
                       className="w-full"
@@ -182,12 +191,12 @@ const Form = () => {
               {/* Message */}
               <div className="flex flex-col space-y-1">
                 <label className="text-sm text-muted-foreground">
-                  Message (Optional)
+                  {t("contact", "form_message_label")}
                 </label>
                 <textarea
                   {...register("message")}
                   rows={5}
-                  placeholder="Write your message here..."
+                  placeholder={t("contact", "form_message_placeholder")}
                   className="w-full bg-input text-foreground placeholder:text-muted-foreground border border-border rounded-lg px-4 py-3 resize-none"
                 />
               </div>
@@ -199,7 +208,9 @@ const Form = () => {
                 className="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Icons.BsSend className="w-5 h-5" />
-                {isContactUsLoading ? "Sending..." : "Send Message"}
+                {isContactUsLoading
+                  ? t("contact", "form_submit_loading")
+                  : t("contact", "form_submit_idle")}
               </button>
             </form>
           </div>
