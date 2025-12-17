@@ -19,6 +19,7 @@ const AnimateMessage = ({ message = "", type = "success" }: Props) => {
             className={`text-xs font-normal ${
               type === "success" ? "text-green" : "text-red"
             }`}
+            dir="ltr"
           >
             {message}
           </motion.p>

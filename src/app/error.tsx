@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, RefreshCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function GlobalError({
   error,
@@ -12,6 +13,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useTranslation();
   useEffect(() => {
     console.error("App Error:", error);
   }, [error]);
@@ -28,11 +30,10 @@ export default function GlobalError({
 
         {/* Headings */}
         <h1 className="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white mb-3">
-          Something went wrong
+          {t("system", "error_title")}
         </h1>
         <p className="text-slate-600 dark:text-slate-400 mb-8">
-          We’re sorry, but an unexpected error occurred. Please try again or
-          return to the dashboard.
+          {t("system", "error_body")}
         </p>
 
         {/* Buttons */}
@@ -41,10 +42,10 @@ export default function GlobalError({
             onClick={() => reset()}
             className="bg-blue-700 hover:bg-blue-800 text-white rounded-lg"
           >
-            <RefreshCcw className="mr-2 h-4 w-4" /> Try again
+            <RefreshCcw className="mr-2 h-4 w-4" /> {t("system", "error_try_again")}
           </Button>
           <Button asChild variant="outline" className="rounded-lg">
-            <Link href="/">Go to Dashboard</Link>
+            <Link href="/">{t("system", "error_go_dashboard")}</Link>
           </Button>
         </div>
       </div>

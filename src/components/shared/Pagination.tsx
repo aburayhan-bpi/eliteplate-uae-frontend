@@ -3,6 +3,7 @@
 "use client";
 
 import React from "react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface PaginationProps {
   currentPage: number;
@@ -19,6 +20,7 @@ const Pagination: React.FC<PaginationProps> = ({
   onPageChange,
   onItemsPerPageChange,
 }) => {
+  const { t } = useTranslation();
   const totalPages = Math.ceil(totalItems / itemsPerPage);
 
   if (totalPages === 0) return null;
@@ -52,7 +54,7 @@ const Pagination: React.FC<PaginationProps> = ({
     <div className="mt-10 flex flex-col sm:flex-row justify-between items-center gap-6 w-full">
       {/* Showing + Dropdown */}
       <div className="flex items-center gap-2 text-white">
-        Showing
+        {t("system", "pagination_showing")}
         <select
           value={itemsPerPage}
           onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
@@ -64,7 +66,8 @@ const Pagination: React.FC<PaginationProps> = ({
             </option>
           ))}
         </select>
-        out of {totalItems.toLocaleString()}
+        {" "}
+        {t("system", "pagination_out_of")} {totalItems.toLocaleString()}
       </div>
 
       {/* Page Navigation */}
@@ -75,7 +78,7 @@ const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage === 1}
           className="px-4 py-2 rounded-lg bg-secondary text-white disabled:opacity-40"
         >
-          Previous
+          {t("system", "pagination_previous")}
         </button>
 
         {/* Page numbers */}
@@ -105,7 +108,7 @@ const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage === totalPages}
           className="px-4 py-2 rounded-lg bg-secondary text-white disabled:opacity-40"
         >
-          Next
+          {t("system", "pagination_next")}
         </button>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Icons } from "../../utils/icons";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface PaginationProps {
   currentPage: number;
@@ -16,6 +17,7 @@ export function Pagination({
   totalItems,
   itemsPerPage,
 }: PaginationProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -63,9 +65,13 @@ export function Pagination({
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
       <div className="text-sm text-gray-600 dark:text-gray-400">
-        Showing <span className="font-medium">{startItem}</span> to{" "}
-        <span className="font-medium">{endItem}</span> of{" "}
-        <span className="font-medium">{totalItems}</span> results
+        {t("system", "pagination_showing")} {" "}
+        <span className="font-medium">{startItem}</span>{" "}
+        {t("system", "pagination_to")} {" "}
+        <span className="font-medium">{endItem}</span>{" "}
+        {t("system", "pagination_of")} {" "}
+        <span className="font-medium">{totalItems}</span>{" "}
+        {t("system", "pagination_results")}
       </div>
 
       <div className="flex items-center gap-2">
@@ -73,7 +79,7 @@ export function Pagination({
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
           className="p-2 rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          aria-label="Previous page"
+          aria-label={t("system", "pagination_previous")}
         >
           <Icons.ChevronLeft className="w-4 h-4" />
         </button>
@@ -103,7 +109,7 @@ export function Pagination({
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           className="p-2 rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          aria-label="Next page"
+          aria-label={t("system", "pagination_next")}
         >
           <Icons.ChevronRight className="w-4 h-4" />
         </button>

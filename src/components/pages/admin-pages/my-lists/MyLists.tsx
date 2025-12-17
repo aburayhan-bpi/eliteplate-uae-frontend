@@ -13,13 +13,14 @@ import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
 import ExpiredListingsEmptyState from "./ExpiredListingsEmptyState";
 
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/hooks/useTranslation";
 import { useAppSelector } from "@/redux/hook";
 import { decodeJWT } from "@/utils/decodeJWT";
 import Link from "next/link";
 import ListCard from "./ListCard";
 import ListCardSkeleton from "./ListCardSkeleton";
-
 const MyLists = () => {
+  const { t } = useTranslation();
   //   const userId = "6915a8e6898d3c544d0fef13";
   const token = useAppSelector((state) => state.auth.accessToken);
 
@@ -55,7 +56,10 @@ const MyLists = () => {
 
       //   response handling toast message
       if (result?.success) {
-        toast.success(result?.message + "!" || "Plate deleted successfully!");
+        toast.success(
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
+        );
       }
 
       //   console.log(result);
@@ -63,10 +67,8 @@ const MyLists = () => {
     } catch (error: any) {
       //   console.log(error);
       const errMessage =
-        error?.data?.message ||
-        error?.error ||
-        "Something went wrong. Please try again.";
-      toast.error(errMessage || "Failed to delete plate!");
+        error?.data?.message || error?.error || t("system", "action_failed");
+      toast.error(errMessage);
     }
   };
 
@@ -86,19 +88,20 @@ const MyLists = () => {
       //   console.log(result);
 
       //   response handling toast message
+      //   if (result?.success) {
+      //     toast.success(
+      //       (result?.message && `${result.message}!`) ||
+      //         t("system", "action_success")
+      //     );
+      //   }
       if (result?.success) {
-        toast.success(
-          result?.message + "!" || "Plate reactivated successfully!"
-        );
+        toast.success(result?.message + "!" || "Restored Success!");
       }
       //   eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       //   console.log(error);
-      const errMessage =
-        error?.data?.message ||
-        error?.error ||
-        "Something went wrong. Please try again.";
-      toast.error(errMessage || "Failed to reactivate plate!");
+      const errMessage = error?.data?.message || error?.error;
+      toast.error(errMessage);
     }
   };
   return (
@@ -108,7 +111,8 @@ const MyLists = () => {
           {/* Left */}
           <h2 className="flex items-center gap-2 text-2xl font-semibold leading-none">
             <Icons.HiOutlineLightningBolt className="w-6 h-6 text-primary" />
-            Active Listings ({activePlates?.data?.length ?? 0})
+            {t("dashboard", "admin_active_listings")} (
+            {activePlates?.data?.length ?? 0})
           </h2>
 
           {/* Right */}
@@ -119,7 +123,7 @@ const MyLists = () => {
           {userId && token && role === UserRole.ADMIN ? (
             <Link href="/admin/my-lists/add-new-plate" className="shrink-0">
               <Button className="px-5 hover:cursor-pointer">
-                Add New Plate
+                {t("dashboard", "admin_add_new_plate")}
               </Button>
             </Link>
           ) : (
@@ -127,7 +131,7 @@ const MyLists = () => {
               disabled
               className="px-5 bg-gray-300 text-gray-600 cursor-not-allowed shrink-0"
             >
-              Add New Plate
+              {t("dashboard", "admin_add_new_plate")}
             </Button>
           )}
         </div>
@@ -166,7 +170,8 @@ const MyLists = () => {
         <div className="mt-10">
           <div className="text-2xl font-medium mb-4 flex items-center gap-2 text-muted-foreground">
             <Icons.Clock className="w-6 h-6 " />
-            Expired Listings ({expirePlates?.data?.length ?? 0})
+            {t("dashboard", "admin_expired_listings")} (
+            {expirePlates?.data?.length ?? 0})
           </div>
 
           <div className="grid gap-4 grid-cols-1">

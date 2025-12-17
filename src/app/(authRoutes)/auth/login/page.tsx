@@ -9,6 +9,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslation } from "@/hooks/useTranslation";
 import { useSendOtpMutation } from "@/redux/api/auth/authApi";
 import { setPhone } from "@/redux/features/verifyAuth/verifyAuth";
 import { useRouter } from "next/navigation";
@@ -30,6 +31,7 @@ type LoginFormType = z.infer<typeof loginSchema>;
 const Login = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const { t } = useTranslation();
 
   const [sendOtp, { isLoading: isOtpSending }] = useSendOtpMutation();
 
@@ -49,10 +51,13 @@ const Login = () => {
 
     try {
       const result = await sendOtp({ phone: data?.mobile }).unwrap();
-    //   console.log(result);
+      //   console.log(result);
 
       if (result?.success) {
-        toast.success(result?.message + "!" || "OTP sent successfully!");
+        toast.success(
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
+        );
         dispatch(setPhone({ phone: data.mobile, countdown: 300 }));
 
         router.replace("/auth/verify-phone");
@@ -60,10 +65,8 @@ const Login = () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       const errMessage =
-        error?.data?.message ||
-        error?.error ||
-        "Failed to send OTP. Please try again.";
-      toast.error(errMessage || "Failed to send OTP!");
+        error?.data?.message || error?.error || t("system", "action_failed");
+      toast.error(errMessage);
     }
   };
 
@@ -84,28 +87,29 @@ const Login = () => {
         {/* Heading */}
         <div className="text-center mb-8">
           <h2 className="text-3xl font-semibold text-foreground">
-            Welcome to UAEPL8
+            {t("auth", "login_title")}
           </h2>
           <p className="text-muted-foreground mt-1">
-            Log in to manage your plates and listings
+            {t("auth", "login_subtitle")}
           </p>
         </div>
 
         {/* FORM */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {/* Mobile Number */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" >
             <Label htmlFor="mobile" className="text-sm">
-              Mobile Number
+              {t("auth", "login_mobile_label")}
             </Label>
 
             <Input
               id="mobile"
-              placeholder="+971 5X xxx xxxx"
+              placeholder={t("auth", "login_mobile_placeholder")}
               {...register("mobile")}
               className={`bg-input text-foreground placeholder:text-muted-foreground ${
                 errors.mobile ? "border-destructive" : "border-border"
               }`}
+              dir="ltr"
             />
 
             {errors.mobile && (
@@ -121,7 +125,9 @@ const Login = () => {
             disabled={isOtpSending || isSubmitting}
             className="w-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting || isOtpSending ? "Sending..." : "Send OTP"}
+            {isSubmitting || isOtpSending
+              ? t("auth", "login_submit_sending")
+              : t("auth", "login_submit_idle")}
           </Button>
         </form>
 

@@ -1,7 +1,11 @@
+"use client";
+
 import HeaderTitle from "@/components/shared/HeaderTitle";
 import TestimonialCart from "./TestimonialCart";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const Testimonial = () => {
+  const { t } = useTranslation();
   const mockData = [
     {
       id: 1,
@@ -34,7 +38,7 @@ const Testimonial = () => {
   return (
     <div>
       <HeaderTitle
-        title="What our Clients say"
+        title={t("home", "testimonials_title")}
         titleColor="white"
         titleSize="md"
         titleClassName="font-semibold -mb-2"

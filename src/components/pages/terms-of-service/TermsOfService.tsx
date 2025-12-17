@@ -1,7 +1,11 @@
+"use client";
+
 import CustomHeroSection from "@/components/shared/CustomHeroSection";
 import TermsOfServiceContent from "./TermsOfServiceContent";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const TermsOfService = () => {
+  const { t } = useTranslation();
   return (
     <div>
       <CustomHeroSection
@@ -9,7 +13,7 @@ const TermsOfService = () => {
         minHeight="min-h-[20vh] md:min-h-[calc(100vh-55vh)]"
       >
         <h2 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight">
-          Terms of Service
+          {t("legal", "tos_title")}
         </h2>
       </CustomHeroSection>
 

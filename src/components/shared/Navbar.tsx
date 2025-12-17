@@ -1,26 +1,29 @@
 "use client";
 
+import { useTranslation } from "@/hooks/useTranslation";
+import type { MessageKey } from "@/lib/i18n/messages";
 import { logout } from "@/redux/features/user/authSlice";
 import { useAppDispatch, useAppSelector } from "@/redux/hook";
 import { UserRole } from "@/types/global";
 import { decodeJWT } from "@/utils/decodeJWT";
 import { Icons } from "@/utils/icons";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export interface NavItem {
-  label: string;
+  label: MessageKey<"navbar">;
   href: string;
 }
 
-const LANGUAGE_OPTIONS = [
-  { code: "ar", label: "AR", flag: "/flags/UAE.png", countryName: "UAE" },
-  { code: "en", label: "ENG", flag: "/flags/ENG.png", countryName: "US" },
-] as const;
+// const LANGUAGE_OPTIONS = [
+//   { code: "ar", label: "AR", flag: "/flags/UAE.png", countryName: "UAE" },
+//   { code: "en", label: "ENG", flag: "/flags/ENG.png", countryName: "US" },
+// ] as const;
 
 // const DEFAULT_MENU_ITEMS: NavItem[] = [
 //   { label: "Home", href: "/" },
@@ -30,21 +33,22 @@ const LANGUAGE_OPTIONS = [
 //   { label: "VIP", href: "/vip" },
 // ];
 const USER_MENU_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "PL8 Check", href: "/pl8-check" },
-  { label: "Buy", href: "/number-plates/buy" },
-  { label: "Sell", href: "/number-plates/sell" },
-  { label: "VIP", href: "/vip" },
+  { label: "home", href: "/" },
+  { label: "pl8_check", href: "/pl8-check" },
+  { label: "buy", href: "/number-plates/buy" },
+  { label: "sell", href: "/number-plates/sell" },
+  { label: "vip", href: "/vip" },
 ];
 
 const ADMIN_MENU_ITEMS: NavItem[] = [
-  { label: "Search", href: "/admin/search" },
-  { label: "My Lists", href: "/admin/my-lists" },
+  { label: "search", href: "/admin/search" },
+  { label: "my_lists", href: "/admin/my-lists" },
 ];
 
 export default function Navbar() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
 
   const token = useAppSelector((state) => state.auth.accessToken);
   //   console.log();
@@ -63,12 +67,12 @@ export default function Navbar() {
   //   const user = null;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<"en" | "ar">("en");
+  //   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  //   const [currentLanguage, setCurrentLanguage] = useState<"en" | "ar">("en");
 
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
-  const languageRef = useRef<HTMLDivElement>(null);
+  //   const languageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -78,9 +82,9 @@ export default function Navbar() {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      if (languageRef.current && !languageRef.current.contains(target)) {
-        setIsLanguageDropdownOpen(false);
-      }
+      //   if (languageRef.current && !languageRef.current.contains(target)) {
+      //     setIsLanguageDropdownOpen(false);
+      //   }
 
       if (menuRef.current && !menuRef.current.contains(target)) {
         const isHamburgerButton = (target as Element).closest(
@@ -96,14 +100,14 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const currentLanguageOption = LANGUAGE_OPTIONS.find(
-    (opt) => opt.code === currentLanguage
-  );
+  //   const currentLanguageOption = LANGUAGE_OPTIONS.find(
+  //     (opt) => opt.code === currentLanguage
+  //   );
 
-  const handleLanguageSelect = (lang: "en" | "ar") => {
-    setCurrentLanguage(lang);
-    setIsLanguageDropdownOpen(false);
-  };
+  //   const handleLanguageSelect = (lang: "en" | "ar") => {
+  //     setCurrentLanguage(lang);
+  //     setIsLanguageDropdownOpen(false);
+  //   };
 
   //   const handleLoginClick = () => {
   //     setIsMenuOpen(false);
@@ -120,8 +124,8 @@ export default function Navbar() {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const toggleLanguageDropdown = () =>
-    setIsLanguageDropdownOpen(!isLanguageDropdownOpen);
+  //   const toggleLanguageDropdown = () =>
+  //     setIsLanguageDropdownOpen(!isLanguageDropdownOpen);
 
   const isPageActive = (href: string) => {
     if (href === "/" && pathname === "/") return true;
@@ -150,7 +154,7 @@ export default function Navbar() {
                       : "text-white hover:text-gray-200"
                   }`}
                 >
-                  {item.label}
+                  {t("navbar", item.label)}
                 </span>
               </Link>
             ))}
@@ -159,74 +163,7 @@ export default function Navbar() {
           {/* Right Section */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Language Selector */}
-            <div ref={languageRef} className="relative">
-              <button
-                onClick={toggleLanguageDropdown}
-                className="flex items-center gap-2 px-3 py-2  text-white text-sm font-medium transition-all duration-300  active:scale-95"
-                aria-expanded={isLanguageDropdownOpen}
-              >
-                <Image
-                  src={currentLanguageOption?.flag || ""}
-                  alt={currentLanguageOption?.label || ""}
-                  width={30}
-                  height={30}
-                  className=""
-                />
-
-                <span className="hidden sm:inline">
-                  {currentLanguageOption?.label}
-                </span>
-
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform duration-300 ${
-                    isLanguageDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {/* Language */}
-              {isLanguageDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-2xl shadow-black/50 z-50 overflow-hidden">
-                  {LANGUAGE_OPTIONS.map((option, idx) => {
-                    const isActive = option.code === currentLanguage;
-
-                    return (
-                      <button
-                        key={option.code}
-                        onClick={() => handleLanguageSelect(option.code)}
-                        className={`w-full px-4 py-3 text-left flex items-center gap-3 transition-all duration-200 ${
-                          idx !== LANGUAGE_OPTIONS.length - 1
-                            ? "border-b border-gray-800"
-                            : ""
-                        } ${
-                          isActive
-                            ? "bg-gray-800 text-yellow-400"
-                            : "text-white"
-                        }`}
-                      >
-                        <Image
-                          src={option.flag}
-                          width={20}
-                          height={20}
-                          alt={option.label}
-                          className="rounded-sm"
-                        />
-
-                        <div className="flex-1">
-                          <div className="font-semibold text-sm">
-                            {option.label}
-                          </div>
-                          <div className="text-xs text-gray-500">
-                            {option.countryName}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <LanguageSwitcher />
 
             {/* Login Button (Desktop Only) */}
             {/* <Link href="/auth/login">
@@ -254,22 +191,19 @@ export default function Navbar() {
 
             {user ? (
               <button
-                //   onClick={handleLoginClick}
                 title="Log Out"
                 onClick={handleLogout}
-                //   onClick={() => setIsMenuOpen(false)}
                 className="hidden md:block px-6 py-2 bg-primary hover:bg-primary/90 text-secondary font-semibold rounded-md transition-all duration-300 text-sm hover:cursor-pointer"
               >
-                Logout
+                {t("navbar", "logout")}
               </button>
             ) : (
               <Link href="/auth/login">
                 <button
-                  // onClick={handleLoginClick}
                   onClick={() => setIsMenuOpen(false)}
                   className="hidden md:block px-6 py-2 bg-primary hover:bg-primary/90 text-secondary font-semibold rounded-md transition-all duration-300 text-sm hover:cursor-pointer"
                 >
-                  Login
+                  {t("navbar", "login")}
                 </button>
               </Link>
             )}
@@ -371,7 +305,7 @@ export default function Navbar() {
                       }s both`,
                     }}
                   >
-                    {item.label}
+                    {t("navbar", item.label)}
                   </span>
                 </Link>
               ))}
@@ -392,7 +326,7 @@ export default function Navbar() {
             text-sm flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
                   >
                     <Icons.LogOut size={18} />
-                    Logout
+                    {t("navbar", "logout")}
                   </button>
                 ) : (
                   <Link href="/auth/login">
@@ -404,7 +338,7 @@ export default function Navbar() {
               text-sm flex items-center justify-center gap-2 mt-2 hover:cursor-pointer"
                     >
                       <Icons.LogIn size={18} />
-                      Login
+                      {t("navbar", "login")}
                     </button>
                   </Link>
                 )}

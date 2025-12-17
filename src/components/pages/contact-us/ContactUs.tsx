@@ -1,33 +1,31 @@
 "use client";
 import CustomCard from "@/components/shared/CustomCard";
 import CustomHeroSection from "@/components/shared/CustomHeroSection";
+import { useTranslation } from "@/hooks/useTranslation";
 import { Icons } from "@/utils/icons";
 import Form from "./Form";
 
 const ContactUs = () => {
-  const contactCardInfo: {
-    id: number;
-    icon: keyof typeof Icons;
-    title: string;
-    subtitle: string;
-  }[] = [
+  const { t } = useTranslation();
+
+  const contactCardInfo = [
     {
       id: 1,
-      icon: "LuDollarSign",
-      title: "Sales Inquiries",
-      subtitle: "If you are looking for a car plate, please contact us.",
+      icon: "LuDollarSign" as keyof typeof Icons,
+      title: t("contact", "card_sales_title"),
+      subtitle: t("contact", "card_sales_subtitle"),
     },
     {
       id: 2,
-      icon: "RiQuestionLine",
-      title: "Customer Support",
-      subtitle: "Need help with your account or listing?",
+      icon: "RiQuestionLine" as keyof typeof Icons,
+      title: t("contact", "card_support_title"),
+      subtitle: t("contact", "card_support_subtitle"),
     },
     {
       id: 3,
-      icon: "FaRegStar",
-      title: "VIP Services",
-      subtitle: "Personalized assistance for high-value plates",
+      icon: "FaRegStar" as keyof typeof Icons,
+      title: t("contact", "card_vip_title"),
+      subtitle: t("contact", "card_vip_subtitle"),
     },
   ];
 
@@ -38,7 +36,7 @@ const ContactUs = () => {
         minHeight="min-h-[20vh] md:min-h-[calc(100vh-55vh)]"
       >
         <h2 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight">
-          Contact Us
+          {t("contact", "hero_title")}
         </h2>
       </CustomHeroSection>
 

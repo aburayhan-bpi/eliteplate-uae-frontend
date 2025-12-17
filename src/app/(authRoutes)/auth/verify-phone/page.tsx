@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useTranslation } from "@/hooks/useTranslation";
 import {
   useResendOtpMutation,
   useVerifyOtpMutation,
@@ -32,6 +33,7 @@ type OtpType = z.infer<typeof otpSchema>;
 export default function OtpVerify() {
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const { t } = useTranslation();
 
   const expireAt = useAppSelector((state) => state.verifyAuth.expireAt);
   const phone = useAppSelector((state) => state.verifyAuth.phoneVerifyOtp);
@@ -114,7 +116,7 @@ export default function OtpVerify() {
       const result = await verifyOtp(payload).unwrap();
       //   console.log(result);
       if (result?.success && result?.data) {
-        toast.success("Login successful!");
+        toast.success(t("system", "action_success"));
         dispatch(setPhone({ phone: "", countdown: 0 }));
         dispatch(setTokens({ accessToken: result?.data }));
         router.replace("/");
@@ -125,8 +127,8 @@ export default function OtpVerify() {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Failed to send OTP. Please try again.";
-      toast.error(errMessage || "Failed to send OTP!");
+        t("system", "action_failed");
+      toast.error(errMessage);
     }
   };
 
@@ -139,7 +141,10 @@ export default function OtpVerify() {
       //   console.log(result);
 
       if (result?.success) {
-        toast.success(result?.message + "!" || "OTP sent successfully!");
+        toast.success(
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
+        );
         dispatch(setPhone({ phone: phone ?? "", countdown: 300 }));
 
         // reset otp form
@@ -156,8 +161,8 @@ export default function OtpVerify() {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Failed to send OTP. Please try again.";
-      toast.error(errMessage || "Failed to send OTP!");
+        t("system", "action_failed");
+      toast.error(errMessage);
     }
   };
 
@@ -197,12 +202,10 @@ export default function OtpVerify() {
         </div>
 
         <h2 className="text-center text-xl font-semibold">
-          Enter 6-Digit code sent <br /> to your phone
+          {t("auth", "otp_title")}
         </h2>
-        <p className="text-center text-muted-foreground mt-2">
-          Enter the 6-digit verification code sent to your Phone number.
-          <br />
-          This code will expire in
+        <p className="text-center text-muted-foreground mt-2 whitespace-pre-line">
+          {t("auth", "otp_subtitle")}
         </p>
 
         {/* Timer */}
@@ -213,13 +216,14 @@ export default function OtpVerify() {
 
         {/* OTP INPUTS */}
         {/* OTP INPUTS */}
-        <div className="flex flex-wrap justify-center gap-2 mt-6">
+        <div className="flex flex-wrap justify-center gap-2 mt-6"  dir="ltr">
           {Array.from({ length: 6 }).map((_, i) => (
             <input
               key={i}
               ref={(el) => {
                 inputRefs.current[i] = el;
               }}
+               dir="ltr"
               type="text"
               inputMode="numeric"
               maxLength={1}
@@ -237,6 +241,7 @@ export default function OtpVerify() {
         focus:ring-2 focus:ring-primary focus:outline-none
         flex-1 max-w-[48px] sm:max-w-[56px]
       "
+      
             />
           ))}
         </div>
@@ -256,16 +261,16 @@ export default function OtpVerify() {
             className="border border-border rounded data-[state=checked]:border-primary hover:cursor-pointer"
           />
           <p className="text-sm text-muted-foreground">
-            I agree to the{" "}
+            {t("auth", "otp_consent_text")} {" "}
             <Link href={"/terms-of-service"}>
               <span className="text-primary underline cursor-pointer">
-                Terms of Service
+                {t("auth", "otp_terms")}
               </span>
             </Link>{" "}
-            and{" "}
+            {t("auth", "otp_consent_text").trim().endsWith("the") ? "and" : "و"}{" "}
             <Link href={"/privacy-policy"}>
               <span className="text-primary underline cursor-pointer">
-                Privacy Policy
+                {t("auth", "otp_privacy")}
               </span>
             </Link>
             .
@@ -282,12 +287,14 @@ export default function OtpVerify() {
           disabled={otpValue.length !== 6 || !watch("agree")}
           className="w-full bg-gold hover:bg-gold/90 text-black font-semibold mt-6 hover:cursor-pointer"
         >
-          {isVerifying ? "Verifying..." : "Submit"}
+          {isVerifying
+            ? t("auth", "otp_submit_verifying")
+            : t("auth", "otp_submit_idle")}
         </Button>
 
         {/* Resend */}
         <div className="text-center mt-4 text-sm">
-          Didn&apos;t receive the code?
+          {t("auth", "otp_resend_prefix")}
           <button
             onClick={handleResend}
             disabled={remaining > 0 || isResending || !phone || isVerifying}
@@ -296,8 +303,10 @@ export default function OtpVerify() {
                 ? "text-muted-foreground cursor-not-allowed opacity-60"
                 : "text-gold hover:underline hover:cursor-pointer"
             }`}
-          >
-            {remaining > 0 || isResending ? `Resend (${remaining}s)` : "Resend"}
+> 
+            {remaining > 0 || isResending
+              ? t("auth", "otp_resend_countdown").replace("%s", String(remaining))
+              : t("auth", "otp_resend_button")}
           </button>
         </div>
       </div>

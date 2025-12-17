@@ -3,6 +3,7 @@
 import AnimateMessage from "@/components/shared/AnimateMessage";
 import { CustomDropdown } from "@/components/shared/CustomDropdown";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useTranslation } from "@/hooks/useTranslation";
 import { emirates } from "@/lib/constants";
 import { useSellYourPlateMutation } from "@/redux/api/number-plate/sellApi";
 import {
@@ -90,6 +91,7 @@ const AddUpdatePlate = ({
   mode?: "create" | "edit";
   plateId?: string;
 }) => {
+  const { t } = useTranslation();
   const token = useAppSelector((state) => state.auth.accessToken);
 
   const user = decodeJWT(token as string);
@@ -146,7 +148,7 @@ const AddUpdatePlate = ({
 
       if (mode === "edit" && plateId) {
         if (!token || !userId) {
-          toast.error("Please login to access this feature!");
+          toast.error(t("system", "login_required"));
           return;
         }
 
@@ -159,12 +161,14 @@ const AddUpdatePlate = ({
         if (result?.success) {
           setMessage({
             type: "success",
-            text: result?.message + "!" || "Plate updated successfully!",
+            text:
+              (result?.message && `${result.message}!`) ||
+              t("system", "action_success"),
           });
         } else {
           setMessage({
             type: "error",
-            text: result?.message || "Failed to update plate.",
+            text: result?.message || t("system", "action_failed"),
           });
         }
 
@@ -179,13 +183,14 @@ const AddUpdatePlate = ({
         setMessage({
           type: "success",
           text:
-            result?.message + "!" || "Your plate has been listed successfully!",
+            (result?.message && `${result.message}!`) ||
+            t("system", "action_success"),
         });
         reset();
       } else {
         setMessage({
           type: "error",
-          text: result?.message || "Failed to list your plate.",
+          text: result?.message || t("system", "action_failed"),
         });
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -193,7 +198,7 @@ const AddUpdatePlate = ({
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong. Please try again.";
+        t("system", "action_failed");
 
       setMessage({
         type: "error",
@@ -259,27 +264,29 @@ const AddUpdatePlate = ({
       {/* Title */}
       <h2 className="text-3xl font-semibold text-center text-foreground">
         {mode === "create"
-          ? "List Your Plate"
+          ? t("sell", "form_title_create")
           : mode === "edit"
-          ? "Update Your Plate"
+          ? t("sell", "form_title_edit")
           : ""}
       </h2>
       <p className="text-gold text-center mt-1 mb-10">
         {mode === "create"
-          ? "Fill out the form below to create your plate listing"
+          ? t("sell", "form_subtitle_create")
           : mode === "edit"
-          ? "Fill out the form below to update your plate listing"
+          ? t("sell", "form_subtitle_edit")
           : ""}
       </p>
 
       {/* Form Wrapper */}
       <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xl max-w-3xl mx-auto">
-        <AnimateMessage message={message?.text} type={message?.type} />
+        <AnimateMessage message={message?.text} type={message?.type}  />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-7">
           {/* Emirate */}
           <div className="flex flex-col gap-1">
-            <label className="text-sm text-muted-foreground">Emirate</label>
+            <label className="text-sm text-muted-foreground">
+              {t("sell", "emirate_label")}
+            </label>
 
             <Controller
               name="emirate"
@@ -287,7 +294,7 @@ const AddUpdatePlate = ({
               render={({ field }) => (
                 <CustomDropdown
                   options={emirates}
-                  placeholder="Any Emirate"
+                  placeholder={t("sell", "emirate_placeholder")}
                   value={field.value}
                   onChange={field.onChange}
                   triggerClassName="
@@ -310,11 +317,11 @@ const AddUpdatePlate = ({
           {/* Plate Number */}
           <div className="flex flex-col gap-1">
             <label className="text-sm text-muted-foreground">
-              Plate Number
+              {t("sell", "plate_number_label")}
             </label>
             <input
               {...register("plateNumber")}
-              placeholder="e.g. 1234"
+              placeholder={t("sell", "plate_number_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground ${
                 errors.plateNumber ? "border-destructive" : "border-border"
               }`}
@@ -326,12 +333,14 @@ const AddUpdatePlate = ({
             )}
           </div>
 
-          {/* Name */}
+          {/* Plate Code */}
           <div className="flex flex-col gap-1">
-            <label className="text-sm text-muted-foreground">Plate Code</label>
+            <label className="text-sm text-muted-foreground">
+              {t("sell", "plate_code_label")}
+            </label>
             <input
               {...register("plateCode")}
-              placeholder="Enter plate code"
+              placeholder={t("sell", "plate_code_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground ${
                 errors.plateCode ? "border-destructive" : "border-border"
               }`}
@@ -346,11 +355,11 @@ const AddUpdatePlate = ({
           {/* Price */}
           <div className="flex flex-col gap-1">
             <label className="text-sm text-muted-foreground">
-              Asking Price (AED)
+              {t("sell", "price_label")}
             </label>
             <input
               {...register("price")}
-              placeholder="e.g. 500000"
+              placeholder={t("sell", "price_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground ${
                 errors.price ? "border-destructive" : "border-border"
               }`}
@@ -363,11 +372,11 @@ const AddUpdatePlate = ({
           {/* Mobile */}
           <div className="flex flex-col gap-1">
             <label className="text-sm text-muted-foreground">
-              Mobile Number (Whatsapp)
+              {t("sell", "mobile_label")}
             </label>
             <input
               {...register("mobile")}
-              placeholder="+971 5X xxx xxxx"
+              placeholder={t("sell", "mobile_placeholder")}
               className={`w-full bg-input border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground ${
                 errors.mobile ? "border-destructive" : "border-border"
               }`}
@@ -382,7 +391,7 @@ const AddUpdatePlate = ({
           {/* Contact Method */}
           <div className="flex flex-col gap-2">
             <label className="text-sm text-muted-foreground">
-              Preferred Contact Method
+              {t("sell", "contact_method_label")}
             </label>
 
             <div className="flex flex-wrap items-center gap-4 mt-1">
@@ -420,7 +429,13 @@ const AddUpdatePlate = ({
                       }
                       className="border border-border rounded data-[state=checked]:border-primary"
                     />
-                    <span className="capitalize">{method}</span>
+                    <span className="capitalize">
+                      {method === "phone"
+                        ? t("sell", "contact_phone")
+                        : method === "whatsapp"
+                        ? t("sell", "contact_whatsapp")
+                        : t("sell", "contact_both")}
+                    </span>
                   </label>
                 );
               })}
@@ -442,12 +457,12 @@ const AddUpdatePlate = ({
             className="w-full text-lg bg-primary text-primary-foreground py-2 rounded-sm font-semibold hover:bg-primary/90 transition hover:cursor-pointer"
           >
             {isUpdateSinglePlateSubmitting
-              ? "Updating..."
+              ? t("sell", "submit_updating")
               : isSellYourPlateSubmitting
-              ? "Listing..."
+              ? t("sell", "submit_listing")
               : mode === "edit"
-              ? "Update Plate"
-              : "List My Plate"}
+              ? t("sell", "submit_update_plate")
+              : t("sell", "submit_list_plate")}
           </button>
         </form>
       </div>

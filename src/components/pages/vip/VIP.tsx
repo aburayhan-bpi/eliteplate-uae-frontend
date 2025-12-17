@@ -4,36 +4,42 @@ import CustomCard from "@/components/shared/CustomCard";
 import CustomHeroSection from "@/components/shared/CustomHeroSection";
 import { Icons } from "@/utils/icons";
 import VipRequestForm from "./VipRequestForm";
+import { useTranslation } from "@/hooks/useTranslation";
+
+const vipCardInfo: {
+  id: number;
+  icon: keyof typeof Icons;
+  titleKey:
+    | "card_plate_title"
+    | "card_negotiation_title"
+    | "card_secure_title";
+  subtitleKey:
+    | "card_plate_subtitle"
+    | "card_negotiation_subtitle"
+    | "card_secure_subtitle";
+}[] = [
+  {
+    id: 1,
+    icon: "Search",
+    titleKey: "card_plate_title",
+    subtitleKey: "card_plate_subtitle",
+  },
+  {
+    id: 2,
+    icon: "LuDollarSign",
+    titleKey: "card_negotiation_title",
+    subtitleKey: "card_negotiation_subtitle",
+  },
+  {
+    id: 3,
+    icon: "FiShield",
+    titleKey: "card_secure_title",
+    subtitleKey: "card_secure_subtitle",
+  },
+];
 
 const VIP = () => {
-  const vipCardInfo: {
-    id: number;
-    icon: keyof typeof Icons;
-    title: string;
-    subtitle: string;
-  }[] = [
-    {
-      id: 1,
-      icon: "Search",
-      title: "Plate Sourcing",
-      subtitle:
-        "We'll actively search across all emirates to find your specific plate number request.",
-    },
-    {
-      id: 2,
-      icon: "LuDollarSign",
-      title: "Negotiation",
-      subtitle:
-        "Our experts negotiate the best possible price on your behalf with private sellers.",
-    },
-    {
-      id: 3,
-      icon: "FiShield",
-      title: "Secure Transfer",
-      subtitle:
-        "We handle all paperwork and ensure legal transfer through RTA/DOT authorities.",
-    },
-  ];
+  const { t } = useTranslation();
 
   return (
     <div>
@@ -43,17 +49,16 @@ const VIP = () => {
         minHeight="min-h-[20vh] md:min-h-[calc(100vh-55vh)]"
       >
         <h2 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight">
-          VIP Plate Request
+          {t("vip", "hero_title")}
         </h2>
 
         <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-md">
-          Our concierge team will personally source your dream plate from across
-          all emirates.
+          {t("vip", "hero_subtitle")}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
           <CustomButton
-            btnText="Exclusive VIP Service"
+            btnText={t("vip", "hero_button")}
             btnLink="/number-plates/buy"
             className="bg-primary text-secondary font-semibold hover:bg-transparent hover:backdrop-blur-xs hover:text-primary border border-primary"
             btnIcon="CiStar"
@@ -78,8 +83,8 @@ const VIP = () => {
             <CustomCard
               key={item.id}
               Icon={item?.icon as keyof typeof Icons}
-              title={item?.title}
-              subtitle={item?.subtitle}
+              title={t("vip", item.titleKey)}
+              subtitle={t("vip", item.subtitleKey)}
               iconParentClassName="bg-primary"
               iconClassName="text-black"
             />

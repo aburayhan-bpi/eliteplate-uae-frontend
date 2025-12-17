@@ -9,6 +9,7 @@ import { useAppSelector } from "@/redux/hook";
 import { IPlate, IPlateDeletePayload } from "@/types/global";
 import { decodeJWT } from "@/utils/decodeJWT";
 import { Icons } from "@/utils/icons";
+import { useTranslation } from "@/hooks/useTranslation";
 import { toast } from "sonner";
 import ActiveListingsEmptyState from "./ActiveListingsEmptyState";
 import ExpiredListingsEmptyState from "./ExpiredListingsEmptyState";
@@ -16,6 +17,7 @@ import ListCard from "./ListCard";
 import ListCardSkeleton from "./ListCardSkeleton";
 
 const MyLists = () => {
+  const { t } = useTranslation();
   //   const userId = "692431dc0b99cafc0bb48ca0";
   const token = useAppSelector((state) => state.auth.accessToken);
 
@@ -49,7 +51,7 @@ const MyLists = () => {
     // console.log("delete", plateId);
 
     if (!token || !userId) {
-      toast.error("Please login to access this feature!");
+      toast.error(t("system", "login_required"));
       return;
     }
 
@@ -60,7 +62,10 @@ const MyLists = () => {
 
       //   response handling toast message
       if (result?.success) {
-        toast.success(result?.message + "!" || "Plate deleted successfully!");
+        toast.success(
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
+        );
       }
 
       //   console.log(result);
@@ -70,8 +75,8 @@ const MyLists = () => {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong. Please try again.";
-      toast.error(errMessage || "Failed to delete plate!");
+        t("system", "action_failed");
+      toast.error(errMessage || t("system", "action_failed"));
     }
   };
 
@@ -86,7 +91,7 @@ const MyLists = () => {
     // console.log("reactivate", plateId);
 
     if (!token || !userId) {
-      toast.error("Please login to access this feature!");
+      toast.error(t("system", "login_required"));
       return;
     }
 
@@ -98,7 +103,8 @@ const MyLists = () => {
       //   response handling toast message
       if (result?.success) {
         toast.success(
-          result?.message + "!" || "Plate reactivated successfully!"
+          (result?.message && `${result.message}!`) ||
+            t("system", "action_success")
         );
       }
       //   eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -107,8 +113,8 @@ const MyLists = () => {
       const errMessage =
         error?.data?.message ||
         error?.error ||
-        "Something went wrong. Please try again.";
-      toast.error(errMessage || "Failed to reactivate plate!");
+        t("system", "action_failed");
+      toast.error(errMessage || t("system", "action_failed"));
     }
   };
 
@@ -118,7 +124,9 @@ const MyLists = () => {
         {/* Active Listings */}
         <div className="text-2xl font-medium mb-4 flex items-center gap-2">
           <Icons.HiOutlineLightningBolt className="w-6 h-6 text-primary" />
-          Active Listings ({activePlates?.data?.length || 0}/5 slots used)
+          {t("dashboard", "user_active_listings_label")} (
+          {activePlates?.data?.length || 0}/5 {t("dashboard", "user_slots_used_suffix")}
+          )
         </div>
 
         {/* Active Listings */}
@@ -154,7 +162,7 @@ const MyLists = () => {
         <div className="mt-10">
           <div className="text-2xl font-medium mb-4 flex items-center gap-2 text-muted-foreground">
             <Icons.Clock className="w-6 h-6 " />
-            Expired Listings
+            {t("dashboard", "user_expired_listings_label")}
           </div>
 
           <div className="grid gap-4 grid-cols-1">
