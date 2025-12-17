@@ -6,7 +6,8 @@
     "dev": "next dev --port 3014 --turbopack",
     "build": "next build --turbopack",
     "start": "next start --port 3014",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "npm run lint && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -32,12 +33,12 @@
     "jwt-decode": "^4.0.0",
     "ldrs": "^1.1.7",
     "lucide-react": "^0.544.0",
-    "next": "15.5.3",
     "next-auth": "^4.24.11",
     "radix-ui": "^1.4.3",
+    "next": "15.5.9",
     "react": "19.1.0",
-    "react-day-picker": "^9.11.1",
     "react-dom": "19.1.0",
+    "react-day-picker": "^9.11.1",
     "react-hook-form": "^7.65.0",
     "react-icons": "^5.5.0",
     "react-redux": "^9.2.0",
