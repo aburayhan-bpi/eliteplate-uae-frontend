@@ -122,9 +122,9 @@ export const legalMessages: LegalMessages = {
   },
   pp_intro: {
     "en-US":
-      "UAEPL8.com (\"we\", \"our\", or \"the Website\") is committed to protecting your privacy and ensuring transparency in how we collect and use your information in compliance with the UAE laws on data protection and electronic transactions.",
+      'eliteplate.com ("we", "our", or "the Website") is committed to protecting your privacy and ensuring transparency in how we collect and use your information in compliance with the UAE laws on data protection and electronic transactions.',
     "ar-AE":
-      "تلتزم UAEPL8.com (\"نحن\" أو \"موقع الويب\") بحماية خصوصيتك وضمان الشفافية في كيفية جمع معلوماتك واستخدامها وفقًا لقوانين حماية البيانات والمعاملات الإلكترونية في دولة الإمارات العربية المتحدة.",
+      'تلتزم eliteplate.com ("نحن" أو "موقع الويب") بحماية خصوصيتك وضمان الشفافية في كيفية جمع معلوماتك واستخدامها وفقًا لقوانين حماية البيانات والمعاملات الإلكترونية في دولة الإمارات العربية المتحدة.',
   },
 
   pp_info_collect_title: {
@@ -152,9 +152,9 @@ export const legalMessages: LegalMessages = {
   },
   pp_use_info_intro: {
     "en-US":
-      "By using UAEPL8.com, you agree to the following uses of your mobile number:",
+      "By using eliteplate.com, you agree to the following uses of your mobile number:",
     "ar-AE":
-      "باستخدامك لموقع UAEPL8.com، فإنك توافق على استخدام رقم هاتفك المحمول بالطرق التالية:",
+      "باستخدامك لموقع eliteplate.com، فإنك توافق على استخدام رقم هاتفك المحمول بالطرق التالية:",
   },
   pp_use_info_public_display_label: {
     "en-US": "Public Display",
@@ -172,7 +172,8 @@ export const legalMessages: LegalMessages = {
   },
   pp_use_info_comm_intro: {
     "en-US": "We may contact you via WhatsApp, SMS, or phone to:",
-    "ar-AE": "قد نتواصل معك عبر واتساب أو الرسائل النصية أو الاتصال الهاتفي من أجل:",
+    "ar-AE":
+      "قد نتواصل معك عبر واتساب أو الرسائل النصية أو الاتصال الهاتفي من أجل:",
   },
   pp_use_info_comm_point_1: {
     "en-US": "Suggest preferred plate matches based on your activity.",
@@ -224,9 +225,9 @@ export const legalMessages: LegalMessages = {
   },
   pp_content_guidelines_point_3: {
     "en-US":
-      "UAEPL8.com reserves the right to moderate or remove any advert that violates these terms or applicable UAE laws.",
+      "eliteplate.com reserves the right to moderate or remove any advert that violates these terms or applicable UAE laws.",
     "ar-AE":
-      "تحتفظ UAEPL8.com بالحق في تعديل أو إزالة أي إعلان يخالف هذه الشروط أو القوانين المعمول بها في دولة الإمارات العربية المتحدة.",
+      "تحتفظ eliteplate.com بالحق في تعديل أو إزالة أي إعلان يخالف هذه الشروط أو القوانين المعمول بها في دولة الإمارات العربية المتحدة.",
   },
 
   pp_consent_title: {
@@ -238,7 +239,8 @@ export const legalMessages: LegalMessages = {
     "ar-AE": "من خلال إدراج لوحة أو التواصل معنا، فإنك:",
   },
   pp_consent_point_1: {
-    "en-US": "You explicitly consent to the public display of your mobile number.",
+    "en-US":
+      "You explicitly consent to the public display of your mobile number.",
     "ar-AE": "تمنح موافقة صريحة على عرض رقم هاتفك بشكل علني.",
   },
   pp_consent_point_2: {
@@ -265,9 +267,9 @@ export const legalMessages: LegalMessages = {
   },
   pp_cookies_body: {
     "en-US":
-      "UAEPL8.com may use cookies and analytical tools to improve the user experience. No personal or identifiable data is shared or tracked beyond standard usage patterns.",
+      "eliteplate.com may use cookies and analytical tools to improve the user experience. No personal or identifiable data is shared or tracked beyond standard usage patterns.",
     "ar-AE":
-      "قد يستخدم موقع UAEPL8.com ملفات تعريف الارتباط وأدوات التحليل لتحسين تجربة المستخدم. ولا يتم مشاركة أو تتبع أي بيانات شخصية أو قابلة للتعريف خارج نطاق أنماط الاستخدام العامة.",
+      "قد يستخدم موقع eliteplate.com ملفات تعريف الارتباط وأدوات التحليل لتحسين تجربة المستخدم. ولا يتم مشاركة أو تتبع أي بيانات شخصية أو قابلة للتعريف خارج نطاق أنماط الاستخدام العامة.",
   },
 
   pp_contact_title: {
@@ -276,9 +278,9 @@ export const legalMessages: LegalMessages = {
   },
   pp_contact_body: {
     "en-US":
-      "If you have questions or concerns about your data, you can reach us at: Support@uaepl8.com",
+      "If you have questions or concerns about your data, you can reach us at: Support@eliteplate.com",
     "ar-AE":
-      "إذا كانت لديك أسئلة أو مخاوف بشأن بياناتك، يمكنك التواصل معنا على: Support@uaepl8.com",
+      "إذا كانت لديك أسئلة أو مخاوف بشأن بياناتك، يمكنك التواصل معنا على: Support@eliteplate.com",
   },
 
   // Terms of Service
@@ -296,9 +298,9 @@ export const legalMessages: LegalMessages = {
   },
   tos_intro: {
     "en-US":
-      "Welcome to UAEPL8.com, an online platform that allows users to list and browse UAE vehicle number plates. By using this website, you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree, please do not use the platform.",
+      'Welcome to eliteplate.com, an online platform that allows users to list and browse UAE vehicle number plates. By using this website, you agree to be bound by these Terms of Service ("Terms"). If you do not agree, please do not use the platform.',
     "ar-AE":
-      "مرحبًا بك في UAEPL8.com، وهي منصة إلكترونية تتيح للمستخدمين إدراج لوحات أرقام المركبات في دولة الإمارات وتصفحها. باستخدامك لهذا الموقع، فإنك توافق على الالتزام بشروط الخدمة هذه (\"الشروط\"). إذا لم تكن موافقًا، فيرجى عدم استخدام المنصة.",
+      'مرحبًا بك في eliteplate.com، وهي منصة إلكترونية تتيح للمستخدمين إدراج لوحات أرقام المركبات في دولة الإمارات وتصفحها. باستخدامك لهذا الموقع، فإنك توافق على الالتزام بشروط الخدمة هذه ("الشروط"). إذا لم تكن موافقًا، فيرجى عدم استخدام المنصة.',
   },
 
   tos_eligibility_title: {
@@ -306,8 +308,8 @@ export const legalMessages: LegalMessages = {
     "ar-AE": "1. الأهلية والوصول إلى الحساب",
   },
   tos_eligibility_point_1: {
-    "en-US": "You must be 18 years or older to use UAEPL8.com.",
-    "ar-AE": "يجب أن يكون عمرك 18 عامًا أو أكثر لاستخدام موقع UAEPL8.com.",
+    "en-US": "You must be 18 years or older to use eliteplate.com.",
+    "ar-AE": "يجب أن يكون عمرك 18 عامًا أو أكثر لاستخدام موقع eliteplate.com.",
   },
   tos_eligibility_point_2: {
     "en-US":
@@ -341,7 +343,8 @@ export const legalMessages: LegalMessages = {
     "ar-AE": "سيتم إخطارك بذلك مسبقًا.",
   },
   tos_adverts_listing_free_point_2: {
-    "en-US": "You will have the option to remove your listing without any cost.",
+    "en-US":
+      "You will have the option to remove your listing without any cost.",
     "ar-AE": "سيكون لديك خيار إزالة إعلانك دون أي تكلفة.",
   },
   tos_adverts_duration_heading: {
@@ -351,8 +354,7 @@ export const legalMessages: LegalMessages = {
   tos_adverts_duration_body: {
     "en-US":
       "Each advert remains live for 60 days, after which it will automatically expire.",
-    "ar-AE":
-      "يبقى كل إعلان فعّالاً لمدة 60 يومًا، وبعد ذلك ينتهي تلقائيًا.",
+    "ar-AE": "يبقى كل إعلان فعّالاً لمدة 60 يومًا، وبعد ذلك ينتهي تلقائيًا.",
   },
   tos_adverts_duration_intro_actions: {
     "en-US": "You can:",
@@ -407,9 +409,9 @@ export const legalMessages: LegalMessages = {
   },
   tos_content_guidelines_point_3: {
     "en-US":
-      "UAEPL8.com reserves the right to moderate or remove any advert that violates these terms or applicable UAE laws.",
+      "eliteplate.com reserves the right to moderate or remove any advert that violates these terms or applicable UAE laws.",
     "ar-AE":
-      "تحتفظ UAEPL8.com بالحق في تعديل أو إزالة أي إعلان يخالف هذه الشروط أو القوانين المعمول بها في دولة الإمارات العربية المتحدة.",
+      "تحتفظ eliteplate.com بالحق في تعديل أو إزالة أي إعلان يخالف هذه الشروط أو القوانين المعمول بها في دولة الإمارات العربية المتحدة.",
   },
 
   tos_public_visibility_title: {
@@ -427,8 +429,10 @@ export const legalMessages: LegalMessages = {
       "سيتم عرض رقم هاتفك المحمول بشكل علني في إعلانك لتمكين المشترين من التواصل معك مباشرة.",
   },
   tos_public_visibility_point_2_intro: {
-    "en-US": "You consent to UAEPL8.com contacting you by phone, SMS, or WhatsApp to:",
-    "ar-AE": "توافق على قيام UAEPL8.com بالتواصل معك عبر الهاتف أو الرسائل النصية أو واتساب من أجل:",
+    "en-US":
+      "You consent to eliteplate.com contacting you by phone, SMS, or WhatsApp to:",
+    "ar-AE":
+      "توافق على قيام eliteplate.com بالتواصل معك عبر الهاتف أو الرسائل النصية أو واتساب من أجل:",
   },
   tos_public_visibility_point_2_sub_1: {
     "en-US": "Share preferred plate suggestions",
@@ -449,9 +453,9 @@ export const legalMessages: LegalMessages = {
   },
   tos_liability_point_1: {
     "en-US":
-      "UAEPL8.com acts only as a classifieds platform. We do not broker, verify, or guarantee the sale of any number plate listed.",
+      "eliteplate.com acts only as a classifieds platform. We do not broker, verify, or guarantee the sale of any number plate listed.",
     "ar-AE":
-      "تعمل UAEPL8.com كمنصة إعلانات مبوبة فقط. ولا نقوم بالتوسط أو التحقق أو ضمان بيع أي لوحة أرقام معروضة.",
+      "تعمل eliteplate.com كمنصة إعلانات مبوبة فقط. ولا نقوم بالتوسط أو التحقق أو ضمان بيع أي لوحة أرقام معروضة.",
   },
   tos_liability_point_2: {
     "en-US":
@@ -462,8 +466,7 @@ export const legalMessages: LegalMessages = {
   tos_liability_point_3: {
     "en-US":
       "We are not liable for any loss or damage resulting from your use of the platform.",
-    "ar-AE":
-      "لا نتحمل أي مسؤولية عن أي خسارة أو ضرر ينشأ عن استخدامك للمنصة.",
+    "ar-AE": "لا نتحمل أي مسؤولية عن أي خسارة أو ضرر ينشأ عن استخدامك للمنصة.",
   },
 
   tos_modifications_title: {
@@ -493,7 +496,7 @@ export const legalMessages: LegalMessages = {
     "ar-AE": "8. تواصل معنا",
   },
   tos_contact_body: {
-    "en-US": "For any questions, please contact us at: hello@uaepl8.com",
-    "ar-AE": "لأي استفسارات، يرجى التواصل معنا على: hello@uaepl8.com",
+    "en-US": "For any questions, please contact us at: hello@eliteplate.com",
+    "ar-AE": "لأي استفسارات، يرجى التواصل معنا على: hello@eliteplate.com",
   },
 };

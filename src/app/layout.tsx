@@ -63,8 +63,8 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "UAEPL8",
-  description: "Personal website of UAEPL8",
+  title: "eliteplate",
+  description: "Personal website of eliteplate",
 };
 
 async function getInitialLocaleFromCookies(): Promise<Locale> {
